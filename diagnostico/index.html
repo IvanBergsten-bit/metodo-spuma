@@ -128,10 +128,11 @@ p{margin:0}
   <span class="eyebrow qn">Pergunta</span>
   <h2>Quanto vocês lavam por dia?</h2>
   <div class="opts">
-   <button class="opt" data-v="Até 50 kg/dia" data-p="5"><span class="k">A</span>Até 50 kg</button>
-   <button class="opt" data-v="50 a 300 kg/dia" data-p="15"><span class="k">B</span>De 50 a 300 kg</button>
-   <button class="opt" data-v="Mais de 300 kg/dia" data-p="20"><span class="k">C</span>Mais de 300 kg</button>
-   <button class="opt" data-v="Não sei (lavanderia)" data-p="5"><span class="k">D</span>Não sei dizer</button>
+   <button class="opt" data-v="Até 500 kg/dia" data-p="10"><span class="k">A</span>Até 500 kg</button>
+   <button class="opt" data-v="500 a 1.000 kg/dia" data-p="15"><span class="k">B</span>De 500 a 1.000 kg</button>
+   <button class="opt" data-v="1.000 a 3.000 kg/dia" data-p="20"><span class="k">C</span>De 1.000 a 3.000 kg</button>
+   <button class="opt" data-v="Mais de 3.000 kg/dia" data-p="25"><span class="k">D</span>Mais de 3.000 kg</button>
+   <button class="opt" data-v="Não sei (lavanderia)" data-p="5"><span class="k">E</span>Não sei dizer</button>
   </div>
  </section>
  <section class="step" data-step="q" data-key="porte" data-if="segmento=Hotel ou pousada">
@@ -308,7 +309,7 @@ p{margin:0}
     var nivel = (segOk&&decisor&&porteOk&&P>=90)?'A':((segOk&&decisor&&P>=75)?'B':'C');
     var qual = nivel!=='C';
     var dados={nome:nome,whatsapp:ph,segmento:R.segmento,tipo_lavanderia:R.tipo_lavanderia||null,maquinas:R.maquinas||null,cargo:R.cargo,porte:R.porte,mancha:R.mancha,destino_peca:R.destino_peca,trocou_produto:R.trocou_produto,urgencia:R.urgencia,qualificado:qual,nivel:nivel,pontos:P,
-      utm_source:qs.get('utm_source'),utm_medium:qs.get('utm_medium'),utm_campaign:qs.get('utm_campaign'),utm_content:qs.get('utm_content'),utm_term:qs.get('utm_term'),fbclid:qs.get('fbclid'),pagina:location.pathname};
+      utm_source:qs.get('utm_source'),utm_medium:qs.get('utm_medium'),utm_campaign:qs.get('utm_campaign'),utm_content:qs.get('utm_content'),utm_term:qs.get('utm_term'),fbclid:qs.get('fbclid'),pagina:location.pathname+(qs.get('destino')?'?destino='+qs.get('destino'):'')};
     try{ fetch(SB,{method:'POST',headers:{'apikey':KEY,'Authorization':'Bearer '+KEY,'Content-Type':'application/json','Prefer':'return=minimal'},body:JSON.stringify(dados),keepalive:true}); }catch(x){}
     /* Meta: correspondência avançada (o pixel faz o hash), Lead com valor por nível (para otimizar por valor),
        LeadQualificado para A e B e LeadNivelA para o lead perfeito. Os parâmetros ficam disponíveis para conversões personalizadas. */
@@ -338,9 +339,13 @@ p{margin:0}
     document.getElementById('dDestino').textContent=R.destino_peca||'';
     document.getElementById('dTrocou').textContent = /^Sim/.test(R.trocou_produto||'') ? 'Você já trocou de produto e a mancha continuou, o que confirma isso.' : 'Trocar de produto, sozinho, não resolve.';
     document.getElementById('dCausa').innerHTML=CAUSA[R.mancha]||CAUSA['Todas essas'];
-    var u=new URL('../aula/',location.href); u.searchParams.set('d','1'); u.searchParams.set('n',nome.split(' ')[0]);
+    /* destino: ?destino=vsl leva para a página da VSL (Método 12x R$ 29,90); sem parâmetro continua na aula de R$ 97 */
+    var VSL=(qs.get('destino')||'').toLowerCase()==='vsl';
+    var u=new URL(VSL?'../':'../aula/',location.href);
+    if(VSL){ var nt=document.querySelector('#verVideo + .note'); if(nt) nt.textContent='Vídeo de 10 minutos com o Ivan. Ligue o som.'; } u.searchParams.set('d','1'); u.searchParams.set('n',nome.split(' ')[0]);
     ['utm_source','utm_medium','utm_campaign','utm_content','utm_term','fbclid'].forEach(function(k){ if(qs.get(k)) u.searchParams.set(k,qs.get(k)); });
     if(!u.searchParams.get('utm_content')) u.searchParams.set('src','quiz');
+    px('trackCustom','QuizFim',{destino:VSL?'vsl':'aula97'});
     var a=document.getElementById('verVideo'); a.href=u.toString();
     a.addEventListener('click',function(){ px('trackCustom','QuizVerVideo'); });
     show(i+1);
