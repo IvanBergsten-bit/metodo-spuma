@@ -161,6 +161,7 @@ textarea:focus{outline:none;border-color:var(--mag)}
   <form id="form" class="opts" novalidate>
    <div class="field"><label for="duvida">Sua maior dúvida (opcional)</label><textarea id="duvida" maxlength="600" placeholder="Ex.: mancha amarela em lençol que não sai nem com cloro"></textarea></div>
    <div class="field"><label for="nome">Seu nome</label><input id="nome" autocomplete="given-name" maxlength="60"></div>
+   <div class="field"><label for="cidade">Sua cidade e estado</label><input id="cidade" autocomplete="address-level2" maxlength="60" placeholder="Ex.: Salvador - BA"></div>
    <div class="field"><label for="whats">Seu WhatsApp com DDD</label><input id="whats" inputmode="tel" autocomplete="tel" placeholder="(71) 99999-9999" maxlength="20"></div>
    <p class="err" id="err"></p>
    <button class="btn" type="submit">Enviar respostas</button>
@@ -192,11 +193,12 @@ textarea:focus{outline:none;border-color:var(--mag)}
   e.preventDefault();
   var nome=document.getElementById('nome').value.trim(),w=(document.getElementById('whats').value||'').replace(/\D/g,''),err=document.getElementById('err');
   if(nome.length<2){err.textContent='Escreva seu nome.';return;}
+  var cid=document.getElementById('cidade').value.trim();if(cid.length<3){err.textContent='Escreva sua cidade e estado.';return;}
   if(w.length<10||w.length>13){err.textContent='Confira o WhatsApp com DDD, por exemplo (71) 99999-9999.';return;}
   err.textContent='';
   var ph=w.length<=11?'55'+w:w;
   var d={nome:nome,whatsapp:ph,segmento:R.segmento||null,tipo_lavanderia:R.tipo_lavanderia||null,cargo:R.cargo||null,porte:R.porte||null,problema:R.problema||null,ao_vivo:R.ao_vivo||null,
-   comentario:document.getElementById('duvida').value.trim()||null,origem:qs.get('o')||'grupo',respostas:R};
+   comentario:document.getElementById('duvida').value.trim()||null,cidade:cid,origem:qs.get('o')||'grupo',respostas:R};
   try{fetch(SB,{method:'POST',headers:{'apikey':KEY,'Authorization':'Bearer '+KEY,'Content-Type':'application/json','Prefer':'return=minimal'},body:JSON.stringify(d),keepalive:true});}catch(x){}
   document.getElementById('pnome').textContent=nome.split(' ')[0];
   show(steps.length-1);
