@@ -1,7 +1,0 @@
-<!doctype html><meta charset=utf-8><title>copiar</title>
-<body style="font:20px sans-serif;padding:20px">
-<div id=b></div><p id=s>pronto</p>
-<script>
-['P0_hoje','P1_3h','P2_2h','P3_1h','P4_5min'].forEach(n=>{const x=document.createElement('button');x.id=n;x.textContent=n;x.style.cssText='display:block;margin:10px;padding:16px 30px;font-size:20px';
-x.onclick=async()=>{try{const item=new ClipboardItem({'image/png':(async()=>{const r=await fetch(n+'.jpg');const bm=await createImageBitmap(await r.blob());const c=document.createElement('canvas');c.width=bm.width;c.height=bm.height;c.getContext('2d').drawImage(bm,0,0);return await new Promise(res=>c.toBlob(res,'image/png'));})()});await navigator.clipboard.write([item]);document.getElementById('s').textContent='copiado '+n;}catch(e){document.getElementById('s').textContent='ERRO '+e;}};document.getElementById('b').appendChild(x);});
-</script>
