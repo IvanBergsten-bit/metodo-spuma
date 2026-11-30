@@ -70,7 +70,7 @@ p{margin:0}
 .depo img{width:54px;height:96px;object-fit:cover;border-radius:8px;flex:none}
 .depo p{font-size:15px}
 
-textarea{background:var(--card);border:1.5px solid var(--line);border-radius:12px;color:var(--fg);font:500 16px var(--font);padding:14px;min-height:90px;resize:vertical}
+textarea{width:100%;background:var(--card);border:1.5px solid var(--line);border-radius:12px;color:var(--fg);font:500 16px var(--font);padding:14px;min-height:90px;resize:vertical}
 textarea:focus{outline:none;border-color:var(--mag)}
 .pular{background:none;border:0;color:var(--muted);font:600 15px var(--font);text-decoration:underline;cursor:pointer;padding:6px}
 </style></head>
@@ -157,9 +157,14 @@ textarea:focus{outline:none;border-color:var(--mag)}
 
  <section class="step" data-step="final">
   <p class="eyebrow">Última etapa</p>
-  <h2>Quer que eu responda sua dúvida na aula?</h2>
+  <h2>Manda suas perguntas e fotos para a aula</h2>
   <form id="form" class="opts" novalidate>
-   <div class="field"><label for="duvida">Sua maior dúvida (opcional)</label><textarea id="duvida" maxlength="600" placeholder="Ex.: mancha amarela em lençol que não sai nem com cloro"></textarea></div>
+   <div class="field"><label>Suas perguntas para a aula (opcional, até 5)</label>
+    <div id="pergs" class="opts"><textarea class="perg" maxlength="500" placeholder="Pergunta 1 — ex.: mancha amarela em lençol que não sai nem com cloro"></textarea><textarea class="perg" maxlength="500" placeholder="Pergunta 2"></textarea><textarea class="perg" maxlength="500" placeholder="Pergunta 3"></textarea></div>
+    <button type="button" class="pular" id="maisperg">+ adicionar outra pergunta</button></div>
+   <div class="field"><label for="fotos">Fotos da mancha ou da peça (opcional, até 3)</label>
+    <input id="fotos" type="file" accept="image/*" multiple style="padding:12px;background:var(--card);border:1.5px dashed var(--line);border-radius:12px;color:var(--muted)">
+    <p class="note" id="fotosinfo" style="text-align:left">Tire a foto de perto, com boa luz. Eu posso usar como exemplo na aula (sem mostrar seu nome).</p></div>
    <div class="field"><label for="nome">Seu nome</label><input id="nome" autocomplete="given-name" maxlength="60"></div>
    <div class="field"><label for="cidade">Sua cidade e estado</label><input id="cidade" autocomplete="address-level2" maxlength="60" placeholder="Ex.: Salvador - BA"></div>
    <div class="field"><label for="whats">Seu WhatsApp com DDD</label><input id="whats" inputmode="tel" autocomplete="tel" placeholder="(71) 99999-9999" maxlength="20"></div>
@@ -189,16 +194,21 @@ textarea:focus{outline:none;border-color:var(--mag)}
  document.getElementById('comecar').addEventListener('click',function(){show(next(0));});
  steps.forEach(function(s,idx){if(s.dataset.step!=='q')return;
   s.querySelectorAll('.opt').forEach(function(o){o.type='button';o.addEventListener('click',function(){R[s.dataset.key]=o.dataset.v;show(next(idx));});});});
- document.getElementById('form').addEventListener('submit',function(e){
+ document.getElementById('maisperg').addEventListener('click',function(){var w=document.getElementById('pergs');if(w.children.length>=5){this.style.display='none';return;}var t=document.createElement('textarea');t.className='perg';t.maxLength=500;t.placeholder='Pergunta '+(w.children.length+1);w.appendChild(t);if(w.children.length>=5)this.style.display='none';});
+ document.getElementById('fotos').addEventListener('change',function(){var n=this.files.length;document.getElementById('fotosinfo').textContent=n>3?'Escolha no máximo 3 fotos (vou usar as 3 primeiras).':(n+' foto(s) selecionada(s).');});
+ function reduz(f){return new Promise(function(res){var img=new Image();img.onload=function(){var m=1400,w=img.width,h=img.height,k=Math.min(1,m/Math.max(w,h));var c=document.createElement('canvas');c.width=Math.round(w*k);c.height=Math.round(h*k);c.getContext('2d').drawImage(img,0,0,c.width,c.height);c.toBlob(function(b){res(b)},'image/jpeg',.82);};img.onerror=function(){res(null)};img.src=URL.createObjectURL(f);});}
+ async function sobeFotos(){var fs=[].slice.call(document.getElementById('fotos').files,0,3),urls=[];for(var i=0;i<fs.length;i++){try{var b=await reduz(fs[i]);if(!b)continue;var nm=Date.now()+'-'+Math.random().toString(36).slice(2,8)+'.jpg';var r=await fetch('https://hxnkkzvalxbcdjqxwrqt.supabase.co/storage/v1/object/pesquisa-fotos/'+nm,{method:'POST',headers:{'apikey':KEY,'Authorization':'Bearer '+KEY,'Content-Type':'image/jpeg'},body:b});if(r.ok)urls.push('https://hxnkkzvalxbcdjqxwrqt.supabase.co/storage/v1/object/public/pesquisa-fotos/'+nm);}catch(x){}}return urls;}
+ document.getElementById('form').addEventListener('submit',async function(e){
   e.preventDefault();
   var nome=document.getElementById('nome').value.trim(),w=(document.getElementById('whats').value||'').replace(/\D/g,''),err=document.getElementById('err');
   if(nome.length<2){err.textContent='Escreva seu nome.';return;}
   var cid=document.getElementById('cidade').value.trim();if(cid.length<3){err.textContent='Escreva sua cidade e estado.';return;}
   if(w.length<10||w.length>13){err.textContent='Confira o WhatsApp com DDD, por exemplo (71) 99999-9999.';return;}
-  err.textContent='';
+  err.textContent='';var btn=this.querySelector('button[type=submit]');btn.disabled=true;btn.textContent='Enviando…';
+  var pergs=[].map.call(document.querySelectorAll('.perg'),function(t){return t.value.trim()}).filter(Boolean);var fotos=await sobeFotos();
   var ph=w.length<=11?'55'+w:w;
   var d={nome:nome,whatsapp:ph,segmento:R.segmento||null,tipo_lavanderia:R.tipo_lavanderia||null,cargo:R.cargo||null,porte:R.porte||null,problema:R.problema||null,ao_vivo:R.ao_vivo||null,
-   comentario:document.getElementById('duvida').value.trim()||null,cidade:cid,origem:qs.get('o')||'grupo',respostas:R};
+   comentario:pergs[0]||null,perguntas:pergs.length?pergs:null,fotos:fotos.length?fotos:null,cidade:cid,origem:qs.get('o')||'grupo',respostas:R};
   try{fetch(SB,{method:'POST',headers:{'apikey':KEY,'Authorization':'Bearer '+KEY,'Content-Type':'application/json','Prefer':'return=minimal'},body:JSON.stringify(d),keepalive:true});}catch(x){}
   document.getElementById('pnome').textContent=nome.split(' ')[0];
   show(steps.length-1);
