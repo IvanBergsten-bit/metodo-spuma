@@ -1,0 +1,403 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Diagnóstico do Processo de Lavagem</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<meta name="description" content="Diagnóstico gratuito do processo de lavagem: descubra quanto o relave custa por mês e qual o próximo passo para a sua operação.">
+<meta property="og:title" content="Diagnóstico do processo de lavagem · Spuma Academy">
+<meta property="og:description" content="1 minuto. Descubra quanto o relave custa por mês na sua lavanderia.">
+<meta property="og:image" content="https://manchas.spumaacademy.com.br/img/aula97/ivan-estudio.jpg">
+<link rel="icon" href="../img/logo.png">
+<script>
+!function(f,b,e,v,n,t,s){if(f.fbq)return;n=f.fbq=function(){n.callMethod?n.callMethod.apply(n,arguments):n.queue.push(arguments)};if(!f._fbq)f._fbq=n;n.push=n;n.loaded=!0;n.version='2.0';n.queue=[];t=b.createElement(e);t.async=!0;t.src=v;s=b.getElementsByTagName(e)[0];s.parentNode.insertBefore(t,s)}(window,document,'script','https://connect.facebook.net/en_US/fbevents.js');
+if(!/[?&]teste=1/.test(location.search)){fbq('init','1608967560405738');fbq('track','PageView');}
+</script>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&display=swap">
+<style>
+/* Layout: uma pergunta por tela, cartão central estreito, barra de progresso no topo; mesma identidade da página da aula */
+:root{
+  --bg:#0c0230; --bg2:#160650; --card:#1f0b66; --line:#3a2390;
+  --fg:#f4f0ff; --muted:#bdb2ee; --mag:#f230b8; --lar:#f7a93a; --ok:#3fd69a;
+  --grad:linear-gradient(90deg,#f230b8,#f7a93a);
+  --font:'Inter',system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;
+  color-scheme:dark;
+}
+*{box-sizing:border-box}
+html,body{min-height:100%}
+body{margin:0;background:radial-gradient(1200px 600px at 50% -10%,#2a0f86 0%,var(--bg) 60%) fixed,var(--bg);color:var(--fg);font-family:var(--font);font-size:17px;line-height:1.55;-webkit-font-smoothing:antialiased;
+  padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px));padding-block:18px 40px}
+.app{max-width:560px;margin:0 auto;display:flex;flex-direction:column;gap:22px}
+.top{display:flex;flex-direction:column;align-items:center;gap:14px}
+.top img{height:30px}
+.bar{width:100%;height:6px;border-radius:6px;background:var(--line);overflow:hidden}
+.bar i{display:block;height:100%;width:0;background:var(--grad);transition:width .35s ease}
+.step{display:none;flex-direction:column;gap:18px;animation:in .35s ease}
+.step.on{display:flex}
+@keyframes in{from{opacity:.2;transform:translateY(8px)}to{opacity:1;transform:none}}
+@media (prefers-reduced-motion:reduce){.step{animation:none}.bar i{transition:none}}
+.eyebrow{font-size:12.5px;font-weight:800;letter-spacing:.14em;text-transform:uppercase;color:var(--lar)}
+h1,h2{margin:0;text-wrap:balance;line-height:1.15}
+h1{font-size:clamp(28px,7vw,40px);font-weight:900;letter-spacing:-.02em}
+h2{font-size:clamp(22px,5.6vw,28px);font-weight:800}
+.g{background:var(--grad);-webkit-background-clip:text;background-clip:text;color:transparent}
+p{margin:0}
+.muted{color:var(--muted)}
+.proof{display:flex;gap:10px;flex-wrap:wrap}
+.proof span{font-size:13.5px;background:var(--bg2);border:1px solid var(--line);border-radius:999px;padding:6px 12px}
+.proof b{color:var(--lar)}
+.opts{display:flex;flex-direction:column;gap:10px}
+.opt{display:flex;align-items:center;gap:12px;width:100%;text-align:left;background:var(--card);color:var(--fg);border:1.5px solid var(--line);border-radius:14px;padding:16px 16px;font:600 16.5px/1.35 var(--font);cursor:pointer;transition:border-color .15s,transform .1s}
+.opt:hover{border-color:var(--mag)}
+.opt:active{transform:scale(.99)}
+.opt:focus-visible{outline:3px solid var(--lar);outline-offset:2px}
+.opt .k{flex:none;width:28px;height:28px;border-radius:8px;display:grid;place-items:center;background:var(--bg2);color:var(--lar);font-weight:800;font-size:14px}
+.btn{display:flex;align-items:center;justify-content:center;width:100%;background:var(--grad);color:#1a0640;font:900 17px var(--font);text-transform:uppercase;letter-spacing:.04em;padding:19px 22px;border-radius:14px;border:0;cursor:pointer;text-decoration:none;box-shadow:0 12px 40px -10px rgba(242,48,184,.65)}
+.btn:focus-visible{outline:3px solid #fff;outline-offset:3px}
+.note{font-size:13px;color:var(--muted);text-align:center}
+.field{display:flex;flex-direction:column;gap:6px}
+.field label{font-size:14px;font-weight:700}
+.field input{background:var(--card);border:1.5px solid var(--line);border-radius:12px;color:var(--fg);font:500 17px var(--font);padding:15px 14px}
+.field input:focus{outline:none;border-color:var(--mag)}
+.err{color:#ff8a9a;font-size:14px;min-height:1.2em}
+.analise{display:flex;flex-direction:column;gap:12px;background:var(--card);border:1px solid var(--line);border-radius:16px;padding:20px}
+.analise li{list-style:none;display:flex;gap:10px;align-items:center;color:var(--muted);transition:color .3s}
+.analise li.ok{color:var(--fg)}
+.analise li::before{content:"";width:18px;height:18px;border-radius:50%;border:2px solid var(--line);flex:none}
+.analise li.ok::before{background:var(--ok);border-color:var(--ok)}
+.analise ul{margin:0;padding:0;display:flex;flex-direction:column;gap:10px}
+.diag{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:20px;display:flex;flex-direction:column;gap:12px}
+.diag .row{display:flex;justify-content:space-between;gap:12px;border-bottom:1px dashed var(--line);padding-bottom:8px;font-size:15px}
+.diag .row:last-child{border:0;padding:0}
+.diag .row b{text-align:right}
+.alerta{border-left:3px solid var(--mag);padding-left:14px;display:flex;flex-direction:column;gap:8px}
+.depo{display:flex;gap:12px;align-items:flex-start;background:var(--bg2);border:1px solid var(--line);border-radius:14px;padding:14px}
+.depo img{width:54px;height:96px;object-fit:cover;border-radius:8px;flex:none}
+.depo p{font-size:15px}
+</style>
+<style>
+.field select,.field input{width:100%}
+.field select{background:var(--card);border:1.5px solid var(--line);border-radius:12px;color:var(--fg);font:500 17px var(--font);padding:15px 14px}
+.big{font-size:clamp(34px,9vw,48px);font-weight:900;line-height:1}
+.diag .row b{white-space:nowrap}
+.btn2{display:flex;align-items:center;justify-content:center;width:100%;background:transparent;color:var(--fg);border:1.5px solid var(--line);font:800 16px var(--font);padding:16px 20px;border-radius:14px;text-decoration:none}
+.testbar{background:#f7a93a;color:#1a0640;font-weight:800;font-size:13px;text-align:center;border-radius:10px;padding:6px 10px;display:none}
+.res{display:none;flex-direction:column;gap:16px}
+.res.on{display:flex}
+ul.lista{margin:0;padding-left:20px;display:flex;flex-direction:column;gap:6px}
+</style>
+</head>
+<body>
+<div class="app">
+ <div class="top">
+  <img src="../img/aula97/logo-branco.png" alt="Spuma Academy">
+  <div class="testbar" id="testbar">MODO TESTE · não dispara pixel nem conta como lead real</div>
+  <div class="bar" aria-hidden="true"><i id="prog"></i></div>
+ </div>
+
+ <section class="step on" data-step="0">
+  <span class="eyebrow">Diagnóstico gratuito · leva 1 minuto</span>
+  <h1>Quanto o <span class="g">relave</span> está custando para a sua lavanderia?</h1>
+  <p class="muted">Responda algumas perguntas sobre a sua operação. No final você vê a conta do mês e o próximo passo indicado pelo engenheiro Ivan Bergstén para o seu caso.</p>
+  <div class="proof"><span><b>98%</b> de remoção de manchas nas lavanderias do Ivan</span><span><b>+200</b> alunos e lavanderias</span></div>
+  <button class="btn" type="button" id="comecar">Fazer meu diagnóstico</button>
+  <p class="note">Para donos de lavanderia, hotéis e hospitais com lavanderia própria, e distribuidores de químicos.</p>
+ </section>
+
+ <section class="step" data-step="q" data-key="quem_e">
+  <span class="eyebrow qn">Pergunta</span>
+  <h2>Quem é você?</h2>
+  <div class="opts">
+   <button class="opt" data-v="Dono de lavanderia"><span class="k">A</span>Sou dono(a) ou sócio(a) de lavanderia</button>
+   <button class="opt" data-v="Hotel ou hospital"><span class="k">B</span>Tenho hotel, hospital ou clínica com lavanderia própria</button>
+   <button class="opt" data-v="Gestor de lavanderia"><span class="k">C</span>Sou gerente ou trabalho em uma lavanderia</button>
+   <button class="opt" data-v="Distribuidor"><span class="k">D</span>Sou distribuidor(a) ou representante de produtos químicos</button>
+   <button class="opt" data-v="Vou abrir"><span class="k">E</span>Ainda vou abrir minha lavanderia</button>
+  </div>
+ </section>
+ <section class="step" data-step="q" data-key="tipo" data-if="quem_e=Dono de lavanderia|quem_e=Hotel ou hospital|quem_e=Gestor de lavanderia">
+  <span class="eyebrow qn">Pergunta</span>
+  <h2>Que tipo de lavanderia?</h2>
+  <div class="opts">
+   <button class="opt" data-v="Industrial"><span class="k">A</span>Industrial: atendo hotéis, hospitais ou empresas</button>
+   <button class="opt" data-v="Própria"><span class="k">B</span>Lavanderia própria do hotel, hospital ou clínica</button>
+   <button class="opt" data-v="Self-service ou doméstica"><span class="k">C</span>Self-service, comercial ou doméstica</button>
+  </div>
+ </section>
+ <section class="step" data-step="q" data-key="kg_dia" data-if="quem_e=Dono de lavanderia|quem_e=Hotel ou hospital|quem_e=Gestor de lavanderia">
+  <span class="eyebrow qn">Pergunta</span>
+  <h2>Quantos quilos vocês lavam por dia?</h2>
+  <div class="opts">
+   <button class="opt" data-v="Até 200 kg"><span class="k">A</span>Até 200 kg</button>
+   <button class="opt" data-v="200 a 600 kg"><span class="k">B</span>De 200 a 600 kg</button>
+   <button class="opt" data-v="600 a 1.500 kg"><span class="k">C</span>De 600 a 1.500 kg</button>
+   <button class="opt" data-v="Mais de 1.500 kg"><span class="k">D</span>Mais de 1.500 kg</button>
+   <button class="opt" data-v="Não sei"><span class="k">E</span>Não sei dizer</button>
+  </div>
+ </section>
+ <section class="step" data-step="q" data-key="maquinas" data-if="quem_e=Dono de lavanderia|quem_e=Hotel ou hospital|quem_e=Gestor de lavanderia">
+  <span class="eyebrow qn">Pergunta</span>
+  <h2>Quantas máquinas de 30 kg ou mais vocês têm?</h2>
+  <div class="opts">
+   <button class="opt" data-v="0 ou 1"><span class="k">A</span>Nenhuma ou 1</button>
+   <button class="opt" data-v="2 ou 3"><span class="k">B</span>2 ou 3</button>
+   <button class="opt" data-v="4 ou mais"><span class="k">C</span>4 ou mais</button>
+  </div>
+ </section>
+ <section class="step" data-step="q" data-key="atende" data-if="quem_e=Dono de lavanderia|quem_e=Hotel ou hospital|quem_e=Gestor de lavanderia">
+  <span class="eyebrow qn">Pergunta</span>
+  <h2>Quem são os principais clientes?</h2>
+  <div class="opts">
+   <button class="opt" data-v="Hotel e pousada"><span class="k">A</span>Hotéis e pousadas</button>
+   <button class="opt" data-v="Hospital e clínica"><span class="k">B</span>Hospitais e clínicas</button>
+   <button class="opt" data-v="Motel"><span class="k">C</span>Motéis</button>
+   <button class="opt" data-v="Vários"><span class="k">D</span>Um pouco de cada</button>
+   <button class="opt" data-v="Pessoa física"><span class="k">E</span>Pessoa física / público</button>
+  </div>
+ </section>
+ <section class="step" data-step="q" data-key="relave" data-if="quem_e=Dono de lavanderia|quem_e=Hotel ou hospital|quem_e=Gestor de lavanderia">
+  <span class="eyebrow qn">Pergunta</span>
+  <h2>Quanto da roupa volta para relavar hoje?</h2>
+  <p class="muted">Relave é toda peça que volta para a máquina porque não saiu limpa.</p>
+  <div class="opts">
+   <button class="opt" data-v="Não sei"><span class="k">A</span>Não sei</button>
+   <button class="opt" data-v="Até 5%"><span class="k">B</span>Até 5%</button>
+   <button class="opt" data-v="5 a 10%"><span class="k">C</span>Entre 5% e 10%</button>
+   <button class="opt" data-v="10 a 20%"><span class="k">D</span>Entre 10% e 20%</button>
+   <button class="opt" data-v="Mais de 20%"><span class="k">E</span>Mais de 20%</button>
+  </div>
+ </section>
+ <section class="step" data-step="q" data-key="maior_problema" data-if="quem_e=Dono de lavanderia|quem_e=Hotel ou hospital|quem_e=Gestor de lavanderia">
+  <span class="eyebrow qn">Pergunta</span>
+  <h2>Qual é o maior problema hoje?</h2>
+  <div class="opts">
+   <button class="opt" data-v="Relave alto"><span class="k">A</span>Relave alto: peça que volta suja ou manchada</button>
+   <button class="opt" data-v="Manchas"><span class="k">B</span>Manchas que não saem</button>
+   <button class="opt" data-v="Custo e preço"><span class="k">C</span>Não sei meu custo por quilo / meu preço</button>
+   <button class="opt" data-v="Vigilância"><span class="k">D</span>Exigências da Vigilância Sanitária</button>
+   <button class="opt" data-v="Crescer"><span class="k">E</span>Quero crescer e pegar clientes maiores</button>
+  </div>
+ </section>
+ <section class="step" data-step="q" data-key="quando" data-if="quem_e=Dono de lavanderia|quem_e=Hotel ou hospital|quem_e=Gestor de lavanderia">
+  <span class="eyebrow qn">Pergunta</span>
+  <h2>Quando você quer resolver isso?</h2>
+  <div class="opts">
+   <button class="opt" data-v="Agora"><span class="k">A</span>Agora, é urgente</button>
+   <button class="opt" data-v="3 meses"><span class="k">B</span>Nos próximos 3 meses</button>
+   <button class="opt" data-v="Pesquisando"><span class="k">C</span>Só estou pesquisando</button>
+  </div>
+ </section>
+ <section class="step" data-step="q" data-key="investimento" data-if="quem_e=Dono de lavanderia|quem_e=Hotel ou hospital|quem_e=Gestor de lavanderia">
+  <span class="eyebrow qn">Pergunta</span>
+  <h2>Se o diagnóstico mostrar que a mentoria se paga em até 2 meses, você tem condições de investir agora?</h2>
+  <div class="opts">
+   <button class="opt" data-v="Sim"><span class="k">A</span>Sim</button>
+   <button class="opt" data-v="Sim, parcelado"><span class="k">B</span>Sim, parcelado</button>
+   <button class="opt" data-v="Não no momento"><span class="k">C</span>Não no momento</button>
+  </div>
+ </section>
+ <section class="step" data-step="q" data-key="tipo_dist" data-if="quem_e=Distribuidor">
+  <span class="eyebrow qn">Pergunta</span>
+  <h2>Como você atua?</h2>
+  <div class="opts">
+   <button class="opt" data-v="Distribuidor"><span class="k">A</span>Distribuidor / revenda de químicos</button>
+   <button class="opt" data-v="Representante"><span class="k">B</span>Representante comercial de uma marca</button>
+   <button class="opt" data-v="Fabricante"><span class="k">C</span>Trabalho em um fabricante</button>
+   <button class="opt" data-v="Técnico"><span class="k">D</span>Sou técnico de campo / químico</button>
+  </div>
+ </section>
+ <section class="step" data-step="q" data-key="produtos" data-if="quem_e=Distribuidor">
+  <span class="eyebrow qn">Pergunta</span>
+  <h2>Que produtos você fornece para lavanderia?</h2>
+  <div class="opts">
+   <button class="opt" data-v="Linha completa"><span class="k">A</span>Linha completa (detergente, alcalino, alvejante, amaciante, neutralizante)</button>
+   <button class="opt" data-v="Alguns produtos"><span class="k">B</span>Só alguns produtos da linha</button>
+   <button class="opt" data-v="Outros segmentos"><span class="k">C</span>Atuo mais em outros segmentos (limpeza, cozinha, piscina)</button>
+  </div>
+ </section>
+ <section class="step" data-step="q" data-key="clientes_lav" data-if="quem_e=Distribuidor">
+  <span class="eyebrow qn">Pergunta</span>
+  <h2>Quantas lavanderias você atende hoje?</h2>
+  <div class="opts">
+   <button class="opt" data-v="Nenhuma ainda"><span class="k">A</span>Nenhuma ainda</button>
+   <button class="opt" data-v="1 a 5"><span class="k">B</span>De 1 a 5</button>
+   <button class="opt" data-v="6 a 20"><span class="k">C</span>De 6 a 20</button>
+   <button class="opt" data-v="Mais de 20"><span class="k">D</span>Mais de 20</button>
+  </div>
+ </section>
+ <section class="step" data-step="q" data-key="dificuldade" data-if="quem_e=Distribuidor">
+  <span class="eyebrow qn">Pergunta</span>
+  <h2>O que mais trava suas vendas para lavanderia?</h2>
+  <div class="opts">
+   <button class="opt" data-v="Montar processo"><span class="k">A</span>Montar e ajustar o processo de lavagem do cliente</button>
+   <button class="opt" data-v="Reclamação de mancha"><span class="k">B</span>Cliente reclama de mancha e culpa o produto</button>
+   <button class="opt" data-v="Preço"><span class="k">C</span>Cliente só olha preço</button>
+   <button class="opt" data-v="Concorrência"><span class="k">D</span>Concorrente entrega mais suporte técnico</button>
+  </div>
+ </section>
+ <section class="step" data-step="q" data-key="quando_abrir" data-if="quem_e=Vou abrir">
+  <span class="eyebrow qn">Pergunta</span>
+  <h2>Quando você pretende abrir?</h2>
+  <div class="opts">
+   <button class="opt" data-v="3 meses"><span class="k">A</span>Nos próximos 3 meses</button>
+   <button class="opt" data-v="6 meses"><span class="k">B</span>Em até 6 meses</button>
+   <button class="opt" data-v="Sem data"><span class="k">C</span>Ainda sem data</button>
+  </div>
+ </section>
+
+ <section class="step" data-step="contato">
+  <span class="eyebrow">Seu diagnóstico está quase pronto</span>
+  <h2>Para quem é o diagnóstico?</h2>
+  <p class="muted">A gente também manda o resumo no seu WhatsApp.</p>
+  <form id="form" novalidate>
+   <div class="field"><label for="nome">Seu nome</label><input id="nome" autocomplete="given-name" maxlength="60" required></div>
+   <div class="field" style="margin-top:12px"><label for="whats">WhatsApp com DDD</label><input id="whats" type="tel" inputmode="tel" autocomplete="tel" placeholder="(71) 99999-9999" maxlength="20" required></div>
+   <div class="field" style="margin-top:12px"><label for="cidade">Cidade e estado</label><input id="cidade" autocomplete="address-level2" placeholder="Ex.: Salvador - BA" maxlength="60" required></div>
+   <p class="err" id="err" role="alert"></p>
+   <button class="btn" type="submit">Ver meu diagnóstico</button>
+  </form>
+  <p class="note">Seus dados ficam só com a Spuma Academy.</p>
+ </section>
+
+ <section class="step" data-step="analise">
+  <span class="eyebrow">Analisando suas respostas</span>
+  <h2>Montando o seu diagnóstico…</h2>
+  <div class="analise"><ul id="checks"><li>Tipo de operação</li><li>Volume e máquinas</li><li>Onde está a perda</li><li>Próximo passo indicado</li></ul></div>
+ </section>
+
+ <section class="step" data-step="res">
+  <!-- A: dono qualificado -->
+  <div class="res" id="rA">
+   <span class="eyebrow">Diagnóstico do relave</span>
+   <h2><span id="aNome"></span>, sua lavanderia perde cerca de</h2>
+   <p class="big g" id="aValor"></p>
+   <p class="muted" id="aConta"></p>
+   <div class="alerta">
+    <p><b>Esse dinheiro sai sem aparecer no caixa:</b> é água, produto, energia e mão de obra lavando a mesma peça duas vezes.</p>
+    <p>Pelo seu perfil, você se qualifica para o <b>Diagnóstico do Relave</b>: uma conversa individual com o Ivan para olhar a sua operação e mostrar onde está a perda.</p>
+   </div>
+   <a class="btn" id="aAgendar" href="#" target="_blank" rel="noopener">Agendar meu diagnóstico</a>
+   <a class="btn2" id="aWhats" href="#" target="_blank" rel="noopener">Prefiro falar no WhatsApp</a>
+   <p class="note">Vagas limitadas por mês. A equipe da Spuma confirma o horário com você.</p>
+  </div>
+  <!-- B: lavanderia que ainda não é perfil mentoria -->
+  <div class="res" id="rB">
+   <span class="eyebrow">Seu diagnóstico</span>
+   <h2 id="bTitulo"></h2>
+   <p class="big g" id="bValor"></p>
+   <p class="muted" id="bConta"></p>
+   <div class="alerta">
+    <p><b>O problema quase nunca é o produto.</b> É a sequência: produto certo, na ordem certa, na temperatura e no tempo certos.</p>
+    <p>O Ivan gravou um vídeo explicando a sequência que ele usa nas lavanderias dele. É o melhor primeiro passo para a sua operação.</p>
+   </div>
+   <a class="btn" id="bVideo" href="../">Assistir ao vídeo</a>
+  </div>
+  <!-- C: distribuidor / representante -->
+  <div class="res" id="rC">
+   <span class="eyebrow">Para distribuidores e representantes</span>
+   <h2><span id="cNome"></span>, quem entrega processo vende mais químico</h2>
+   <div class="alerta">
+    <p>O cliente que reclama de mancha culpa o produto e troca de fornecedor. Quem chega com o <b>processo de lavagem montado</b> para a realidade dele vira parceiro, não fornecedor.</p>
+    <p>O curso <b>Processo de Lavagem</b> da Spuma Academy ensina a montar, ajustar e padronizar o processo para cada tipo de cliente e sujidade.</p>
+   </div>
+   <div class="diag">
+    <div class="row"><span class="muted">Curso Processo de Lavagem</span><b>12x de R$ 29,90</b></div>
+    <div class="row"><span class="muted">Grupo de distribuidores Spuma</span><b>incluso</b></div>
+   </div>
+   <a class="btn" id="cWhats" href="#" target="_blank" rel="noopener">Quero o curso + grupo</a>
+   <p class="note">Você fala com a equipe da Spuma no WhatsApp e recebe o link.</p>
+  </div>
+ </section>
+</div>
+<script>
+(function(){
+  var SB='https://hxnkkzvalxbcdjqxwrqt.supabase.co/rest/v1/quiz_leads';
+  var KEY='sb_publishable_msyT-c2J0qNjkzo1iUUbUQ_9bCChaA4';
+  var WA='5571991807051';
+  var CAL='https://calendly.com/spumaacademy/reuniao-de-alinhamento';
+  var qs=new URLSearchParams(location.search), TESTE=qs.get('teste')==='1';
+  if(TESTE) document.getElementById('testbar').style.display='block';
+  var R={}, steps=[].slice.call(document.querySelectorAll('.step')), i=0, nq=0;
+  var px=function(){ if(TESTE) return; try{ fbq.apply(null,arguments); }catch(e){} };
+  function ok(st){ var c=st.dataset.if; if(!c) return true; return c.split('|').some(function(p){var kv=p.split('='); return R[kv[0]]===kv[1];}); }
+  function next(from){ var n=from+1; while(n<steps.length && steps[n].dataset.step==='q' && !ok(steps[n])) n++; return n; }
+  function show(n){ steps[i].classList.remove('on'); i=n; var st=steps[i]; st.classList.add('on');
+    if(st.dataset.step==='q'){ nq++; var e=st.querySelector('.qn'); if(e) e.textContent='Pergunta '+nq; }
+    document.getElementById('prog').style.width=Math.min(100,Math.round(i/(steps.length-1)*100))+'%'; window.scrollTo(0,0); }
+  document.getElementById('comecar').addEventListener('click',function(){ px('trackCustom','QuizInicio',{quiz:'mentoria'}); show(next(0)); });
+  steps.forEach(function(s,idx){ if(s.dataset.step!=='q') return;
+    s.querySelectorAll('.opt').forEach(function(o){ o.type='button'; o.addEventListener('click',function(){
+      R[s.dataset.key]=o.dataset.v; px('trackCustom','QuizResposta',{quiz:'mentoria',pergunta:s.dataset.key,resposta:o.dataset.v}); show(next(idx)); }); }); });
+  var KG={'Até 200 kg':150,'200 a 600 kg':400,'600 a 1.500 kg':1000,'Mais de 1.500 kg':2000,'Não sei':300};
+  var RL={'Não sei':.10,'Até 5%':.04,'5 a 10%':.08,'10 a 20%':.15,'Mais de 20%':.25};
+  function brl(v){ return 'R$ '+Math.round(v).toLocaleString('pt-BR'); }
+  function perfil(){
+    if(R.quem_e==='Distribuidor') return 'distribuidor';
+    var lav=['Dono de lavanderia','Hotel ou hospital','Gestor de lavanderia'].indexOf(R.quem_e)>=0;
+    if(!lav) return 'outro';
+    var dono=R.quem_e==='Dono de lavanderia'||R.quem_e==='Hotel ou hospital';
+    var tipoOk=R.tipo==='Industrial'||R.tipo==='Própria';
+    var kgOk=R.kg_dia==='600 a 1.500 kg'||R.kg_dia==='Mais de 1.500 kg';
+    var maqOk=R.maquinas==='2 ou 3'||R.maquinas==='4 ou mais';
+    var invOk=R.investimento==='Sim'||R.investimento==='Sim, parcelado';
+    return (dono&&tipoOk&&kgOk&&maqOk&&invOk)?'dono_qualificado':'lavanderia';
+  }
+  function digits(s){ return (s||'').replace(/\D/g,''); }
+  function wa(txt){ return 'https://wa.me/'+WA+'?text='+encodeURIComponent(txt); }
+  document.getElementById('form').addEventListener('submit',function(e){
+    e.preventDefault();
+    var nome=document.getElementById('nome').value.trim(), w=digits(document.getElementById('whats').value), cid=document.getElementById('cidade').value.trim(), err=document.getElementById('err');
+    if(nome.length<2){ err.textContent='Escreva seu nome.'; return; }
+    if(w.length<10||w.length>13){ err.textContent='Confira o WhatsApp com DDD, por exemplo (71) 99999-9999.'; return; }
+    if(cid.length<3){ err.textContent='Escreva sua cidade e estado.'; return; }
+    err.textContent='';
+    var ph=w.length<=11?'55'+w:w, pf=perfil(), qual=pf==='dono_qualificado';
+    var kg=KG[R.kg_dia]||0, rl=RL[R.relave]||0, perda=kg*rl*2*26;
+    R.cidade=cid; R.prejuizo_mes=Math.round(perda); R.perfil=pf; R.teste=TESTE;
+    var dados={nome:nome,whatsapp:ph,segmento:R.quem_e,tipo_lavanderia:R.tipo||R.tipo_dist||null,maquinas:R.maquinas||null,cargo:R.quem_e,porte:R.kg_dia||R.clientes_lav||null,
+      urgencia:R.quando||R.quando_abrir||null,qualificado:qual,nivel:pf,pontos:Math.round(perda),respostas:R,
+      utm_source:qs.get('utm_source'),utm_medium:qs.get('utm_medium'),utm_campaign:qs.get('utm_campaign'),utm_content:qs.get('utm_content'),utm_term:qs.get('utm_term'),fbclid:qs.get('fbclid'),
+      pagina:'/mentoria/'+(TESTE?'?teste=1':'')};
+    try{ fetch(SB,{method:'POST',headers:{'apikey':KEY,'Authorization':'Bearer '+KEY,'Content-Type':'application/json','Prefer':'return=minimal'},body:JSON.stringify(dados),keepalive:true}); }catch(x){}
+    px('init','1608967560405738',{ph:ph,fn:nome.toLowerCase().split(' ')[0],country:'br'});
+    var VAL={dono_qualificado:300,distribuidor:40,lavanderia:15,outro:5};
+    var info={content_name:'Quiz Mentoria',quiz:'mentoria',perfil:pf,qualificado:qual?'sim':'nao',value:VAL[pf],currency:'BRL'};
+    px('track','Lead',info);
+    if(qual) px('trackCustom','LeadQualificado',info);
+    if(pf==='distribuidor') px('trackCustom','LeadDistribuidor',info);
+    show(i+1);
+    var li=[].slice.call(document.querySelectorAll('#checks li')), k=0;
+    var t=setInterval(function(){ if(k<li.length){ li[k++].classList.add('ok'); } else { clearInterval(t); resultado(nome.split(' ')[0],pf,perda,kg,rl); } },750);
+  });
+  function resultado(n,pf,perda,kg,rl){
+    show(i+1);
+    var conta='Estimativa: '+kg.toLocaleString('pt-BR')+' kg/dia × '+Math.round(rl*100)+'% de relave × R$ 2 por kg × 26 dias.'+(R.relave==='Não sei'?' Como você não sabe o seu relave, usamos 10% como referência.':'');
+    if(pf==='dono_qualificado'){
+      document.getElementById('rA').classList.add('on');
+      document.getElementById('aNome').textContent=n;
+      document.getElementById('aValor').textContent=brl(perda)+' por mês';
+      document.getElementById('aConta').textContent=conta;
+      var cal=CAL+'?name='+encodeURIComponent(n)+'&a1='+encodeURIComponent(R.cidade||'');
+      var aA=document.getElementById('aAgendar'); aA.href=cal; aA.addEventListener('click',function(){px('trackCustom','CliqueAgendar',{quiz:'mentoria'});});
+      document.getElementById('aWhats').href=wa('Oi! Fiz o diagnóstico do relave ('+brl(perda)+'/mês) e quero agendar a conversa com o Ivan. Sou '+n+', de '+(R.cidade||'')+'.');
+    } else if(pf==='distribuidor'){
+      document.getElementById('rC').classList.add('on');
+      document.getElementById('cNome').textContent=n;
+      var cw=document.getElementById('cWhats'); cw.href=wa('Oi! Sou '+n+', '+(R.tipo_dist||'distribuidor').toLowerCase()+' de químicos em '+(R.cidade||'')+'. Quero o curso de Processo de Lavagem com o grupo de distribuidores.');
+      cw.addEventListener('click',function(){px('trackCustom','CliqueCursoDistribuidor',{quiz:'mentoria'});});
+    } else {
+      document.getElementById('rB').classList.add('on');
+      var temConta=kg>0&&rl>0;
+      document.getElementById('bTitulo').textContent= temConta ? n+', o relave custa cerca de' : n+', o primeiro passo para a sua lavanderia';
+      document.getElementById('bValor').textContent= temConta ? brl(perda)+' por mês' : '';
+      document.getElementById('bConta').textContent= temConta ? conta : '';
+      var p=new URLSearchParams(); ['utm_source','utm_medium','utm_campaign','utm_content'].forEach(function(k){ if(qs.get(k)) p.set(k,qs.get(k)); }); p.set('origem','quiz-mentoria');
+      document.getElementById('bVideo').href='../?'+p.toString();
+    }
+  }
+})();
+</script>
+</body>
+</html>
