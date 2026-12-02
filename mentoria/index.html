@@ -82,6 +82,7 @@ p{margin:0}
 .field select{background:var(--card);border:1.5px solid var(--line);border-radius:12px;color:var(--fg);font:500 17px var(--font);padding:15px 14px}
 .big{font-size:clamp(34px,9vw,48px);font-weight:900;line-height:1}
 .diag .row b{white-space:nowrap}
+#cGaps .row b{white-space:normal;text-align:right}
 .btn2{display:flex;align-items:center;justify-content:center;width:100%;background:transparent;color:var(--fg);border:1.5px solid var(--line);font:800 16px var(--font);padding:16px 20px;border-radius:14px;text-decoration:none}
 .testbar{background:#f7a93a;color:#1a0640;font-weight:800;font-size:13px;text-align:center;border-radius:10px;padding:6px 10px;display:none}
 .res{display:none;flex-direction:column;gap:16px}
@@ -189,6 +190,17 @@ ul.lista{margin:0;padding-left:20px;display:flex;flex-direction:column;gap:6px}
    <button class="opt" data-v="Pesquisando"><span class="k">C</span>Só estou pesquisando</button>
   </div>
  </section>
+ <section class="step" data-step="q" data-key="faturamento" data-if="quem_e=Dono de lavanderia|quem_e=Hotel ou hospital|quem_e=Gestor de lavanderia">
+  <span class="eyebrow qn">Pergunta</span>
+  <h2>Quanto a lavanderia fatura por mês, mais ou menos?</h2>
+  <div class="opts">
+   <button class="opt" data-v="Até 20 mil"><span class="k">A</span>Até R$ 20 mil</button>
+   <button class="opt" data-v="20 a 50 mil"><span class="k">B</span>De R$ 20 mil a R$ 50 mil</button>
+   <button class="opt" data-v="50 a 150 mil"><span class="k">C</span>De R$ 50 mil a R$ 150 mil</button>
+   <button class="opt" data-v="Mais de 150 mil"><span class="k">D</span>Mais de R$ 150 mil</button>
+   <button class="opt" data-v="Não sei"><span class="k">E</span>Prefiro não dizer / não sei</button>
+  </div>
+ </section>
  <section class="step" data-step="q" data-key="investimento" data-if="quem_e=Dono de lavanderia|quem_e=Hotel ou hospital|quem_e=Gestor de lavanderia">
   <span class="eyebrow qn">Pergunta</span>
   <h2>Se o diagnóstico mostrar que a mentoria se paga em até 2 meses, você tem condições de investir agora?</h2>
@@ -205,7 +217,7 @@ ul.lista{margin:0;padding-left:20px;display:flex;flex-direction:column;gap:6px}
    <button class="opt" data-v="Distribuidor"><span class="k">A</span>Distribuidor / revenda de químicos</button>
    <button class="opt" data-v="Representante"><span class="k">B</span>Representante comercial de uma marca</button>
    <button class="opt" data-v="Fabricante"><span class="k">C</span>Trabalho em um fabricante</button>
-   <button class="opt" data-v="Técnico"><span class="k">D</span>Sou técnico de campo / químico</button>
+   <button class="opt" data-v="Técnico"><span class="k">D</span>Técnico de campo / químico</button>
   </div>
  </section>
  <section class="step" data-step="q" data-key="produtos" data-if="quem_e=Distribuidor">
@@ -227,14 +239,61 @@ ul.lista{margin:0;padding-left:20px;display:flex;flex-direction:column;gap:6px}
    <button class="opt" data-v="Mais de 20"><span class="k">D</span>Mais de 20</button>
   </div>
  </section>
+ <section class="step" data-step="q" data-key="c_processo" data-if="quem_e=Distribuidor">
+  <span class="eyebrow qn">Pergunta</span>
+  <h2>Você sabe montar um processo de lavagem do zero para um cliente?</h2>
+  <p class="muted">Pré-lavagem, lavagem, alvejamento, enxágue e neutralização, com dosagem, temperatura e tempo para cada tipo de sujeira.</p>
+  <div class="opts">
+   <button class="opt" data-v="Sim"><span class="k">A</span>Sim, com segurança</button>
+   <button class="opt" data-v="Mais ou menos"><span class="k">B</span>Mais ou menos</button>
+   <button class="opt" data-v="Não"><span class="k">C</span>Não</button>
+  </div>
+ </section>
+ <section class="step" data-step="q" data-key="c_otimizar" data-if="quem_e=Distribuidor">
+  <span class="eyebrow qn">Pergunta</span>
+  <h2>Você sabe otimizar um processo para gastar menos água, tempo e produto?</h2>
+  <div class="opts">
+   <button class="opt" data-v="Sim"><span class="k">A</span>Sim, com segurança</button>
+   <button class="opt" data-v="Mais ou menos"><span class="k">B</span>Mais ou menos</button>
+   <button class="opt" data-v="Não"><span class="k">C</span>Não</button>
+  </div>
+ </section>
+ <section class="step" data-step="q" data-key="c_custo" data-if="quem_e=Distribuidor">
+  <span class="eyebrow qn">Pergunta</span>
+  <h2>Você sabe calcular o custo por quilo do processo que entrega ao cliente?</h2>
+  <div class="opts">
+   <button class="opt" data-v="Sim"><span class="k">A</span>Sim, com segurança</button>
+   <button class="opt" data-v="Mais ou menos"><span class="k">B</span>Mais ou menos</button>
+   <button class="opt" data-v="Não"><span class="k">C</span>Não</button>
+  </div>
+ </section>
+ <section class="step" data-step="q" data-key="c_causa" data-if="quem_e=Distribuidor">
+  <span class="eyebrow qn">Pergunta</span>
+  <h2>Quando o cliente reclama de mancha ou relave, você sabe achar a causa?</h2>
+  <p class="muted">Se é o processo, a água, o produto ou a máquina.</p>
+  <div class="opts">
+   <button class="opt" data-v="Sim"><span class="k">A</span>Sim, com segurança</button>
+   <button class="opt" data-v="Mais ou menos"><span class="k">B</span>Mais ou menos</button>
+   <button class="opt" data-v="Não"><span class="k">C</span>Não</button>
+  </div>
+ </section>
  <section class="step" data-step="q" data-key="dificuldade" data-if="quem_e=Distribuidor">
   <span class="eyebrow qn">Pergunta</span>
   <h2>O que mais trava suas vendas para lavanderia?</h2>
   <div class="opts">
-   <button class="opt" data-v="Montar processo"><span class="k">A</span>Montar e ajustar o processo de lavagem do cliente</button>
+   <button class="opt" data-v="Montar processo"><span class="k">A</span>Montar e ajustar o processo do cliente</button>
    <button class="opt" data-v="Reclamação de mancha"><span class="k">B</span>Cliente reclama de mancha e culpa o produto</button>
    <button class="opt" data-v="Preço"><span class="k">C</span>Cliente só olha preço</button>
    <button class="opt" data-v="Concorrência"><span class="k">D</span>Concorrente entrega mais suporte técnico</button>
+  </div>
+ </section>
+ <section class="step" data-step="q" data-key="interesse" data-if="quem_e=Distribuidor">
+  <span class="eyebrow qn">Pergunta</span>
+  <h2>Se existisse um treinamento que te ensinasse exatamente isso, por 12x de R$ 29,90, você faria?</h2>
+  <div class="opts">
+   <button class="opt" data-v="Sim"><span class="k">A</span>Sim, faria agora</button>
+   <button class="opt" data-v="Talvez"><span class="k">B</span>Talvez, quero saber mais</button>
+   <button class="opt" data-v="Não"><span class="k">C</span>Não no momento</button>
   </div>
  </section>
  <section class="step" data-step="q" data-key="quando_abrir" data-if="quem_e=Vou abrir">
@@ -302,6 +361,7 @@ ul.lista{margin:0;padding-left:20px;display:flex;flex-direction:column;gap:6px}
     <p>O cliente que reclama de mancha culpa o produto e troca de fornecedor. Quem chega com o <b>processo de lavagem montado</b> para a realidade dele vira parceiro, não fornecedor.</p>
     <p>O curso <b>Processo de Lavagem</b> da Spuma Academy ensina a montar, ajustar e padronizar o processo para cada tipo de cliente e sujidade.</p>
    </div>
+   <div class="diag" id="cGaps"></div>
    <div class="diag">
     <div class="row"><span class="muted">Curso Processo de Lavagem</span><b>12x de R$ 29,90</b></div>
     <div class="row"><span class="muted">Grupo de distribuidores Spuma</span><b>incluso</b></div>
@@ -364,9 +424,10 @@ ul.lista{margin:0;padding-left:20px;display:flex;flex-direction:column;gap:6px}
     px('init','1608967560405738',{ph:ph,fn:nome.toLowerCase().split(' ')[0],country:'br'});
     var VAL={dono_qualificado:300,distribuidor:40,lavanderia:15,outro:5};
     var info={content_name:'Quiz Mentoria',quiz:'mentoria',perfil:pf,qualificado:qual?'sim':'nao',value:VAL[pf],currency:'BRL'};
-    px('track','Lead',info);
-    if(qual) px('trackCustom','LeadQualificado',info);
-    if(pf==='distribuidor') px('trackCustom','LeadDistribuidor',info);
+    /* Regra dos cursos (Kiwify): evento Lead só para o lead qualificado; os demais ficam em eventos próprios */
+    px('trackCustom','QuizConcluido',info);
+    if(qual){ px('track','Lead',info); px('trackCustom','LeadQualificado',info); }
+    if(pf==='distribuidor'){ px('trackCustom','LeadDistribuidor',info); if(R.interesse==='Sim'||R.interesse==='Talvez') px('trackCustom','LeadDistribuidorQuente',info); }
     show(i+1);
     var li=[].slice.call(document.querySelectorAll('#checks li')), k=0;
     var t=setInterval(function(){ if(k<li.length){ li[k++].classList.add('ok'); } else { clearInterval(t); resultado(nome.split(' ')[0],pf,perda,kg,rl); } },750);
@@ -384,6 +445,8 @@ ul.lista{margin:0;padding-left:20px;display:flex;flex-direction:column;gap:6px}
       document.getElementById('aWhats').href=wa('Oi! Fiz o diagnóstico do relave ('+brl(perda)+'/mês) e quero agendar a conversa com o Ivan. Sou '+n+', de '+(R.cidade||'')+'.');
     } else if(pf==='distribuidor'){
       document.getElementById('rC').classList.add('on');
+      var G=[['c_processo','Montar o processo de lavagem do zero'],['c_otimizar','Otimizar água, tempo e produto'],['c_custo','Calcular o custo por quilo'],['c_causa','Achar a causa da mancha e do relave']];
+      document.getElementById('cGaps').innerHTML='<p class="muted" style="font-size:14px">O seu diagnóstico</p>'+G.map(function(g){var v=R[g[0]]||'';var ok=v==='Sim';return '<div class="row"><span>'+g[1]+'</span><b style="color:'+(ok?'var(--ok)':'var(--lar)')+'">'+(ok?'domina':(v==='Não'?'ponto a desenvolver':'precisa reforçar'))+'</b></div>';}).join('');
       document.getElementById('cNome').textContent=n;
       var cw=document.getElementById('cWhats'); cw.href=wa('Oi! Sou '+n+', '+(R.tipo_dist||'distribuidor').toLowerCase()+' de químicos em '+(R.cidade||'')+'. Quero o curso de Processo de Lavagem com o grupo de distribuidores.');
       cw.addEventListener('click',function(){px('trackCustom','CliqueCursoDistribuidor',{quiz:'mentoria'});});
