@@ -335,9 +335,9 @@ ul.lista{margin:0;padding-left:20px;display:flex;flex-direction:column;gap:6px}
    <p class="muted" id="aConta"></p>
    <div class="alerta">
     <p><b>Esse dinheiro sai sem aparecer no caixa:</b> é água, produto, energia e mão de obra lavando a mesma peça duas vezes.</p>
-    <p>Pelo seu perfil, você se qualifica para o <b>Diagnóstico do Relave</b>: uma conversa individual com o Ivan para olhar a sua operação e mostrar onde está a perda.</p>
+    <p>Pelo seu perfil, você se qualifica para o <b>Diagnóstico Estratégico</b> com o Ivan. Antes, assista ao vídeo de 5 minutos: ele mostra como uma lavanderia saiu de 35% para 3% de relave em 4 dias, com o mesmo produto.</p>
    </div>
-   <a class="btn" id="aAgendar" href="#" target="_blank" rel="noopener">Agendar meu diagnóstico</a>
+   <a class="btn" id="aAgendar" href="../industrial/">Assistir ao vídeo (5 min)</a>
    <a class="btn2" id="aWhats" href="#" target="_blank" rel="noopener">Prefiro falar no WhatsApp</a>
    <p class="note">Vagas limitadas por mês. A equipe da Spuma confirma o horário com você.</p>
   </div>
@@ -399,7 +399,7 @@ ul.lista{margin:0;padding-left:20px;display:flex;flex-direction:column;gap:6px}
     if(!lav) return 'outro';
     var dono=R.quem_e==='Dono de lavanderia'||R.quem_e==='Hotel ou hospital';
     var tipoOk=R.tipo==='Industrial'||R.tipo==='Própria';
-    var kgOk=R.kg_dia==='600 a 1.500 kg'||R.kg_dia==='Mais de 1.500 kg';
+    var kgOk=R.kg_dia==='200 a 600 kg'||R.kg_dia==='600 a 1.500 kg'||R.kg_dia==='Mais de 1.500 kg';
     var maqOk=R.maquinas==='2 ou 3'||R.maquinas==='4 ou mais';
     var invOk=R.investimento==='Sim'||R.investimento==='Sim, parcelado';
     return (dono&&tipoOk&&kgOk&&maqOk&&invOk)?'dono_qualificado':'lavanderia';
@@ -440,8 +440,8 @@ ul.lista{margin:0;padding-left:20px;display:flex;flex-direction:column;gap:6px}
       document.getElementById('aNome').textContent=n;
       document.getElementById('aValor').textContent=brl(perda)+' por mês';
       document.getElementById('aConta').textContent=conta;
-      var cal=CAL+'?name='+encodeURIComponent(n)+'&a1='+encodeURIComponent(R.cidade||'');
-      var aA=document.getElementById('aAgendar'); aA.href=cal; aA.addEventListener('click',function(){px('trackCustom','CliqueAgendar',{quiz:'mentoria'});});
+      var cal='../industrial/?nome='+encodeURIComponent(n)+'&cidade='+encodeURIComponent(R.cidade||'')+(TESTE?'&teste=1':'')+(qs.get('utm_content')?'&utm_content='+encodeURIComponent(qs.get('utm_content')):'');
+      var aA=document.getElementById('aAgendar'); aA.href=cal; aA.addEventListener('click',function(){px('trackCustom','CliqueVSLIndustrial',{quiz:'mentoria'});});
       document.getElementById('aWhats').href=wa('Oi! Fiz o diagnóstico do relave ('+brl(perda)+'/mês) e quero agendar a conversa com o Ivan. Sou '+n+', de '+(R.cidade||'')+'.');
     } else if(pf==='distribuidor'){
       document.getElementById('rC').classList.add('on');
@@ -457,7 +457,13 @@ ul.lista{margin:0;padding-left:20px;display:flex;flex-direction:column;gap:6px}
       document.getElementById('bValor').textContent= temConta ? brl(perda)+' por mês' : '';
       document.getElementById('bConta').textContent= temConta ? conta : '';
       var p=new URLSearchParams(); ['utm_source','utm_medium','utm_campaign','utm_content'].forEach(function(k){ if(qs.get(k)) p.set(k,qs.get(k)); }); p.set('origem','quiz-mentoria');
-      document.getElementById('bVideo').href='../?'+p.toString();
+      var bv=document.getElementById('bVideo'), ind=R.tipo==='Industrial'||R.tipo==='Própria';
+      if(ind){ bv.textContent='Quero o curso Processo de Lavagem'; bv.target='_blank';
+        bv.href=wa('Oi! Sou '+n+', de '+(R.cidade||'')+'. Fiz o diagnóstico do relave e quero o curso de Processo de Lavagem.');
+        bv.addEventListener('click',function(){px('trackCustom','CliqueCursoProcesso',{quiz:'mentoria'});}); }
+      else if(R.quem_e==='Vou abrir'){ bv.textContent='Falar com a equipe da Spuma'; bv.target='_blank';
+        bv.href=wa('Oi! Sou '+n+', de '+(R.cidade||'')+'. Vou abrir uma lavanderia e quero orientação da Spuma.'); }
+      else bv.href='../?'+p.toString();
     }
   }
 })();
