@@ -1,0 +1,180 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Imersão Processo de Lavagem · Alunos | Spuma Academy</title>
+<meta name="robots" content="noindex">
+<link rel="icon" href="../img/logo.png">
+<script>
+!function(f,b,e,v,n,t,s){if(f.fbq)return;n=f.fbq=function(){n.callMethod?n.callMethod.apply(n,arguments):n.queue.push(arguments)};if(!f._fbq)f._fbq=n;n.push=n;n.loaded=!0;n.version='2.0';n.queue=[];t=b.createElement(e);t.async=!0;t.src=v;s=b.getElementsByTagName(e)[0];s.parentNode.insertBefore(t,s)}(window,document,'script','https://connect.facebook.net/en_US/fbevents.js');
+if(!/[?&]teste=1/.test(location.search)){fbq('init','1608967560405738');fbq('track','PageView');}
+</script>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@500;600;700;800;900&display=swap">
+<style>
+:root{--ind:#24046f;--mag:#f230b8;--lar:#f7a93a;--ok:#25d366;--txt:#efeaff;--muted:#b9b0e6;--card:rgba(255,255,255,.06);--line:rgba(255,255,255,.14)}
+*{box-sizing:border-box}html,body{margin:0}
+body{font-family:Inter,system-ui,sans-serif;color:#fff;background:radial-gradient(1200px 700px at 20% 0%,#3a0f9a 0%,#24046f 45%,#0b0128 100%) fixed;min-height:100vh}
+.wrap{max-width:640px;margin:0 auto;padding:22px 16px 60px}
+.logo{display:block;height:32px;margin:0 auto 18px}
+.eyebrow{display:block;text-align:center;font-size:12px;font-weight:800;letter-spacing:.14em;color:var(--lar);text-transform:uppercase;margin-bottom:10px}
+h1{font-size:clamp(24px,5.5vw,34px);line-height:1.15;text-align:center;margin:0 0 12px;font-weight:900}
+h1 span{background:linear-gradient(90deg,var(--mag),var(--lar));-webkit-background-clip:text;background-clip:text;color:transparent}
+.sub{text-align:center;color:var(--txt);font-size:16px;line-height:1.5;margin:0 0 22px}
+.prog{height:6px;background:rgba(255,255,255,.12);border-radius:9px;overflow:hidden;margin:0 0 18px}
+.prog i{display:block;height:100%;width:0;background:linear-gradient(90deg,var(--mag),var(--lar));transition:width .3s}
+.step{display:none;background:var(--card);border:1px solid var(--line);border-radius:18px;padding:22px 18px}
+.step.on{display:block;animation:up .35s ease}
+@keyframes up{from{opacity:0;transform:translateY(12px)}to{opacity:1;transform:none}}
+.q{font-size:19px;font-weight:800;margin:0 0 6px}
+.h{color:var(--muted);font-size:14px;margin:0 0 16px}
+.opt{display:block;width:100%;text-align:left;margin:0 0 10px;padding:15px 16px;border-radius:14px;border:1px solid var(--line);background:rgba(255,255,255,.04);color:#fff;font:600 16px Inter,sans-serif;cursor:pointer}
+.opt:hover,.opt.sel{border-color:var(--lar);background:rgba(247,169,58,.14)}
+input,textarea{width:100%;padding:15px 16px;border-radius:14px;border:1px solid var(--line);background:rgba(0,0,0,.25);color:#fff;font:500 16px Inter,sans-serif;margin:0 0 12px}
+textarea{min-height:90px;resize:vertical}
+.go{display:block;width:100%;padding:17px;border:0;border-radius:999px;background:linear-gradient(90deg,var(--mag),var(--lar));color:#1b0a40;font:900 17px Inter,sans-serif;cursor:pointer}
+.go[disabled]{opacity:.45;cursor:default}
+.btn{display:flex;align-items:center;justify-content:center;gap:10px;width:100%;padding:19px 16px;border-radius:999px;background:var(--ok);color:#06331a;font-weight:900;font-size:18px;text-decoration:none;box-shadow:0 12px 36px rgba(37,211,102,.35);margin:16px 0 0}
+.btn2{display:block;text-align:center;padding:17px 16px;border-radius:999px;background:linear-gradient(90deg,var(--mag),var(--lar));color:#1b0a40;font-weight:900;font-size:16px;text-decoration:none;margin:12px 0 0}
+.btn3{display:block;text-align:center;padding:15px 16px;border-radius:999px;border:1px solid var(--line);color:#fff;font-weight:700;font-size:15px;text-decoration:none;margin:10px 0 0}
+.res p{color:var(--txt);line-height:1.55;font-size:16px}
+.tag{display:inline-block;font-size:12px;font-weight:800;letter-spacing:.1em;color:var(--lar);text-transform:uppercase;margin:0 0 8px}
+.back{background:none;border:0;color:var(--muted);font:600 14px Inter,sans-serif;margin:12px 0 0;cursor:pointer}
+.foot{text-align:center;color:var(--muted);font-size:12px;margin-top:36px}
+.foot a{color:var(--muted)}
+</style>
+</head>
+<body>
+<div class="wrap">
+ <img class="logo" src="../img/logo.png" alt="Spuma Academy">
+ <span class="eyebrow">Imersão Processo de Lavagem · Seg 14/12 · 18h às 21h</span>
+ <h1>Aluno Spuma: sua vaga é <span>gratuita</span></h1>
+ <p class="sub">Responda 6 perguntas rápidas (1 minuto). Se a imersão for para você, o botão do grupo aparece no final.</p>
+ <div class="prog"><i id="bar"></i></div>
+
+ <form id="f" onsubmit="return false">
+  <div class="step on" data-k="nome">
+   <p class="q">Como você se chama?</p>
+   <input id="nome" autocomplete="name" placeholder="Seu nome">
+   <input id="whats" inputmode="tel" autocomplete="tel" placeholder="Seu WhatsApp com DDD">
+   <button class="go" id="g1" type="button" disabled>Continuar</button>
+  </div>
+
+  <div class="step" data-k="segmento">
+   <p class="q">Onde você lava roupa?</p>
+   <p class="h">Escolha o que mais parece com você.</p>
+   <button class="opt" type="button" data-v="Lavanderia industrial">Lavanderia industrial</button>
+   <button class="opt" type="button" data-v="Hotel, pousada ou resort">Hotel, pousada ou resort</button>
+   <button class="opt" type="button" data-v="Motel">Motel</button>
+   <button class="opt" type="button" data-v="Hospital ou clínica">Hospital ou clínica</button>
+   <button class="opt" type="button" data-v="Lavanderia doméstica ou self-service">Lavanderia doméstica ou self-service</button>
+   <button class="opt" type="button" data-v="Não tenho lavanderia">Ainda não tenho lavanderia / vendo produtos</button>
+  </div>
+
+  <div class="step" data-k="maquinas">
+   <p class="q">Vocês usam máquina industrial?</p>
+   <p class="h">Lavadora extratora, lavadora industrial ou de barreira.</p>
+   <button class="opt" type="button" data-v="Sim">Sim</button>
+   <button class="opt" type="button" data-v="Não, máquina doméstica">Não, máquina doméstica / comercial</button>
+   <button class="opt" type="button" data-v="Vou comprar">Ainda não, mas vou comprar</button>
+  </div>
+
+  <div class="step" data-k="porte">
+   <p class="q">Quantos quilos vocês lavam por dia?</p>
+   <button class="opt" type="button" data-v="Até 100 kg">Até 100 kg</button>
+   <button class="opt" type="button" data-v="100 a 300 kg">100 a 300 kg</button>
+   <button class="opt" type="button" data-v="300 a 600 kg">300 a 600 kg</button>
+   <button class="opt" type="button" data-v="Mais de 600 kg">Mais de 600 kg</button>
+   <button class="opt" type="button" data-v="Não sei">Não sei</button>
+  </div>
+
+  <div class="step" data-k="nivel">
+   <p class="q">Quanto da roupa volta para relavar hoje?</p>
+   <button class="opt" type="button" data-v="Até 5%">Até 5%</button>
+   <button class="opt" type="button" data-v="5 a 10%">5 a 10%</button>
+   <button class="opt" type="button" data-v="10 a 20%">10 a 20%</button>
+   <button class="opt" type="button" data-v="Mais de 20%">Mais de 20%</button>
+   <button class="opt" type="button" data-v="Não sei">Não sei medir</button>
+  </div>
+
+  <div class="step" data-k="mancha">
+   <p class="q">Qual a sua maior dor hoje?</p>
+   <button class="opt" type="button" data-v="Manchas que não saem">Manchas que não saem</button>
+   <button class="opt" type="button" data-v="Enxoval cinza ou amarelado">Enxoval cinza ou amarelado</button>
+   <button class="opt" type="button" data-v="Muito relave">Muita peça voltando para relavar</button>
+   <button class="opt" type="button" data-v="Custo alto de químico">Custo alto de químico, água ou energia</button>
+   <button class="opt" type="button" data-v="Peças estragando rápido">Peças estragando rápido</button>
+   <button class="opt" type="button" data-v="Equipe sem padrão">Equipe sem padrão de lavagem</button>
+   <textarea id="dor" placeholder="Quer contar mais? (opcional)"></textarea>
+   <button class="go" id="gf" type="button" disabled>Ver meu resultado</button>
+  </div>
+ </form>
+
+ <div class="step res" id="rOk">
+  <span class="tag">Você é muito bem-vindo(a)</span>
+  <p class="q" id="okT">Essa imersão foi feita para você.</p>
+  <p>Na segunda, 14/12, das 18h às 21h, o Ivan monta ao vivo o processo de lavagem para levar o relave para no máximo 6%. Como você é aluno, não paga nada. Entre no grupo da imersão: é por lá que sai o link da aula.</p>
+  <a class="btn" id="wa" href="https://chat.whatsapp.com/BtfcZQBR3d85HyFsuU0bVX" target="_blank" rel="noopener">Entrar no grupo da imersão</a>
+ </div>
+
+ <div class="step res" id="rNo">
+  <span class="tag">Obrigado por responder</span>
+  <p class="q">A imersão é focada em quem lava com máquina industrial.</p>
+  <p id="noT">Para o seu caso, estes dois caminhos vão te ajudar mais. Você continua recebendo todos os treinamentos novos pelo grupo de alunos.</p>
+  <a class="btn2" id="c1" href="https://www.spumaacademy.com.br/processodelavagem" target="_blank" rel="noopener">Curso Processo de Lavagem</a>
+  <a class="btn3" id="c2" href="https://manchas.spumaacademy.com.br/" target="_blank" rel="noopener">Tratamento Intensivo de Manchas</a>
+ </div>
+
+ <p class="foot">Spuma Academy · Grupo Spuma · <a href="../privacidade.html">Privacidade</a></p>
+</div>
+<script>
+(function(){
+ var SB='https://hxnkkzvalxbcdjqxwrqt.supabase.co/rest/v1/quiz_leads';
+ var KEY='sb_publishable_msyT-c2J0qNjkzo1iUUbUQ_9bCChaA4';
+ var qs=new URLSearchParams(location.search), TESTE=qs.get('teste')==='1';
+ var px=function(){ if(TESTE) return; try{ fbq.apply(null,arguments); }catch(e){} };
+ var steps=[].slice.call(document.querySelectorAll('#f .step')), i=0, R={};
+ var bar=document.getElementById('bar');
+ function show(n){ steps.forEach(function(s,k){ s.classList.toggle('on',k===n); }); i=n; bar.style.width=(n/steps.length*100)+'%'; window.scrollTo({top:0,behavior:'smooth'}); }
+ var nome=document.getElementById('nome'), wh=document.getElementById('whats'), g1=document.getElementById('g1');
+ function chk(){ g1.disabled=!(nome.value.trim().length>1 && wh.value.replace(/\D/g,'').length>=10); }
+ nome.addEventListener('input',chk); wh.addEventListener('input',chk);
+ g1.addEventListener('click',function(){ R.nome=nome.value.trim(); R.whatsapp=wh.value.replace(/\D/g,''); px('trackCustom','QuizAlunoInicio'); show(1); });
+ steps.forEach(function(s,k){
+  if(k>0){ var b=document.createElement('button'); b.type='button'; b.className='back'; b.textContent='← voltar'; b.onclick=function(){ show(k-1); }; s.appendChild(b); }
+  [].forEach.call(s.querySelectorAll('.opt'),function(o){
+   o.addEventListener('click',function(){
+    [].forEach.call(s.querySelectorAll('.opt'),function(x){ x.classList.remove('sel'); }); o.classList.add('sel');
+    R[s.dataset.k]=o.dataset.v;
+    if(s.dataset.k==='mancha'){ document.getElementById('gf').disabled=false; } else { setTimeout(function(){ show(k+1); },180); }
+   });
+  });
+ });
+ document.getElementById('gf').addEventListener('click',fim);
+ var IND=['Lavanderia industrial','Hotel, pousada ou resort','Motel','Hospital ou clínica'];
+ function fim(){
+  var qual = IND.indexOf(R.segmento)>=0 && R.maquinas==='Sim';
+  var extra=document.getElementById('dor').value.trim();
+  bar.style.width='100%';
+  steps.forEach(function(s){ s.classList.remove('on'); });
+  var dados={nome:R.nome,whatsapp:R.whatsapp,segmento:R.segmento,tipo_lavanderia:R.segmento,maquinas:R.maquinas,porte:R.porte,nivel:R.nivel,mancha:R.mancha,qualificado:qual,pagina:'imersao-14-12-alunos',utm_source:qs.get('utm_source')||'grupo-alunos',utm_campaign:'imersao-14-12',respostas:{dor_texto:extra,origem:'grupo de alunos'}};
+  if(!TESTE){ try{ fetch(SB,{method:'POST',headers:{'apikey':KEY,'Authorization':'Bearer '+KEY,'Content-Type':'application/json','Prefer':'return=minimal'},body:JSON.stringify(dados),keepalive:true}); }catch(x){} }
+  var pn=(R.nome||'').split(' ')[0];
+  if(qual){
+   document.getElementById('okT').textContent=(pn?pn+', ':'')+'essa imersão foi feita para você.';
+   document.getElementById('rOk').classList.add('on');
+   px('track','Lead',{content_name:'Imersao 14-12 alunos',qualificado:true});
+   document.getElementById('wa').addEventListener('click',function(){ px('trackCustom','EntrouGrupoImersao'); });
+  } else {
+   var dom = R.segmento==='Lavanderia doméstica ou self-service' || R.mancha==='Manchas que não saem';
+   if(dom){ var c1=document.getElementById('c1'), c2=document.getElementById('c2'); c1.parentNode.insertBefore(c2,c1); c2.className='btn2'; c1.className='btn3'; }
+   document.getElementById('rNo').classList.add('on');
+   px('track','Lead',{content_name:'Imersao 14-12 alunos',qualificado:false});
+   ['c1','c2'].forEach(function(id){ document.getElementById(id).addEventListener('click',function(){ px('trackCustom','CliqueCurso_'+id); }); });
+  }
+ }
+})();
+</script>
+</body>
+</html>
