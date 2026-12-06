@@ -53,11 +53,11 @@ const lots = [
   { label: "Último lote", price: "197", active: false, items: ["Última faixa de valor antes da imersão"], cta: null },
 ];
 const modules = [
-  { number: "01", title: "Diagnóstico da operação", items: ["Máquinas, produtos e processo atual", "Sujeira ou mancha? como diferenciar", "Como medir o relave contando peça", "Onde está a perda"] },
-  { number: "02", title: "Montagem do processo", items: ["Etapas do processo", "Quantidade de cada produto", "Tempo de batida e nível de água", "Carga certa da máquina"] },
-  { number: "03", title: "Sujeira e mancha dentro do processo", items: ["Tipos de sujeira e como remover", "Manchas oxidantes e redutoras", "Quando entra cada produto", "Erros que geram relave"] },
-  { number: "04", title: "Otimização", items: ["Testar o processo 3 vezes", "Contar peças e fotografar o que volta", "Ajustar até ficar abaixo de 6%", "Padronizar para a equipe"] },
-  { number: "05", title: "Custo sob controle", items: ["Quanto custa lavar cada quilo", "O que está sobrando no processo", "Como baixar o custo sem perder resultado", "Próximos passos"] },
+  { number: "01", title: "Diagnóstico da operação", items: ["Máquinas, produtos e processo atual", "A máquina e a água: carga lotada, ferro e dureza que nenhum processo resolve sozinho", "Sujeira ou mancha? como diferenciar", "Como medir o relave contando peça", "Onde está a perda"] },
+  { number: "02", title: "Montagem do processo", items: ["As 5 etapas: umectação, pré-lavagem, lavagem e alvejamento, enxágue, neutralização e amaciamento", "Quantidade de cada produto", "Tempo de batida e nível de água", "Carga certa da máquina", "Como compensar quando a máquina não aquece"] },
+  { number: "03", title: "Sujeira e mancha dentro do processo", items: ["Protetor solar e clorexidina: a mancha da alta temporada", "Tipos de sujeira e como remover", "Manchas oxidantes e redutoras", "Roupa amarelada, acinzentada ou áspera: o problema está no fim do processo", "Quando entra cada produto", "Erros que geram relave"] },
+  { number: "04", title: "Otimização", items: ["Testar o processo 3 vezes", "Contar peças e fotografar o que volta", "Ajustar rumo à meta de até 6%", "Padronizar para a equipe"] },
+  { number: "05", title: "Custo sob controle", items: ["Você sai sabendo quanto custa o seu quilo lavado (químico, água, energia e mão de obra)", "O que está sobrando no processo", "Como baixar o custo sem perder resultado", "Próximos passos: condição especial no final da imersão para quem quiser seguir comigo"] },
 ];
 const basics = [
   "Relave não é normal: é dinheiro saindo da operação todo dia.",
@@ -67,13 +67,13 @@ const basics = [
 ];
 type BonusCard = { seal: string; title: string; text: string; image?: string; alt?: string };
 const bonusCards: BonusCard[] = [
-  { seal: "B1", title: "Modelo de Processo de Lavagem", text: "Planilha com as etapas, quantidades e tempos para você preencher durante a imersão." },
-  { seal: "B2", title: "Ficha de Contagem de Relave", text: "A ficha para a equipe contar peça por peça e medir o relave de verdade." },
+  { seal: "B1", title: "Planilha de Processo e Custo", text: "Planilha em Excel que monta o seu processo etapa por etapa e calcula o custo por quilo lavado. Você preenche junto comigo durante a imersão." },
+  { seal: "B2", title: "Ficha de Contagem de Relave", text: "A ficha para a equipe contar peça por peça e medir o relave de verdade. Chega no grupo logo após a compra, para você contar 2 dias antes da imersão." },
   { seal: "B3", title: "Tabela de Manchas Spuma", text: "Pôster A3 para imprimir e colar na lavanderia: 14 manchas com o tipo (oxidação ou redução), o produto certo, a temperatura e o que nunca fazer.", image: "https://manchas.spumaacademy.com.br/img/aula97/tabela-manchas-thumb.jpg", alt: "Prévia da Tabela de Manchas Spuma" },
 ];
-const method = [["Identifique", "O que está no tecido?"], ["Entenda", "Qual mecanismo consegue remover aquilo?"], ["Escolha", "Qual produto e processo fazem sentido?"], ["Aplique", "Qual concentração, sequência, tempo e condição de uso?"], ["Avalie", "O resultado foi obtido sem comprometer o tecido?"]];
+const method = [["Diagnosticar", "Máquina, água, produtos e quanto está voltando hoje."], ["Separar e carregar", "Tipo de peça, nível de sujeira e carga certa da máquina."], ["Montar as etapas", "Produto, dose, tempo, temperatura e nível de água em cada etapa."], ["Testar e contar", "Rodar o processo, contar as peças e fotografar o que volta."], ["Calcular e padronizar", "Custo por quilo e um processo que a equipe repete todo dia."]];
 const why = ["Porque cada peça relavada é paga duas vezes", "Porque trocar de fornecedor sem corrigir o processo não resolve", "Porque processo sem controle desperdiça máquina e mão de obra toda semana"];
-const audience = ["Donos de lavanderia industrial", "Hotéis, pousadas, motéis e resorts com lavanderia própria", "Hospitais com lavanderia interna", "Gestores e responsáveis técnicos", "Líderes de produção da lavanderia"];
+const bring = ["Os dados da máquina: capacidade em kg, se aquece e se tem dosadora", "Os produtos que você usa, com o tamanho da bombona e o preço", "O processo atual: etapas, tempos e doses (uma foto do programa da máquina já serve)", "O relave de 2 dias, contado com a ficha que enviamos no grupo logo após a compra", "Fotos das peças que voltam para relavar", "De preferência, um computador para preencher a planilha junto comigo"];
 const testimonials = [
   { image: johannaUrl, name: "Johanna", context: "Gerência hoteleira" },
   { image: antonioUrl, name: "Antônio", context: "Lavanderia de hotel" },
@@ -88,6 +88,13 @@ const faqs = [
   ["Onde vai ser?", "Online, pelo Google Meet, com transmissão também no YouTube. O link chega no grupo de WhatsApp da imersão."],
   ["Vou ver manchas também?", "Sim, dentro do processo: como tratar sujeira e mancha em cada etapa. O foco é o processo de lavagem completo."],
   ["Vai ficar gravada?", "Quem se inscreve recebe os avisos e o link no grupo. Assista ao vivo para tirar suas dúvidas com o Ivan."],
+  ["Funciona com o produto que eu já uso?", "Sim. A imersão é sobre processo e vale para qualquer fornecedor."],
+  ["Minha máquina não aquece. Serve para mim?", "Sim. Vamos ver como compensar com química e tempo."],
+  ["Preciso preparar alguma coisa?", "Sim. Veja a seção \"O que você precisa trazer\": com esses dados você sai com o seu processo montado."],
+  ["Vou conseguir tirar dúvida do meu caso?", "Sim. Teremos um bloco de perguntas ao vivo no final."],
+  ["Posso levar minha equipe?", "Sim. O ingresso vale por tela: sua equipe pode assistir junto com você."],
+  ["Qual a diferença entre a imersão e o curso Como Montar um Processo de Lavagem?", "A imersão é ao vivo e aplicada ao seu caso. O curso são 25 aulas gravadas para você consultar sempre que precisar."],
+  ["Hospital: a imersão fala de desinfecção?", "Entra dentro do processo, mas o foco não é a norma hospitalar."],
   ["Como recebo o acesso?", "Logo após a compra você recebe o acesso por e-mail e o link do grupo de WhatsApp da imersão, onde enviamos o link da aula e todos os avisos."],
 ];
 
@@ -127,7 +134,7 @@ function LandingPage() {
             <div className="hero-card text-center lg:text-left">
               <div className="eyebrow mx-auto lg:mx-0">Imersão Processo de Lavagem</div>
               <h1 className="mt-5 font-display text-3xl font-black uppercase leading-[1.05] md:text-5xl">Sua lavanderia lava a mesma peça duas vezes — <span className="text-brand-warm">e paga por isso todo dia.</span></h1>
-              <p className="mt-4 text-base leading-relaxed text-hero-muted md:text-lg">Na segunda-feira, 14/12/2026, das 18h às 21h, eu vou te ajudar a montar o processo de lavagem da sua lavanderia, etapa por etapa, para levar o relave para no máximo 6%. Com o produto que você já usa.</p>
+              <p className="mt-4 text-base leading-relaxed text-hero-muted md:text-lg">Na segunda-feira, 14/12/2026, das 18h às 21h, eu vou te ajudar a montar o processo de lavagem da sua lavanderia, etapa por etapa, com o caminho para levar o relave para até 6%. Com o produto que você já usa.</p>
               <div className="solar-note mt-5"><Sparkles size={19} /><p>Para quem lava com máquina industrial: lavanderia industrial, hotel, pousada, motel, resort ou hospital.</p></div>
               <div className="event-grid mt-6"><div><span>Data</span><strong>Seg, 14/12</strong></div><div><span>Horário</span><strong>18h às 21h</strong></div><div><span>Formato</span><strong>Imersão ao vivo</strong></div></div>
               <div className="mt-6"><Countdown /></div>
@@ -179,7 +186,7 @@ function LandingPage() {
 
       <section className="section-pad band-line"><div className="page-shell">
         <SectionTitle kicker="Formato">O que é a Imersão Processo de Lavagem?</SectionTitle>
-        <p className="mx-auto mt-6 max-w-3xl text-center text-lg leading-relaxed text-ink-muted">Três horas ao vivo, mão na massa, para você sair com o processo de lavagem da sua lavanderia montado — e o caminho para baixar o relave para no máximo 6%.</p>
+        <p className="mx-auto mt-6 max-w-3xl text-center text-lg leading-relaxed text-ink-muted">Três horas ao vivo, mão na massa, para você sair com o processo de lavagem da sua lavanderia montado — e o caminho para levar o relave para até 6%.</p>
       </div></section>
 
       <section className="section-pad band-line"><div className="page-shell">
@@ -197,7 +204,7 @@ function LandingPage() {
           <h3>{bonus.title}</h3>
           <p>{bonus.text}</p>
         </article>)}</div>
-        <p className="mt-8 text-center text-sm text-ink-muted">Os bônus são enviados no grupo da imersão, junto com o link da transmissão.</p>
+        <p className="mt-8 text-center text-sm text-ink-muted">A Ficha de Contagem chega no grupo logo após a compra. Os outros bônus vão no grupo junto com o link da transmissão.</p>
         <div className="mt-6 flex justify-center"><Cta>Quero entrar e ver o passo a passo</Cta></div>
       </div></section>
 
@@ -209,13 +216,13 @@ function LandingPage() {
       <section className="section-pad band-line"><div className="page-shell">
         <SectionTitle kicker="Impacto">Por que isso é essencial para você</SectionTitle>
         <div className="why-grid mt-10">{why.map((item) => <div className="why-card" key={item}>{item}</div>)}</div>
-        <div className="why-card mt-4 justify-center text-center">Uma lavanderia de 1.000 kg por dia com 10% de relave perde uns R$ 72 mil por ano.</div>
+        <div className="why-card mt-4 flex-col justify-center text-center">Uma lavanderia de 1.000 kg por dia com 10% de relave perde uns R$ 72 mil por ano.<small className="mt-2 block text-xs font-normal opacity-70">Considerando R$ 2,00 por kg lavado: 1.000 kg × 10% × R$ 2,00 × 360 dias.</small></div>
         <div className="impact-grid mt-10">{["Menos retrabalho", "Menos desperdício", "Maior aproveitamento da capacidade", "Maior controle do processo"].map((item) => <div className="border-white/10" key={item}><Check /><strong>{item}</strong></div>)}</div>
       </div></section>
 
       <section className="section-pad bg-brand text-on-brand"><div className="page-shell grid gap-12 lg:grid-cols-[1.1fr_.9fr] lg:items-center">
-        <div><span className="inline-flex items-center gap-2 text-sm font-bold uppercase"><Settings2 size={17} /> Para quem é</span><h2 className="mt-5 max-w-3xl font-display text-4xl font-black uppercase leading-tight md:text-6xl">Para quem lava com máquina industrial e quer parar de relavar.</h2></div>
-        <div className="space-y-3">{audience.map((item) => <div className="audience-item" key={item}><Check size={18} /><span>{item}</span></div>)}</div>
+        <div><span className="inline-flex items-center gap-2 text-sm font-bold uppercase"><Settings2 size={17} /> O que você precisa trazer</span><h2 className="mt-5 max-w-3xl font-display text-4xl font-black uppercase leading-tight md:text-6xl">Para sair com o SEU processo montado, separe antes do dia 14.</h2></div>
+        <div className="space-y-3">{bring.map((item) => <div className="audience-item" key={item}><Check size={18} /><span>{item}</span></div>)}</div>
       </div></section>
 
       <section className="section-pad band-line"><div className="page-shell">
@@ -248,7 +255,7 @@ function LandingPage() {
       <section className="section-pad band-line"><div className="page-shell">
         <div className="guarantee-band">
           <div className="guarantee-seal"><ShieldCheck size={26} /><span className="mt-1 text-lg">7 dias</span><span className="text-[.6rem]">Garantia</span></div>
-          <div><h3 className="font-display text-2xl font-black uppercase md:text-3xl">Garantia + acesso</h3><p className="mt-3 text-lg leading-relaxed text-ink-muted">Sua inscrição fica protegida pela garantia oficial exibida no checkout. Você entra, assiste e decide com segurança dentro do prazo informado.</p></div>
+          <div><h3 className="font-display text-2xl font-black uppercase md:text-3xl">Garantia + acesso</h3><p className="mt-3 text-lg leading-relaxed text-ink-muted">7 dias de garantia: se não gostar, devolvemos 100% do valor. Você entra, assiste e decide com segurança.</p></div>
         </div>
       </div></section>
 
