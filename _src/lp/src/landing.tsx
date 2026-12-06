@@ -48,9 +48,7 @@ const discover = [
   "Como medir o relave de verdade e saber quanto custa lavar cada quilo de roupa.",
 ];
 const lots = [
-  { label: "Lote atual", price: "29,90", active: true, items: ["Imersão ao vivo em 14/12/2026, das 18h às 21h", "Montagem do processo de lavagem etapa por etapa", "Otimização do processo e análise de custo por quilo"], cta: "Quero minha vaga" },
-  { label: "Próximo lote", price: "97", active: false, items: ["Mesmo conteúdo, valor mais alto"], cta: null },
-  { label: "Último lote", price: "197", active: false, items: ["Última faixa de valor antes da imersão"], cta: null },
+  { label: "Ingresso", price: "29,90", active: true, items: ["Imersão ao vivo em 14/12/2026, das 18h às 21h", "Montagem do processo de lavagem etapa por etapa", "Otimização do processo e análise de custo por quilo"], cta: "Quero minha vaga" },
 ];
 const modules = [
   { number: "01", title: "Diagnóstico da operação", items: ["Máquinas, produtos e processo atual", "A máquina e a água: carga lotada, ferro e dureza que nenhum processo resolve sozinho", "Sujeira ou mancha? como diferenciar", "Como medir o relave contando peça", "Onde está a perda"] },
@@ -70,6 +68,7 @@ const bonusCards: BonusCard[] = [
   { seal: "B1", title: "Planilha de Processo e Custo", text: "Planilha em Excel que monta o seu processo etapa por etapa e calcula o custo por quilo lavado. Você preenche junto comigo durante a imersão." },
   { seal: "B2", title: "Ficha de Contagem de Relave", text: "A ficha para a equipe contar peça por peça e medir o relave de verdade. Chega no grupo logo após a compra, para você contar 2 dias antes da imersão." },
   { seal: "B3", title: "Tabela de Manchas Spuma", text: "Pôster A3 para imprimir e colar na lavanderia: 14 manchas com o tipo (oxidação ou redução), o produto certo, a temperatura e o que nunca fazer.", image: "https://manchas.spumaacademy.com.br/img/aula97/tabela-manchas-thumb.jpg", alt: "Prévia da Tabela de Manchas Spuma" },
+  { seal: "B4", title: "Pôster das 5 Etapas do Processo", text: "Pôster para colar na parede da lavanderia: as 5 etapas do processo de lavagem em ordem, para a equipe seguir todo dia." },
 ];
 const method = [["Diagnosticar", "Máquina, água, produtos e quanto está voltando hoje."], ["Separar e carregar", "Tipo de peça, nível de sujeira e carga certa da máquina."], ["Montar as etapas", "Produto, dose, tempo, temperatura e nível de água em cada etapa."], ["Testar e contar", "Rodar o processo, contar as peças e fotografar o que volta."], ["Calcular e padronizar", "Custo por quilo e um processo que a equipe repete todo dia."]];
 const why = ["Porque cada peça relavada é paga duas vezes", "Porque trocar de fornecedor sem corrigir o processo não resolve", "Porque processo sem controle desperdiça máquina e mão de obra toda semana"];
@@ -87,7 +86,7 @@ const faqs = [
   ["Qual é a data e o horário?", "Segunda-feira, 14/12/2026, das 18h às 21h (horário de Brasília), ao vivo."],
   ["Onde vai ser?", "Online, pelo Google Meet, com transmissão também no YouTube. O link chega no grupo de WhatsApp da imersão."],
   ["Vou ver manchas também?", "Sim, dentro do processo: como tratar sujeira e mancha em cada etapa. O foco é o processo de lavagem completo."],
-  ["Vai ficar gravada?", "Quem se inscreve recebe os avisos e o link no grupo. Assista ao vivo para tirar suas dúvidas com o Ivan."],
+  ["Vai ficar gravada?", "Sim, a imersão fica gravada. O acesso à gravação é vendido à parte, para quem quiser rever. Ao vivo você monta o seu processo comigo e tira as dúvidas do seu caso."],
   ["Funciona com o produto que eu já uso?", "Sim. A imersão é sobre processo e vale para qualquer fornecedor."],
   ["Minha máquina não aquece. Serve para mim?", "Sim. Vamos ver como compensar com química e tempo."],
   ["Preciso preparar alguma coisa?", "Sim. Veja a seção \"O que você precisa trazer\": com esses dados você sai com o seu processo montado."],
@@ -158,8 +157,8 @@ function LandingPage() {
       </div></section>
 
       <section className="section-pad band-line"><div className="page-shell">
-        <SectionTitle kicker="Inscrição">Garanta sua vaga no lote atual</SectionTitle>
-        <div className="lot-grid mt-10">{lots.map((lot) => (
+        <SectionTitle kicker="Inscrição">Garanta sua vaga na imersão</SectionTitle>
+        <div className="lot-grid mt-10" style={{ gridTemplateColumns: "minmax(0, 28rem)", justifyContent: "center" }}>{lots.map((lot) => (
           <article className={`lot-card ${lot.active ? "lot-card-active" : "opacity-70"}`} key={lot.label}>
             <h3>{lot.label}</h3>
             <div className="lot-price">R$ {lot.price}</div>
@@ -197,7 +196,7 @@ function LandingPage() {
       </div></section>
 
       <section className="section-pad band-line"><div className="page-shell">
-        <SectionTitle kicker="Bônus para quem garantir a vaga">Você também leva 3 bônus</SectionTitle>
+        <SectionTitle kicker="Bônus para quem garantir a vaga">Você também leva 4 bônus</SectionTitle>
         <div className="bonus-grid mt-12">{bonusCards.map((bonus) => <article className="bonus-card" key={bonus.seal}>
           <span className="bonus-seal">{bonus.seal}</span>
           {bonus.image && <div className="bonus-thumb-wrap"><img className="bonus-thumb" src={bonus.image} alt={bonus.alt ?? ""} loading="lazy" /></div>}
@@ -246,7 +245,7 @@ function LandingPage() {
           <h2 className="mt-5 font-display text-4xl font-black uppercase md:text-6xl">Imersão Processo de Lavagem</h2>
           <div className="mt-6 flex flex-wrap items-center justify-center gap-x-6 gap-y-2 text-sm font-bold uppercase text-ink-muted"><span>14/12/2026</span><span>18h às 21h</span><span>Ao vivo</span></div>
           <div className="mx-auto mt-8 max-w-md"><Countdown /></div>
-          <div className="mt-8"><span className="text-sm font-bold uppercase text-ink-muted">Ingresso — lote atual</span><div className="mt-2 flex items-start justify-center"><span className="mt-3 text-xl font-bold">R$</span><strong className="price">29,90</strong></div></div>
+          <div className="mt-8"><span className="text-sm font-bold uppercase text-ink-muted">Ingresso</span><div className="mt-2 flex items-start justify-center"><span className="mt-3 text-xl font-bold">R$</span><strong className="price">29,90</strong></div></div>
           <p className="mt-4 text-sm font-bold uppercase text-ink-muted">Depois, o valor sobe para R$ 97 e, em seguida, R$ 197.</p>
           <div className="mt-8 flex justify-center"><Cta>Garantir minha participação</Cta></div>
         </div>

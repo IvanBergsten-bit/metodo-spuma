@@ -9,13 +9,21 @@ const VIDEO_ID = "NnqNTP8Npts";
 const MEMBROS_URL = "https://app.greenn.club/";
 const SUPORTE_WA = "https://wa.me/5571991807051?text=" + encodeURIComponent("Olá! Acabei de comprar um curso da Spuma Academy e preciso de ajuda com o acesso.");
 
-type Produto = { kicker: string; grupo?: string; grupoLabel?: string; texto: string };
+type Oferta = { titulo: string; texto: string; preco: string; link: string; botao: string };
+type Produto = { kicker: string; grupo?: string; grupoLabel?: string; texto: string; oferta?: Oferta };
 const PRODUTOS: Record<string, Produto> = {
   "imersao-14-12": {
     kicker: "Imersão Processo de Lavagem · segunda 14/12, das 18h às 21h",
     grupo: "https://chat.whatsapp.com/BtfcZQBR3d85HyFsuU0bVX",
     grupoLabel: "Entrar no grupo da imersão",
     texto: "Seu lugar está reservado. Assista ao vídeo e entre no grupo do WhatsApp: é por lá que enviamos o link da aula, os lembretes e os materiais.",
+    oferta: {
+      titulo: "Oferta só nesta página: o curso completo",
+      texto: "Leve também o curso Como Montar um Processo de Lavagem: 25 aulas gravadas para você consultar sempre que precisar e aplicar com a sua equipe depois da imersão.",
+      preco: "R$ 290,83",
+      link: "https://payfast.greenn.com.br/one-click/8250",
+      botao: "Quero o curso completo em 1 clique",
+    },
   },
 };
 const PADRAO: Produto = {
@@ -43,6 +51,13 @@ function Obrigado() {
       <div className="mt-10 flex w-full max-w-md flex-col items-stretch gap-3">
         {prod.grupo && <a className="whatsapp-band" href={prod.grupo} target="_blank" rel="noopener noreferrer"><WaIcon />{prod.grupoLabel}</a>}
         <a className="cta" href={MEMBROS_URL} target="_blank" rel="noopener noreferrer">Acessar a área de membros</a>
+        {prod.oferta && <div className="mt-6 rounded-md border border-white/15 bg-white/5 p-5 text-center">
+          <p className="section-kicker">{prod.oferta.titulo}</p>
+          <p className="mt-3 text-base leading-relaxed text-ink-muted">{prod.oferta.texto}</p>
+          <p className="mt-4 text-3xl font-black">{prod.oferta.preco}</p>
+          <p className="text-xs text-ink-muted">no mesmo cartão da compra, sem digitar nada</p>
+          <a className="cta mt-4 inline-flex w-full justify-center" href={prod.oferta.link}>{prod.oferta.botao}</a>
+        </div>}
         <a className="mt-2 text-center text-sm font-bold text-ink-muted underline" href={SUPORTE_WA} target="_blank" rel="noopener noreferrer">Problema com o acesso? Fale com a equipe</a>
       </div>
     </main>
