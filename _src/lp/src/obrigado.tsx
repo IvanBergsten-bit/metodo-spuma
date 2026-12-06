@@ -18,11 +18,11 @@ const PRODUTOS: Record<string, Produto> = {
     grupoLabel: "Entrar no grupo da imersão",
     texto: "Seu lugar está reservado. Assista ao vídeo e entre no grupo do WhatsApp: é por lá que enviamos o link da aula, os lembretes e os materiais.",
     oferta: {
-      titulo: "Oferta só nesta página: o curso completo",
+      titulo: "Para ir além da imersão",
       texto: "Leve também o curso Como Montar um Processo de Lavagem: 25 aulas gravadas para você consultar sempre que precisar e aplicar com a sua equipe depois da imersão.",
       preco: "R$ 290,83",
-      link: "https://payfast.greenn.com.br/one-click/8250",
-      botao: "Quero o curso completo em 1 clique",
+      link: "https://payfast.greenn.com.br/210322",
+      botao: "Quero o curso completo",
     },
   },
 };
@@ -55,7 +55,7 @@ function Obrigado() {
           <p className="section-kicker">{prod.oferta.titulo}</p>
           <p className="mt-3 text-base leading-relaxed text-ink-muted">{prod.oferta.texto}</p>
           <p className="mt-4 text-3xl font-black">{prod.oferta.preco}</p>
-          <p className="text-xs text-ink-muted">no mesmo cartão da compra, sem digitar nada</p>
+          <p className="text-xs text-ink-muted">à vista ou parcelado no cartão, PIX ou boleto</p>
           <a className="cta mt-4 inline-flex w-full justify-center" href={prod.oferta.link}>{prod.oferta.botao}</a>
         </div>}
         <a className="mt-2 text-center text-sm font-bold text-ink-muted underline" href={SUPORTE_WA} target="_blank" rel="noopener noreferrer">Problema com o acesso? Fale com a equipe</a>
