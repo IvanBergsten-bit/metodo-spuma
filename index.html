@@ -82,6 +82,8 @@ a{color:inherit}
 .wrap{max-width:1120px;margin:0 auto;padding-left:max(16px,env(safe-area-inset-left));padding-right:max(16px,env(safe-area-inset-right))}
 .sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
 .esconder{display:none}
+.entrar.esconder{display:none}
+.preco-video{font-size:16px;text-align:center}.preco-video strong{font-size:20px}
 body:not(.liberado) .so-depois{display:none!important}
 .entrar{display:flex;flex-direction:column;align-items:center;gap:8px;margin:18px auto 6px;max-width:420px}.entrar .btn{width:100%;text-align:center}.entrar span{font-size:13px;opacity:.75}
 .ja-sei{text-align:center;margin:10px 0 4px}.ja-sei a{display:inline-block;font-size:14px;font-weight:600;color:var(--navy);text-decoration:underline;text-underline-offset:3px;padding:8px 12px;opacity:.85}.ja-sei a:hover{opacity:1}
@@ -234,6 +236,7 @@ footer p+p{margin-top:6px}
           var s=document.createElement("script");s.src=V.script;s.async=!0;document.head.appendChild(s);})();</script>
       </div>
       <p class="som"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M11 5 6 9H2v6h4l5 4z"/><path d="M15.5 8.5a5 5 0 0 1 0 7"/><path d="M19 5a10 10 0 0 1 0 14"/></svg>Confira se o som do celular está ligado</p>
+      <div class="entrar esconder vt-oferta" id="oferta-video"><p class="preco-video">12x de <strong>R$ 29,90</strong> ou R$ 290,83 à vista</p><a class="btn cta" href="#" data-local="sob-video">Quero o Método Spuma PRO</a><span>Acesso imediato · Garantia de 7 + 30 dias</span></div>
       <ul class="chips" aria-label="Manchas abordadas">
         <li>Protetor solar</li><li>Maquiagem</li><li>Sangue</li><li>Mofo</li><li>Ferrugem</li><li>Clorexidina</li><li>Gordura</li><li>Amarelado</li>
       </ul>
@@ -401,6 +404,7 @@ footer p+p{margin-top:6px}
       var b = document.getElementById('oferta-bloco'), f = document.getElementById('fixo');
       b.classList.remove('esconder'); f.classList.remove('esconder');
       b.style.setProperty('display','block','important');
+      var ov = document.getElementById('oferta-video'); if(ov){ ov.classList.remove('esconder'); ov.style.setProperty('display','flex','important'); }
       if(window.matchMedia('(max-width:759px)').matches) f.style.setProperty('display','block','important');
       else f.style.setProperty('display','none','important');
     }
