@@ -1,0 +1,189 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Quanto o relave te custa? · Calculadora | Spuma Academy</title>
+<meta name="robots" content="noindex">
+<link rel="icon" href="../img/logo.png">
+<script>
+!function(f,b,e,v,n,t,s){if(f.fbq)return;n=f.fbq=function(){n.callMethod?n.callMethod.apply(n,arguments):n.queue.push(arguments)};if(!f._fbq)f._fbq=n;n.push=n;n.loaded=!0;n.version='2.0';n.queue=[];t=b.createElement(e);t.async=!0;t.src=v;s=b.getElementsByTagName(e)[0];s.parentNode.insertBefore(t,s)}(window,document,'script','https://connect.facebook.net/en_US/fbevents.js');
+if(!/[?&]teste=1/.test(location.search)){fbq('init','1608967560405738');fbq('track','PageView');}
+</script>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@500;600;700;800;900&display=swap">
+<style>
+:root{--ind:#24046f;--mag:#f230b8;--lar:#f7a93a;--ok:#25d366;--txt:#efeaff;--muted:#b9b0e6;--card:rgba(255,255,255,.06);--line:rgba(255,255,255,.14)}
+*{box-sizing:border-box}html,body{margin:0}
+body{font-family:Inter,system-ui,sans-serif;color:#fff;background:radial-gradient(1200px 700px at 20% 0%,#3a0f9a 0%,#24046f 45%,#0b0128 100%) fixed;min-height:100vh}
+.wrap{max-width:640px;margin:0 auto;padding:22px 16px 60px}
+.logo{display:block;height:32px;margin:0 auto 18px}
+.eyebrow{display:block;text-align:center;font-size:12px;font-weight:800;letter-spacing:.14em;color:var(--lar);text-transform:uppercase;margin-bottom:10px}
+h1{font-size:clamp(24px,5.5vw,34px);line-height:1.15;text-align:center;margin:0 0 12px;font-weight:900}
+h1 span{background:linear-gradient(90deg,var(--mag),var(--lar));-webkit-background-clip:text;background-clip:text;color:transparent}
+.sub{text-align:center;color:var(--txt);font-size:16px;line-height:1.5;margin:0 0 22px}
+.prog{height:6px;background:rgba(255,255,255,.12);border-radius:9px;overflow:hidden;margin:0 0 18px}
+.prog i{display:block;height:100%;width:0;background:linear-gradient(90deg,var(--mag),var(--lar));transition:width .3s}
+.step{display:none;background:var(--card);border:1px solid var(--line);border-radius:18px;padding:22px 18px}
+.step.on{display:block;animation:up .35s ease}
+@keyframes up{from{opacity:0;transform:translateY(12px)}to{opacity:1;transform:none}}
+.q{font-size:19px;font-weight:800;margin:0 0 6px}
+.h{color:var(--muted);font-size:14px;margin:0 0 16px}
+.opt{display:block;width:100%;text-align:left;margin:0 0 10px;padding:15px 16px;border-radius:14px;border:1px solid var(--line);background:rgba(255,255,255,.04);color:#fff;font:600 16px Inter,sans-serif;cursor:pointer}
+.opt:hover,.opt.sel{border-color:var(--lar);background:rgba(247,169,58,.14)}
+input,textarea{width:100%;padding:15px 16px;border-radius:14px;border:1px solid var(--line);background:rgba(0,0,0,.25);color:#fff;font:500 16px Inter,sans-serif;margin:0 0 12px}
+textarea{min-height:90px;resize:vertical}
+.go{display:block;width:100%;padding:17px;border:0;border-radius:999px;background:linear-gradient(90deg,var(--mag),var(--lar));color:#1b0a40;font:900 17px Inter,sans-serif;cursor:pointer}
+.go[disabled]{opacity:.45;cursor:default}
+.btn{display:flex;align-items:center;justify-content:center;gap:10px;width:100%;padding:19px 16px;border-radius:999px;background:var(--ok);color:#06331a;font-weight:900;font-size:18px;text-decoration:none;box-shadow:0 12px 36px rgba(37,211,102,.35);margin:16px 0 0}
+.btn2{display:block;text-align:center;padding:17px 16px;border-radius:999px;background:linear-gradient(90deg,var(--mag),var(--lar));color:#1b0a40;font-weight:900;font-size:16px;text-decoration:none;margin:12px 0 0}
+.btn3{display:block;text-align:center;padding:15px 16px;border-radius:999px;border:1px solid var(--line);color:#fff;font-weight:700;font-size:15px;text-decoration:none;margin:10px 0 0}
+.res p{color:var(--txt);line-height:1.55;font-size:16px}
+.tag{display:inline-block;font-size:12px;font-weight:800;letter-spacing:.1em;color:var(--lar);text-transform:uppercase;margin:0 0 8px}
+.back{background:none;border:0;color:var(--muted);font:600 14px Inter,sans-serif;margin:12px 0 0;cursor:pointer}
+.foot{text-align:center;color:var(--muted);font-size:12px;margin-top:36px}
+.foot a{color:var(--muted)}
+
+.row{display:flex;gap:10px}.row input{flex:1}
+.nsei{display:inline-block;margin:-4px 0 14px;padding:10px 14px;border-radius:999px;border:1px dashed var(--line);background:none;color:var(--muted);font:600 14px Inter,sans-serif;cursor:pointer}
+.nsei.sel{border-color:var(--lar);color:#fff;background:rgba(247,169,58,.14)}
+.note{color:var(--lar);font-size:14px;margin:-4px 0 12px;min-height:18px}
+.big{font-size:clamp(34px,9vw,52px);font-weight:900;line-height:1.05;margin:6px 0 4px;background:linear-gradient(90deg,var(--mag),var(--lar));-webkit-background-clip:text;background-clip:text;color:transparent}
+.grid{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin:16px 0}
+.cell{background:rgba(0,0,0,.25);border:1px solid var(--line);border-radius:14px;padding:12px}
+.cell b{display:block;font-size:20px;margin-top:4px}.cell span{color:var(--muted);font-size:13px}
+.prem{color:var(--muted);font-size:13px;line-height:1.5;margin-top:12px}
+</style>
+</head>
+<body>
+<div class="wrap">
+ <img class="logo" src="../img/logo.png" alt="Spuma Academy">
+ <span class="eyebrow">Imersão Processo de Lavagem · Hoje, 14/12, às 18h</span>
+ <h1>Quanto o <span>relave</span> custa para a sua lavanderia?</h1>
+ <p class="sub">5 perguntas rápidas. No final você vê quanto a roupa que volta para relavar custa por mês e por ano. Traga esse número para a aula.</p>
+ <div class="prog"><i id="bar"></i></div>
+
+ <form id="f" onsubmit="return false">
+  <div class="step on" data-k="nome">
+   <p class="q">Como você se chama?</p>
+   <input id="nome" autocomplete="name" placeholder="Seu nome">
+   <input id="whats" inputmode="tel" autocomplete="tel" placeholder="Seu WhatsApp com DDD">
+   <button class="go" id="g1" type="button" disabled>Começar</button>
+  </div>
+
+  <div class="step" data-k="maquina">
+   <p class="q">Qual máquina industrial você usa?</p>
+   <p class="h">Escolha a principal.</p>
+   <button class="opt" type="button" data-v="Lavadora extratora">Lavadora extratora (lava e centrifuga)</button>
+   <button class="opt" type="button" data-v="Lavadora + centrífuga separada">Lavadora + centrífuga separada</button>
+   <button class="opt" type="button" data-v="Lavadora de barreira">Lavadora de barreira (hospitalar)</button>
+   <button class="opt" type="button" data-v="Túnel de lavagem">Túnel de lavagem</button>
+   <button class="opt" type="button" data-v="Não sei">Não sei / outra</button>
+  </div>
+
+  <div class="step" data-k="kg">
+   <p class="q">Quantos quilos vocês lavam por dia?</p>
+   <p class="h">Roupa seca, em média, num dia normal.</p>
+   <div class="row"><input id="kg" inputmode="decimal" placeholder="Ex.: 500"></div>
+   <button class="nsei" type="button" data-for="kg">Não sei</button>
+   <p class="note" id="nkg"></p>
+   <button class="go" type="button" data-next>Continuar</button>
+  </div>
+
+  <div class="step" data-k="relave">
+   <p class="q">De cada 100 peças, quantas voltam para relavar?</p>
+   <p class="h">Esse número é o seu % de relave.</p>
+   <div class="row"><input id="relave" inputmode="decimal" placeholder="Ex.: 12 (%)"></div>
+   <button class="nsei" type="button" data-for="relave">Não sei</button>
+   <p class="note" id="nrelave"></p>
+   <button class="go" type="button" data-next>Continuar</button>
+  </div>
+
+  <div class="step" data-k="custo">
+   <p class="q">Quanto custa lavar 1 kg de roupa hoje?</p>
+   <p class="h">Somando químico, água, energia e mão de obra.</p>
+   <div class="row"><input id="custo" inputmode="decimal" placeholder="Ex.: 2,90 (R$ por kg)"></div>
+   <button class="nsei" type="button" data-for="custo">Não sei</button>
+   <p class="note" id="ncusto"></p>
+   <button class="go" type="button" id="gf">Ver quanto o relave me custa</button>
+  </div>
+ </form>
+
+ <div class="step res" id="res">
+  <span class="tag" id="rTag">Seu resultado</span>
+  <p class="q">Hoje o relave custa para você:</p>
+  <div class="big" id="rAno">R$ 0</div>
+  <p style="margin:0;color:var(--muted)">por ano</p>
+  <div class="grid">
+   <div class="cell"><span>Por mês</span><b id="rMes">R$ 0</b></div>
+   <div class="cell"><span>Por dia</span><b id="rDia">R$ 0</b></div>
+   <div class="cell"><span>Kg relavados por dia</span><b id="rKgd">0 kg</b></div>
+   <div class="cell"><span>Kg relavados por ano</span><b id="rKga">0 kg</b></div>
+  </div>
+  <p id="rTxt"></p>
+  <p class="prem" id="rPrem"></p>
+  <a class="btn" href="https://chat.whatsapp.com/BtfcZQBR3d85HyFsuU0bVX" target="_blank" rel="noopener" id="wa">Ir para o grupo da Imersão</a>
+  <a class="btn3" href="https://meet.google.com/axm-swpe-gmx" target="_blank" rel="noopener">Link da aula (hoje, 18h)</a>
+  <button class="back" type="button" id="refaz">← refazer a conta</button>
+ </div>
+
+ <p class="foot">Spuma Academy · Grupo Spuma · <a href="../privacidade.html">Privacidade</a></p>
+</div>
+<script>
+(function(){
+ var SB='https://hxnkkzvalxbcdjqxwrqt.supabase.co/rest/v1/quiz_leads';
+ var KEY='sb_publishable_msyT-c2J0qNjkzo1iUUbUQ_9bCChaA4';
+ var qs=new URLSearchParams(location.search), TESTE=qs.get('teste')==='1';
+ var px=function(){ if(TESTE) return; try{ fbq.apply(null,arguments); }catch(e){} };
+ var DIAS=26, PADRAO={kg:500, relave:10, custo:2.90};
+ var MSG={kg:'Tudo bem: vou considerar 500 kg por dia.', relave:'Tudo bem: vou considerar 10% de relave, uma média que vemos em lavanderias industriais.', custo:'Tudo bem: vou considerar R$ 2,90 por kg, um custo médio geral.'};
+ var steps=[].slice.call(document.querySelectorAll('#f .step')), R={}, NS={};
+ var bar=document.getElementById('bar');
+ function show(n){ steps.forEach(function(s,k){ s.classList.toggle('on',k===n); }); bar.style.width=(n/steps.length*100)+'%'; window.scrollTo({top:0,behavior:'smooth'}); }
+ function num(v){ v=(v||'').replace(/[^0-9,\.]/g,''); if(v.indexOf(',')>=0) v=v.replace(/\./g,'').replace(',','.'); var n=parseFloat(v); return isNaN(n)?null:n; }
+ var brl=function(v){ return v.toLocaleString('pt-BR',{style:'currency',currency:'BRL',maximumFractionDigits:0}); };
+ var kgf=function(v){ return Math.round(v).toLocaleString('pt-BR')+' kg'; };
+ var nome=document.getElementById('nome'), wh=document.getElementById('whats'), g1=document.getElementById('g1');
+ function chk(){ g1.disabled=!(nome.value.trim().length>1 && wh.value.replace(/\D/g,'').length>=10); }
+ nome.addEventListener('input',chk); wh.addEventListener('input',chk);
+ g1.addEventListener('click',function(){ R.nome=nome.value.trim(); R.whatsapp=wh.value.replace(/\D/g,''); px('trackCustom','CalcRelaveInicio'); show(1); });
+ steps.forEach(function(s,k){
+  if(k>0){ var b=document.createElement('button'); b.type='button'; b.className='back'; b.textContent='← voltar'; b.onclick=function(){ show(k-1); }; s.appendChild(b); }
+  [].forEach.call(s.querySelectorAll('.opt'),function(o){ o.addEventListener('click',function(){ [].forEach.call(s.querySelectorAll('.opt'),function(x){x.classList.remove('sel');}); o.classList.add('sel'); R[s.dataset.k]=o.dataset.v; setTimeout(function(){ show(k+1); },180); }); });
+  var nb=s.querySelector('.nsei');
+  if(nb){ var f=nb.dataset.for, inp=document.getElementById(f), note=document.getElementById('n'+f);
+   nb.addEventListener('click',function(){ NS[f]=!NS[f]; nb.classList.toggle('sel',NS[f]); if(NS[f]){ inp.value=''; note.textContent=MSG[f]; } else note.textContent=''; });
+   inp.addEventListener('input',function(){ if(inp.value){ NS[f]=false; nb.classList.remove('sel'); note.textContent=''; } });
+  }
+  var nx=s.querySelector('[data-next]'); if(nx) nx.addEventListener('click',function(){ if(val(s.dataset.k)!==null) show(k+1); });
+ });
+ function val(f){ var inp=document.getElementById(f), note=document.getElementById('n'+f);
+  if(NS[f]) return PADRAO[f];
+  var n=num(inp.value);
+  if(n===null||n<=0){ note.textContent='Digite um número ou toque em "Não sei".'; return null; }
+  if(f==='relave' && n>100){ note.textContent='O relave é em %, entre 0 e 100.'; return null; }
+  return n; }
+ document.getElementById('gf').addEventListener('click',function(){
+  var kg=val('kg'), rl=val('relave'), cu=val('custo'); if(kg===null||rl===null||cu===null) return;
+  var kgd=kg*rl/100, dia=kgd*cu, mes=dia*DIAS, ano=mes*12;
+  steps.forEach(function(s){ s.classList.remove('on'); }); bar.style.width='100%';
+  var pn=(R.nome||'').split(' ')[0];
+  document.getElementById('rTag').textContent=(pn?pn+', ':'')+'esse é o seu número';
+  document.getElementById('rAno').textContent=brl(ano);
+  document.getElementById('rMes').textContent=brl(mes);
+  document.getElementById('rDia').textContent=brl(dia);
+  document.getElementById('rKgd').textContent=kgf(kgd);
+  document.getElementById('rKga').textContent=kgf(kgd*DIAS*12);
+  var meta=Math.max(0,(rl-6))/rl; 
+  document.getElementById('rTxt').textContent= rl>6 ? 'Se o relave cair de '+rl.toLocaleString('pt-BR')+'% para 6%, isso dá cerca de '+brl(ano*meta)+' por ano que deixam de ir embora na máquina. Hoje às 18h, na Imersão, o Ivan mostra como montar o processo para chegar lá. Tira um print desta tela e traz para a aula.' : 'Seu relave já está baixo. Na aula de hoje às 18h você vê como padronizar o processo para manter esse número e reduzir o custo por quilo. Tira um print e traz para a aula.';
+  document.getElementById('rPrem').textContent='Conta usada: '+kgf(kg)+'/dia × '+rl.toLocaleString('pt-BR')+'% de relave × R$ '+cu.toLocaleString('pt-BR',{minimumFractionDigits:2})+'/kg × '+DIAS+' dias por mês.'+(NS.kg||NS.relave||NS.custo?' Onde você marcou "Não sei", usamos valores médios.':'');
+  document.getElementById('res').classList.add('on'); window.scrollTo({top:0,behavior:'smooth'});
+  var dados={nome:R.nome,whatsapp:R.whatsapp,maquinas:R.maquina,porte:kg+' kg/dia',nivel:rl+'%',pagina:'calculadora-relave-14-12',qualificado:true,utm_source:qs.get('utm_source')||'grupo-imersao',utm_campaign:'imersao-14-12',respostas:{maquina:R.maquina,kg_dia:kg,relave_pct:rl,custo_kg:cu,nao_sei:NS,custo_mes:Math.round(mes),custo_ano:Math.round(ano)}};
+  if(!TESTE){ try{ fetch(SB,{method:'POST',headers:{'apikey':KEY,'Authorization':'Bearer '+KEY,'Content-Type':'application/json','Prefer':'return=minimal'},body:JSON.stringify(dados),keepalive:true}); }catch(x){} }
+  px('trackCustom','CalcRelaveResultado',{custo_ano:Math.round(ano)});
+ });
+ document.getElementById('refaz').addEventListener('click',function(){ document.getElementById('res').classList.remove('on'); show(2); });
+})();
+</script>
+</body>
+</html>
