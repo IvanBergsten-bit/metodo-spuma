@@ -79,10 +79,10 @@ h1 span{background:linear-gradient(90deg,var(--mag),var(--lar));-webkit-backgrou
  if(nome){ document.getElementById('nm').textContent=nome.charAt(0).toUpperCase()+nome.slice(1)+', veja: '; }
  var info={content_name:'VSL Industrial',variante:V};
  px('trackCustom','VSLView',info);
- var msg='Oi! Assisti o vídeo do relave e quero marcar meu Diagnóstico Estratégico com o Ivan.'+(nome?' Sou '+nome+(qs.get('cidade')?', de '+qs.get('cidade'):'')+'.':'')+' [VSL-'+V.toUpperCase()+']';
+ var msg='Oi! Assisti o vídeo do relave e quero marcar meu Diagnóstico Estratégico com o Ivan.'+(nome?' Sou '+nome+(qs.get('cidade')?', de '+qs.get('cidade'):'')+'.':'')+(qs.get('gestor')==='1'?' Sou gestor e vou levar o dono para a conversa.':'')+' [VSL-'+V.toUpperCase()+(qs.get('utm_content')?' '+qs.get('utm_content'):'')+']';
  var wa=document.getElementById('wa'); wa.href='https://wa.me/'+WA+'?text='+encodeURIComponent(msg);
  wa.addEventListener('click',function(){ px('track','Contact',info); px('trackCustom','CliqueWhatsVSL',info); });
- var cal=document.getElementById('cal'); var cu=new URL(cal.href); if(nome) cu.searchParams.set('name',(qs.get('nome')||'').trim()); cu.searchParams.set('utm_source',qs.get('utm_source')||'vsl'); cu.searchParams.set('utm_campaign',qs.get('utm_campaign')||'industrial'); cu.searchParams.set('utm_content','VSL-'+V.toUpperCase()); cal.href=cu.toString();
+ var cal=document.getElementById('cal'); var cu=new URL(cal.href); if(nome) cu.searchParams.set('name',(qs.get('nome')||'').trim()); cu.searchParams.set('utm_source',qs.get('utm_source')||'vsl'); cu.searchParams.set('utm_medium',qs.get('utm_medium')||'site'); cu.searchParams.set('utm_campaign',qs.get('utm_campaign')||'industrial'); cu.searchParams.set('utm_content',(qs.get('utm_content')?qs.get('utm_content')+'_':'')+'VSL-'+V.toUpperCase()); cal.href=cu.toString();
  cal.addEventListener('click',function(){ px('track','Schedule',info); px('trackCustom','CliqueAgendaVSL',info); });
  function showCta(){ if(!cta.classList.contains('on')){ cta.classList.add('on'); px('trackCustom','VSLOferta',info); } }
  if(qs.get('bt')==='1'){ showCta(); try{ if(localStorage.getItem('vsl_ind_cta')) showCta(); }catch(e){} }

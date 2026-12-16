@@ -313,8 +313,8 @@ ul.lista{margin:0;padding-left:20px;display:flex;flex-direction:column;gap:6px}
   <p class="muted">A gente também manda o resumo no seu WhatsApp.</p>
   <form id="form" novalidate>
    <div class="field"><label for="nome">Seu nome</label><input id="nome" autocomplete="given-name" maxlength="60" required></div>
-   <div class="field" style="margin-top:12px"><label for="whats">WhatsApp com DDD</label><input id="whats" type="tel" inputmode="tel" autocomplete="tel" placeholder="(71) 99999-9999" maxlength="20" required></div>
-   <div class="field" style="margin-top:12px"><label for="cidade">Cidade e estado</label><input id="cidade" autocomplete="address-level2" placeholder="Ex.: Salvador - BA" maxlength="60" required></div>
+   <div class="field" style="margin-top:12px"><label for="whats">WhatsApp com DDD</label><input id="whats" type="tel" inputmode="tel" autocomplete="tel" placeholder="(11) 99999-9999" maxlength="20" required></div>
+   <div class="field" style="margin-top:12px"><label for="cidade">Cidade e estado</label><input id="cidade" autocomplete="address-level2" placeholder="Ex.: Campinas - SP" maxlength="60" required></div>
    <p class="err" id="err" role="alert"></p>
    <button class="btn" type="submit">Ver meu diagnóstico</button>
   </form>
@@ -403,7 +403,9 @@ ul.lista{margin:0;padding-left:20px;display:flex;flex-direction:column;gap:6px}
     var kgOk=R.kg_dia==='200 a 600 kg'||R.kg_dia==='600 a 1.500 kg'||R.kg_dia==='Mais de 1.500 kg';
     var maqOk=R.maquinas==='1'||R.maquinas==='2 ou 3'||R.maquinas==='4 ou mais';
     var invOk=R.investimento==='Sim'||R.investimento==='Sim, parcelado';
-    return (dono&&tipoOk&&kgOk&&maqOk&&invOk)?'dono_qualificado':'lavanderia';
+    if(dono&&tipoOk&&kgOk&&maqOk&&invOk) return 'dono_qualificado';
+    if(R.quem_e==='Gestor de lavanderia'&&tipoOk&&kgOk&&maqOk&&invOk) return 'gestor_industrial';
+    return 'lavanderia';
   }
   function digits(s){ return (s||'').replace(/\D/g,''); }
   function wa(txt){ return 'https://wa.me/'+WA+'?text='+encodeURIComponent(txt); }
@@ -411,7 +413,7 @@ ul.lista{margin:0;padding-left:20px;display:flex;flex-direction:column;gap:6px}
     e.preventDefault();
     var nome=document.getElementById('nome').value.trim(), w=digits(document.getElementById('whats').value), cid=document.getElementById('cidade').value.trim(), err=document.getElementById('err');
     if(nome.length<2){ err.textContent='Escreva seu nome.'; return; }
-    if(w.length<10||w.length>13){ err.textContent='Confira o WhatsApp com DDD, por exemplo (71) 99999-9999.'; return; }
+    if(w.length<10||w.length>13){ err.textContent='Confira o WhatsApp com DDD, por exemplo (11) 99999-9999.'; return; }
     if(cid.length<3){ err.textContent='Escreva sua cidade e estado.'; return; }
     err.textContent='';
     var ph=w.length<=11?'55'+w:w, pf=perfil(), qual=pf==='dono_qualificado';
@@ -421,9 +423,9 @@ ul.lista{margin:0;padding-left:20px;display:flex;flex-direction:column;gap:6px}
       urgencia:R.quando||R.quando_abrir||null,qualificado:qual,nivel:pf,pontos:Math.round(perda),respostas:R,
       utm_source:qs.get('utm_source'),utm_medium:qs.get('utm_medium'),utm_campaign:qs.get('utm_campaign'),utm_content:qs.get('utm_content'),utm_term:qs.get('utm_term'),fbclid:qs.get('fbclid'),
       pagina:'/mentoria/'+(TESTE?'?teste=1':'')};
-    try{ fetch(SB,{method:'POST',headers:{'apikey':KEY,'Authorization':'Bearer '+KEY,'Content-Type':'application/json','Prefer':'return=minimal'},body:JSON.stringify(dados),keepalive:true}); }catch(x){}
+    if(!TESTE) try{ fetch(SB,{method:'POST',headers:{'apikey':KEY,'Authorization':'Bearer '+KEY,'Content-Type':'application/json','Prefer':'return=minimal'},body:JSON.stringify(dados),keepalive:true}); }catch(x){}
     px('init','1608967560405738',{ph:ph,fn:nome.toLowerCase().split(' ')[0],country:'br'});
-    var VAL={dono_qualificado:300,distribuidor:40,lavanderia:15,outro:5};
+    var VAL={dono_qualificado:300,gestor_industrial:60,distribuidor:40,lavanderia:15,outro:5};
     var info={content_name:'Quiz Mentoria',quiz:'mentoria',perfil:pf,qualificado:qual?'sim':'nao',value:VAL[pf],currency:'BRL'};
     /* Regra dos cursos (Kiwify): evento Lead só para o lead qualificado; os demais ficam em eventos próprios */
     px('trackCustom','QuizConcluido',info);
@@ -436,12 +438,12 @@ ul.lista{margin:0;padding-left:20px;display:flex;flex-direction:column;gap:6px}
   function resultado(n,pf,perda,kg,rl){
     show(i+1);
     var conta='Estimativa: '+kg.toLocaleString('pt-BR')+' kg/dia × '+Math.round(rl*100)+'% de relave × R$ 2 por kg × 26 dias.'+(R.relave==='Não sei'?' Como você não sabe o seu relave, usamos 10% como referência.':'');
-    if(pf==='dono_qualificado'){
+    if(pf==='dono_qualificado'||pf==='gestor_industrial'){
       document.getElementById('rA').classList.add('on');
       document.getElementById('aNome').textContent=n;
       document.getElementById('aValor').textContent=brl(perda)+' por mês';
       document.getElementById('aConta').textContent=conta;
-      var cal='../industrial/?nome='+encodeURIComponent(n)+'&cidade='+encodeURIComponent(R.cidade||'')+(TESTE?'&teste=1':'')+(qs.get('utm_content')?'&utm_content='+encodeURIComponent(qs.get('utm_content')):'');
+      var cal='../industrial/?nome='+encodeURIComponent(n)+'&cidade='+encodeURIComponent(R.cidade||'')+(TESTE?'&teste=1':'')+['utm_source','utm_medium','utm_campaign','utm_content'].map(function(k){return qs.get(k)?'&'+k+'='+encodeURIComponent(qs.get(k)):'';}).join('')+(pf==='gestor_industrial'?'&gestor=1':'');
       var aA=document.getElementById('aAgendar'); aA.href=cal; aA.addEventListener('click',function(){px('trackCustom','CliqueVSLIndustrial',{quiz:'mentoria'});});
       document.getElementById('aWhats').href=wa('Oi! Fiz o diagnóstico do relave ('+brl(perda)+'/mês) e quero agendar a conversa com o Ivan. Sou '+n+', de '+(R.cidade||'')+'.');
     } else if(pf==='distribuidor'){
