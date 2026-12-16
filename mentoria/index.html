@@ -7,7 +7,7 @@
 <meta name="claude:viewport-fit-sides" content="cover">
 <meta name="description" content="Diagnóstico gratuito do processo de lavagem: descubra quanto o relave custa por mês e qual o próximo passo para a sua operação.">
 <meta property="og:title" content="Diagnóstico do processo de lavagem · Spuma Academy">
-<meta property="og:description" content="1 minuto. Descubra quanto o relave custa por mês na sua lavanderia.">
+<meta property="og:description" content="1 minuto. Descubra por que a roupa volta para relavar e qual o próximo passo para a sua lavanderia.">
 <meta property="og:image" content="https://manchas.spumaacademy.com.br/img/aula97/ivan-estudio.jpg">
 <link rel="icon" href="../img/logo.png">
 <script>
@@ -100,9 +100,9 @@ ul.lista{margin:0;padding-left:20px;display:flex;flex-direction:column;gap:6px}
 
  <section class="step on" data-step="0">
   <span class="eyebrow">Diagnóstico gratuito · leva 1 minuto</span>
-  <h1>Quanto o <span class="g">relave</span> está custando para a sua lavanderia?</h1>
-  <p class="muted">Responda algumas perguntas sobre a sua operação. No final você vê a conta do mês e o próximo passo indicado pelo engenheiro Ivan Bergstén para o seu caso.</p>
-  <div class="proof"><span><b>98%</b> de remoção de manchas nas lavanderias do Ivan</span><span><b>+200</b> alunos e lavanderias</span></div>
+  <h1>Por que a roupa <span class="g">volta para relavar</span> na sua lavanderia?</h1>
+  <p class="muted">Responda algumas perguntas sobre a sua operação. No final você recebe o diagnóstico do seu processo de lavagem, quanto o relave está custando e o próximo passo indicado pelo engenheiro Ivan Bergstén para o seu caso.</p>
+  <div class="proof"><span><b>2 a 3%</b> de relave nas lavanderias atendidas pelo Ivan</span><span><b>+200</b> alunos e lavanderias</span></div>
   <button class="btn" type="button" id="comecar">Fazer meu diagnóstico</button>
   <p class="note">Para donos de lavanderia, hotéis e hospitais com lavanderia própria, e distribuidores de químicos.</p>
  </section>
@@ -140,11 +140,12 @@ ul.lista{margin:0;padding-left:20px;display:flex;flex-direction:column;gap:6px}
  </section>
  <section class="step" data-step="q" data-key="maquinas" data-if="quem_e=Dono de lavanderia|quem_e=Hotel ou hospital|quem_e=Gestor de lavanderia">
   <span class="eyebrow qn">Pergunta</span>
-  <h2>Quantas máquinas de 30 kg ou mais vocês têm?</h2>
+  <h2>Quantas máquinas industriais vocês têm?</h2>
   <div class="opts">
-   <button class="opt" data-v="0 ou 1"><span class="k">A</span>Nenhuma ou 1</button>
-   <button class="opt" data-v="2 ou 3"><span class="k">B</span>2 ou 3</button>
-   <button class="opt" data-v="4 ou mais"><span class="k">C</span>4 ou mais</button>
+   <button class="opt" data-v="Nenhuma"><span class="k">A</span>Nenhuma, uso máquina doméstica</button>
+   <button class="opt" data-v="1"><span class="k">B</span>1 máquina industrial</button>
+   <button class="opt" data-v="2 ou 3"><span class="k">C</span>2 ou 3</button>
+   <button class="opt" data-v="4 ou mais"><span class="k">D</span>4 ou mais</button>
   </div>
  </section>
  <section class="step" data-step="q" data-key="atende" data-if="quem_e=Dono de lavanderia|quem_e=Hotel ou hospital|quem_e=Gestor de lavanderia">
@@ -400,7 +401,7 @@ ul.lista{margin:0;padding-left:20px;display:flex;flex-direction:column;gap:6px}
     var dono=R.quem_e==='Dono de lavanderia'||R.quem_e==='Hotel ou hospital';
     var tipoOk=R.tipo==='Industrial'||R.tipo==='Própria';
     var kgOk=R.kg_dia==='200 a 600 kg'||R.kg_dia==='600 a 1.500 kg'||R.kg_dia==='Mais de 1.500 kg';
-    var maqOk=R.maquinas==='2 ou 3'||R.maquinas==='4 ou mais';
+    var maqOk=R.maquinas==='1'||R.maquinas==='2 ou 3'||R.maquinas==='4 ou mais';
     var invOk=R.investimento==='Sim'||R.investimento==='Sim, parcelado';
     return (dono&&tipoOk&&kgOk&&maqOk&&invOk)?'dono_qualificado':'lavanderia';
   }
@@ -458,6 +459,7 @@ ul.lista{margin:0;padding-left:20px;display:flex;flex-direction:column;gap:6px}
       document.getElementById('bConta').textContent= temConta ? conta : '';
       var p=new URLSearchParams(); ['utm_source','utm_medium','utm_campaign','utm_content'].forEach(function(k){ if(qs.get(k)) p.set(k,qs.get(k)); }); p.set('origem','quiz-mentoria');
       var bv=document.getElementById('bVideo'), ind=R.tipo==='Industrial'||R.tipo==='Própria';
+      if(ind && R.maquinas==='Nenhuma') ind=false;
       if(ind){ bv.textContent='Quero o curso Processo de Lavagem'; bv.target='_blank';
         bv.href=wa('Oi! Sou '+n+', de '+(R.cidade||'')+'. Fiz o diagnóstico do relave e quero o curso de Processo de Lavagem.');
         bv.addEventListener('click',function(){px('trackCustom','CliqueCursoProcesso',{quiz:'mentoria'});}); }
