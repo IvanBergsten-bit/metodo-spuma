@@ -114,7 +114,7 @@ ul.lista{margin:0;padding-left:20px;display:flex;flex-direction:column;gap:6px}
    <button class="opt" data-v="Dono de lavanderia"><span class="k">A</span>Sou dono(a) ou sócio(a) de lavanderia</button>
    <button class="opt" data-v="Hotel ou hospital"><span class="k">B</span>Tenho hotel, hospital ou clínica com lavanderia própria</button>
    <button class="opt" data-v="Gestor de lavanderia"><span class="k">C</span>Sou gerente ou trabalho em uma lavanderia</button>
-   <button class="opt" data-v="Distribuidor"><span class="k">D</span>Sou distribuidor(a) ou representante de produtos químicos</button>
+   <button class="opt" data-v="Distribuidor"><span class="k">D</span>Sou distribuidor(a), representante ou técnico de produtos químicos ou de equipamentos de lavanderia</button>
    <button class="opt" data-v="Vou abrir"><span class="k">E</span>Ainda vou abrir minha lavanderia</button>
   </div>
  </section>
@@ -441,9 +441,9 @@ ul.lista{margin:0;padding-left:20px;display:flex;flex-direction:column;gap:6px}
     if(pf==='dono_qualificado'||pf==='gestor_industrial'){
       document.getElementById('rA').classList.add('on');
       document.getElementById('aNome').textContent=n;
-      document.getElementById('aValor').textContent=brl(perda)+' por mês';
+      document.getElementById('aValor').textContent=brl(perda)+' por mês';if(qs.get('f')==='2'){var al=document.querySelector('#rA .alerta p:nth-child(2)');if(al)al.innerHTML='Pelo seu perfil, você se qualifica para o <b>Diagnóstico Estratégico</b> com o Ivan. Antes, assista ao vídeo de 6 minutos: as 3 coisas que ele ajusta em toda lavanderia para levar o relave para abaixo de 6%.';var bt=document.getElementById('aAgendar');if(bt)bt.textContent='Assistir ao vídeo (6 min)';}
       document.getElementById('aConta').textContent=conta;
-      var cal='../industrial/?nome='+encodeURIComponent(n)+'&cidade='+encodeURIComponent(R.cidade||'')+(TESTE?'&teste=1':'')+['utm_source','utm_medium','utm_campaign','utm_content'].map(function(k){return qs.get(k)?'&'+k+'='+encodeURIComponent(qs.get(k)):'';}).join('')+(pf==='gestor_industrial'?'&gestor=1':'');
+      var F2=qs.get('f')==='2';var cal=(F2?'../hibrida/':'../industrial/')+'?nome='+encodeURIComponent(n)+'&cidade='+encodeURIComponent(R.cidade||'')+(TESTE?'&teste=1':'')+['utm_source','utm_medium','utm_campaign','utm_content'].map(function(k){return qs.get(k)?'&'+k+'='+encodeURIComponent(qs.get(k)):'';}).join('')+(pf==='gestor_industrial'?'&gestor=1':'');
       var aA=document.getElementById('aAgendar'); aA.href=cal; aA.addEventListener('click',function(){px('trackCustom','CliqueVSLIndustrial',{quiz:'mentoria'});});
       document.getElementById('aWhats').href=wa('Oi! Fiz o diagnóstico do relave ('+brl(perda)+'/mês) e quero agendar a conversa com o Ivan. Sou '+n+', de '+(R.cidade||'')+'.');
     } else if(pf==='distribuidor'){
