@@ -297,6 +297,18 @@ ul.lista{margin:0;padding-left:20px;display:flex;flex-direction:column;gap:6px}
    <button class="opt" data-v="Não"><span class="k">C</span>Não no momento</button>
   </div>
  </section>
+ <section class="step" data-step="q" data-key="tipo_abrir" data-if="quem_e=Vou abrir">
+  <span class="eyebrow qn">Pergunta</span>
+  <h2>Que tipo de lavanderia você vai abrir?</h2>
+  <div class="opts">
+   <button class="opt" data-v="Self-service"><span class="k">A</span>Self-service (o cliente lava e seca sozinho)</button>
+   <button class="opt" data-v="Lavanderia de bairro"><span class="k">B</span>Lavanderia de bairro ou delivery (lavagem por peça ou por quilo)</button>
+   <button class="opt" data-v="Industrial"><span class="k">C</span>Industrial (atender hotéis, pousadas, clínicas ou restaurantes)</button>
+   <button class="opt" data-v="Hospitalar"><span class="k">D</span>Hospitalar</button>
+   <button class="opt" data-v="Própria"><span class="k">E</span>Lavanderia própria dentro do meu hotel, pousada ou Airbnb</button>
+   <button class="opt" data-v="Ainda não sei"><span class="k">F</span>Ainda não decidi</button>
+  </div>
+ </section>
  <section class="step" data-step="q" data-key="quando_abrir" data-if="quem_e=Vou abrir">
   <span class="eyebrow qn">Pergunta</span>
   <h2>Quando você pretende abrir?</h2>
@@ -419,7 +431,7 @@ ul.lista{margin:0;padding-left:20px;display:flex;flex-direction:column;gap:6px}
     var ph=w.length<=11?'55'+w:w, pf=perfil(), qual=pf==='dono_qualificado';
     var kg=KG[R.kg_dia]||0, rl=RL[R.relave]||0, perda=kg*rl*2*26;
     R.cidade=cid; R.prejuizo_mes=Math.round(perda); R.perfil=pf; R.teste=TESTE;
-    var dados={nome:nome,whatsapp:ph,segmento:R.quem_e,tipo_lavanderia:R.tipo||R.tipo_dist||null,maquinas:R.maquinas||null,cargo:R.quem_e,porte:R.kg_dia||R.clientes_lav||null,
+    var dados={nome:nome,whatsapp:ph,segmento:R.quem_e,tipo_lavanderia:R.tipo||R.tipo_dist||R.tipo_abrir||null,maquinas:R.maquinas||null,cargo:R.quem_e,porte:R.kg_dia||R.clientes_lav||null,
       urgencia:R.quando||R.quando_abrir||null,qualificado:qual,nivel:pf,pontos:Math.round(perda),respostas:R,
       utm_source:qs.get('utm_source'),utm_medium:qs.get('utm_medium'),utm_campaign:qs.get('utm_campaign'),utm_content:qs.get('utm_content'),utm_term:qs.get('utm_term'),fbclid:qs.get('fbclid'),
       pagina:'/mentoria/'+(TESTE?'?teste=1':'')};
@@ -451,7 +463,7 @@ ul.lista{margin:0;padding-left:20px;display:flex;flex-direction:column;gap:6px}
       var G=[['c_processo','Montar o processo de lavagem do zero'],['c_otimizar','Otimizar água, tempo e produto'],['c_custo','Calcular o custo por quilo'],['c_causa','Achar a causa da mancha e do relave']];
       document.getElementById('cGaps').innerHTML='<p class="muted" style="font-size:14px">O seu diagnóstico</p>'+G.map(function(g){var v=R[g[0]]||'';var ok=v==='Sim';return '<div class="row"><span>'+g[1]+'</span><b style="color:'+(ok?'var(--ok)':'var(--lar)')+'">'+(ok?'domina':(v==='Não'?'ponto a desenvolver':'precisa reforçar'))+'</b></div>';}).join('');
       document.getElementById('cNome').textContent=n;
-      var cw=document.getElementById('cWhats'); cw.href=wa('Oi! Sou '+n+', '+(R.tipo_dist||'distribuidor').toLowerCase()+' de químicos em '+(R.cidade||'')+'. Quero o curso de Processo de Lavagem com o grupo de distribuidores.');
+      var cw=document.getElementById('cWhats'); cw.href=wa('Oi! Sou '+n+', '+(R.tipo_dist||'distribuidor').toLowerCase()+' de produtos ou equipamentos de lavanderia em '+(R.cidade||'')+'. Quero o curso de Processo de Lavagem com o grupo de distribuidores.');
       cw.addEventListener('click',function(){px('trackCustom','CliqueCursoDistribuidor',{quiz:'mentoria'});});
     } else {
       document.getElementById('rB').classList.add('on');
@@ -466,7 +478,7 @@ ul.lista{margin:0;padding-left:20px;display:flex;flex-direction:column;gap:6px}
         bv.href=wa('Oi! Sou '+n+', de '+(R.cidade||'')+'. Fiz o diagnóstico do relave e quero o curso de Processo de Lavagem.');
         bv.addEventListener('click',function(){px('trackCustom','CliqueCursoProcesso',{quiz:'mentoria'});}); }
       else if(R.quem_e==='Vou abrir'){ bv.textContent='Falar com a equipe da Spuma'; bv.target='_blank';
-        bv.href=wa('Oi! Sou '+n+', de '+(R.cidade||'')+'. Vou abrir uma lavanderia e quero orientação da Spuma.'); }
+        bv.href=wa('Oi! Sou '+n+', de '+(R.cidade||'')+'. Vou abrir uma lavanderia'+(R.tipo_abrir&&R.tipo_abrir!=='Ainda não sei'?' ('+R.tipo_abrir.toLowerCase()+')':'')+(R.quando_abrir?', previsão: '+R.quando_abrir.toLowerCase():'')+', e quero orientação da Spuma.'); }
       else bv.href='../?'+p.toString();
     }
   }
