@@ -131,11 +131,12 @@ ul.lista{margin:0;padding-left:20px;display:flex;flex-direction:column;gap:6px}
   <span class="eyebrow qn">Pergunta</span>
   <h2>Quantos quilos vocês lavam por dia?</h2>
   <div class="opts">
-   <button class="opt" data-v="Até 200 kg"><span class="k">A</span>Até 200 kg</button>
-   <button class="opt" data-v="200 a 600 kg"><span class="k">B</span>De 200 a 600 kg</button>
-   <button class="opt" data-v="600 a 1.500 kg"><span class="k">C</span>De 600 a 1.500 kg</button>
-   <button class="opt" data-v="Mais de 1.500 kg"><span class="k">D</span>Mais de 1.500 kg</button>
-   <button class="opt" data-v="Não sei"><span class="k">E</span>Não sei dizer</button>
+   <button class="opt" data-v="Até 500 kg"><span class="k">A</span>Até 500 kg</button>
+   <button class="opt" data-v="500 a 1.500 kg"><span class="k">B</span>De 500 a 1.500 kg</button>
+   <button class="opt" data-v="1.500 a 2.500 kg"><span class="k">C</span>De 1.500 a 2.500 kg</button>
+   <button class="opt" data-v="2.500 a 4.000 kg"><span class="k">D</span>De 2.500 a 4.000 kg</button>
+   <button class="opt" data-v="Mais de 4.000 kg"><span class="k">E</span>Mais de 4.000 kg</button>
+   <button class="opt" data-v="Não sei"><span class="k">F</span>Não sei dizer</button>
   </div>
  </section>
  <section class="step" data-step="q" data-key="maquinas" data-if="quem_e=Dono de lavanderia|quem_e=Hotel ou hospital|quem_e=Gestor de lavanderia">
@@ -403,7 +404,7 @@ ul.lista{margin:0;padding-left:20px;display:flex;flex-direction:column;gap:6px}
   steps.forEach(function(s,idx){ if(s.dataset.step!=='q') return;
     s.querySelectorAll('.opt').forEach(function(o){ o.type='button'; o.addEventListener('click',function(){
       R[s.dataset.key]=o.dataset.v; px('trackCustom','QuizResposta',{quiz:'mentoria',pergunta:s.dataset.key,resposta:o.dataset.v}); show(next(idx)); }); }); });
-  var KG={'Até 200 kg':150,'200 a 600 kg':400,'600 a 1.500 kg':1000,'Mais de 1.500 kg':2000,'Não sei':300};
+  var KG={'Até 500 kg':300,'500 a 1.500 kg':1000,'1.500 a 2.500 kg':2000,'2.500 a 4.000 kg':3200,'Mais de 4.000 kg':5000,'Não sei':300};
   var RL={'Não sei':.10,'Até 5%':.04,'5 a 10%':.08,'10 a 20%':.15,'Mais de 20%':.25};
   function brl(v){ return 'R$ '+Math.round(v).toLocaleString('pt-BR'); }
   function perfil(){
@@ -412,7 +413,7 @@ ul.lista{margin:0;padding-left:20px;display:flex;flex-direction:column;gap:6px}
     if(!lav) return 'outro';
     var dono=R.quem_e==='Dono de lavanderia'||R.quem_e==='Hotel ou hospital';
     var tipoOk=R.tipo==='Industrial'||R.tipo==='Própria';
-    var kgOk=R.kg_dia==='200 a 600 kg'||R.kg_dia==='600 a 1.500 kg'||R.kg_dia==='Mais de 1.500 kg';
+    var kgOk=!!R.kg_dia; /* 22/12: qualquer volume entra; o filtro é ter máquina industrial e poder investir */
     var maqOk=R.maquinas==='1'||R.maquinas==='2 ou 3'||R.maquinas==='4 ou mais';
     var invOk=R.investimento==='Sim'||R.investimento==='Sim, parcelado';
     if(dono&&tipoOk&&kgOk&&maqOk&&invOk) return 'dono_qualificado';
@@ -442,6 +443,8 @@ ul.lista{margin:0;padding-left:20px;display:flex;flex-direction:column;gap:6px}
     /* Regra dos cursos (Kiwify): evento Lead só para o lead qualificado; os demais ficam em eventos próprios */
     px('trackCustom','QuizConcluido',info);
     if(qual){ px('track','Lead',info); px('trackCustom','LeadQualificado',info); }
+    /* Lead ideal do Ivan: dono(a) de lavanderia industrial */
+    if(R.quem_e==='Dono de lavanderia'&&R.tipo==='Industrial'){ px('trackCustom','LeadIdeal',info); }
     if(pf==='distribuidor'){ px('trackCustom','LeadDistribuidor',info); if(R.interesse==='Sim'||R.interesse==='Talvez') px('trackCustom','LeadDistribuidorQuente',info); }
     show(i+1);
     var li=[].slice.call(document.querySelectorAll('#checks li')), k=0;
