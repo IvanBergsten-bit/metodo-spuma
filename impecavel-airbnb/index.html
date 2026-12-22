@@ -90,6 +90,7 @@ if(!/[?&]teste=1/.test(location.search)){fbq('init','1608967560405738');fbq('tra
     </ul>
     <a class="btn pri" data-plano="197" href="#">Quero a plataforma completa</a>
     <p class="mini" style="text-align:center">No pagamento, você pode incluir uma reunião individual com o Ivan.</p>
+    <a class="mini" id="verTudo" href="../plataforma-airbnb/" style="display:block;text-align:center;color:var(--or);font-weight:600;padding:8px 0;min-height:44px">Ver tudo o que vem na plataforma</a>
    </div>
   </div>
   <p class="garantia">Compra segura pela Greenn. Garantia de 7 dias: se não for para você, pede o reembolso.</p>
@@ -178,6 +179,7 @@ if(!/[?&]teste=1/.test(location.search)){fbq('init','1608967560405738');fbq('tra
     document.getElementById('oferta').scrollIntoView({behavior:'smooth'});
   });
   S.ligarOferta('impecavel-airbnb');
+  var vt=document.getElementById('verTudo'), kp=['utm_source','utm_medium','utm_campaign','utm_content','utm_term','fbclid','teste'].filter(function(k){return S.qs.get(k);}).map(function(k){return k+'='+encodeURIComponent(S.qs.get(k));}); kp.push('origem=impecavel-airbnb'); vt.href='../plataforma-airbnb/?'+kp.join('&');
   document.getElementById('waFaq').href=S.wa('Oi, Bia! Vim pela apostila Impecável e tenho uma dúvida.');
 })();
 </script>

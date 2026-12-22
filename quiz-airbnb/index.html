@@ -1,0 +1,402 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Diagnóstico do enxoval · Airbnb, pousada e hotel · Spuma Academy</title>
+<meta name="description" content="Diagnóstico de 1 minuto para quem cuida do enxoval de Airbnb, pousada ou hotel. No final, baixe grátis a apostila Impecável.">
+<meta property="og:title" content="Diagnóstico do enxoval do seu Airbnb · Spuma Academy">
+<meta property="og:description" content="6 perguntas rápidas sobre o seu enxoval e a apostila Impecável grátis no final.">
+<meta property="og:image" content="https://manchas.spumaacademy.com.br/img/impecavel/capa-01.jpg">
+<link rel="icon" href="../img/logo.png">
+<script>
+!function(f,b,e,v,n,t,s){if(f.fbq)return;n=f.fbq=function(){n.callMethod?n.callMethod.apply(n,arguments):n.queue.push(arguments)};if(!f._fbq)f._fbq=n;n.push=n;n.loaded=!0;n.version='2.0';n.queue=[];t=b.createElement(e);t.async=!0;t.src=v;s=b.getElementsByTagName(e)[0];s.parentNode.insertBefore(t,s)}(window,document,'script','https://connect.facebook.net/en_US/fbevents.js');
+if(!/[?&]teste=1/.test(location.search)){fbq('init','1608967560405738');fbq('track','PageView');}
+</script>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;600;700&family=Inter:wght@400;500;600;700;800&display=swap">
+<link rel="stylesheet" href="../impecavel-airbnb/estilo.css">
+<style>
+/* Quiz: uma pergunta por tela, barra de progresso, mesma identidade da página Impecável */
+.app{max-width:580px;margin:0 auto;padding:14px max(16px,env(safe-area-inset-right,0px)) 40px max(16px,env(safe-area-inset-left,0px));display:flex;flex-direction:column;gap:20px}
+.top{display:flex;flex-direction:column;align-items:center;gap:12px}
+.top img{height:34px;width:auto}
+.bar{width:100%;height:6px;border-radius:6px;background:var(--line);overflow:hidden}
+.bar i{display:block;height:100%;width:0;background:var(--or);transition:width .35s ease}
+.step{display:none;flex-direction:column;gap:16px;animation:in .3s ease}
+.step.on{display:flex}
+@keyframes in{from{opacity:.2;transform:translateY(8px)}to{opacity:1;transform:none}}
+@media(prefers-reduced-motion:reduce){.step{animation:none}.bar i{transition:none}}
+.eb{font:700 12px Inter;letter-spacing:.14em;text-transform:uppercase;color:var(--or)}
+.step h1{font-size:clamp(28px,7.2vw,40px);margin:0;text-wrap:balance}
+.step h2{font-size:clamp(22px,5.6vw,28px);line-height:1.18;margin:0;text-wrap:balance}
+.step p{margin:0}
+.mut{color:var(--soft)}
+.intro{display:grid;grid-template-columns:minmax(0,1fr) 112px;gap:16px;align-items:center}
+.intro img{width:100%;height:auto;border-radius:8px;transform:rotate(3deg);box-shadow:0 18px 40px -14px rgba(0,0,0,.8)}
+.chips{display:flex;flex-wrap:wrap;gap:8px}
+.chips span{font-size:13px;background:#1a2752;border:1px solid var(--line);border-radius:999px;padding:6px 12px;color:var(--soft)}
+.qopts{display:flex;flex-direction:column;gap:10px}
+.qo{display:flex;align-items:center;gap:12px;width:100%;text-align:left;background:var(--card);color:var(--ink);border:1.5px solid var(--line);border-radius:14px;padding:15px 16px;font:600 16px/1.35 Inter;cursor:pointer;min-height:56px;transition:border-color .15s,transform .1s}
+.qo:hover{border-color:var(--or)}
+.qo:active{transform:scale(.99)}
+.qo:focus-visible{outline:3px solid #ffd2ad;outline-offset:2px}
+.qo .k{flex:none;width:28px;height:28px;border-radius:8px;display:grid;place-items:center;background:#2a1f10;color:var(--or);font:700 14px "Space Grotesk"}
+.qo small{display:block;font-weight:500;color:var(--mute);font-size:13px;margin-top:2px}
+.voltar{align-self:flex-start;background:none;border:0;color:var(--mute);font:600 14px Inter;cursor:pointer;padding:8px 0;min-height:44px}
+.fld{display:flex;flex-direction:column;gap:6px;margin-bottom:12px}
+.fld label{font-weight:600;font-size:15px}
+.fld input{width:100%;min-height:52px;padding:12px 14px;border-radius:12px;border:1.5px solid var(--line);background:var(--bg2);color:var(--ink);font:500 17px Inter}
+.fld input:focus{outline:none;border-color:var(--or)}
+.analise{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:20px}
+.analise ul{margin:0;padding:0;display:flex;flex-direction:column;gap:12px}
+.analise li{list-style:none;display:flex;gap:10px;align-items:center;color:var(--mute);transition:color .3s}
+.analise li.ok{color:var(--ink)}
+.analise li::before{content:"";width:18px;height:18px;border-radius:50%;border:2px solid var(--line);flex:none}
+.analise li.ok::before{background:var(--ok);border-color:var(--ok)}
+.res{display:none;flex-direction:column;gap:16px}
+.res.on{display:flex}
+.box{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:18px}
+.rows .row{display:flex;justify-content:space-between;gap:14px;border-bottom:1px dashed var(--line);padding:8px 0;font-size:15px}
+.rows .row:first-child{padding-top:0}
+.rows .row:last-child{border:0;padding-bottom:0}
+.rows .row span{color:var(--mute)}
+.rows .row b{text-align:right;font-weight:600}
+.ponto{border-left:3px solid var(--or);padding:2px 0 2px 14px;display:flex;flex-direction:column;gap:4px}
+.ponto h3{margin:0;font-size:17px}
+.ponto p{color:var(--soft);font-size:15.5px}
+.conta{background:#1a2752;border:1px solid #33457f;border-radius:14px;padding:16px;font-size:15px;color:var(--soft)}
+.conta b{color:var(--ink)}
+.conta a{color:var(--or);font-weight:600}
+.dlbox{display:grid;grid-template-columns:72px minmax(0,1fr);gap:14px;align-items:center}
+.dlbox img{width:100%;height:auto;border-radius:6px}
+.dlbox p{font-size:14px;color:var(--soft)}
+.mini2{display:grid;grid-template-columns:minmax(0,1fr);gap:12px}
+.pl{background:var(--card);border:1px solid var(--line);border-radius:18px;padding:18px;display:flex;flex-direction:column;gap:6px;position:relative}
+.pl.hi{border:2px solid var(--or);background:linear-gradient(180deg,#1d2448 0%,var(--card) 70%)}
+.pl .tag{position:absolute;top:-12px;left:18px;background:var(--or);color:#140a02;font:800 11px Inter;letter-spacing:.08em;text-transform:uppercase;padding:4px 10px;border-radius:999px}
+.pl .k{font:600 12px Inter;letter-spacing:.12em;text-transform:uppercase;color:var(--mute);margin-top:4px}
+.pl h3{margin:0;font-size:19px}
+.pl .par{font:700 30px/1.05 "Space Grotesk";margin:4px 0 0}
+.pl .par small{font:600 15px Inter;color:var(--soft)}
+.pl .vista{font-size:13px;color:var(--mute);margin-bottom:8px}
+.pl p.d{font-size:14.5px;color:var(--soft);margin-bottom:6px}
+.link{color:var(--or);font-weight:600;text-align:center;display:block;padding:10px;min-height:44px}
+.nota{font-size:13px;color:var(--mute);text-align:center}
+</style>
+</head>
+<body>
+<div class="testbar" id="testbar">MODO TESTE · não dispara pixel nem grava lead</div>
+<div class="app">
+ <div class="top">
+  <img src="../img/logo-h-cores.png" alt="Spuma Academy" width="640" height="215">
+  <div class="bar" aria-hidden="true"><i id="prog"></i></div>
+ </div>
+
+ <!-- 0: abertura -->
+ <section class="step on" data-step="0">
+  <span class="eb">Diagnóstico grátis · 1 minuto</span>
+  <div class="intro">
+   <h1>Você tem Airbnb, pousada ou hotel e lava o enxoval na <b>máquina de casa</b>?</h1>
+   <img src="../img/impecavel/capa-01.jpg" alt="Capa da apostila Impecável" width="910" height="1286">
+  </div>
+  <p class="mut">Responda 6 perguntas rápidas sobre o seu enxoval. No final você recebe o diagnóstico do seu caso e baixa <b style="color:var(--ink)">grátis a apostila Impecável</b>: o processo, os produtos e quanto usar de cada um.</p>
+  <div class="chips"><span>Protetor solar e maquiagem</span><span>Lençol amarelado</span><span>Toalha cinza</span></div>
+  <button class="btn pri" type="button" id="comecar">Começar meu diagnóstico</button>
+  <p class="nota">Feito pelo engenheiro Ivan Bergstén, da Spuma Academy.</p>
+ </section>
+
+ <section class="step" data-step="q" data-key="local">
+  <span class="eb qn">Pergunta</span>
+  <h2>Onde você cuida do enxoval?</h2>
+  <div class="qopts">
+   <button class="qo" data-v="Airbnb ou temporada"><span class="k">A</span>Airbnb ou aluguel por temporada</button>
+   <button class="qo" data-v="Pousada"><span class="k">B</span>Pousada</button>
+   <button class="qo" data-v="Hotel"><span class="k">C</span>Hotel</button>
+   <button class="qo" data-v="Outro"><span class="k">D</span>Outro tipo de hospedagem</button>
+  </div>
+ </section>
+
+ <section class="step" data-step="q" data-key="unidades">
+  <span class="eb qn">Pergunta</span>
+  <h2>Quantos imóveis ou quartos você gerencia?</h2>
+  <div class="qopts">
+   <button class="qo" data-v="1"><span class="k">A</span>1</button>
+   <button class="qo" data-v="2 a 5"><span class="k">B</span>De 2 a 5</button>
+   <button class="qo" data-v="6 a 15"><span class="k">C</span>De 6 a 15</button>
+   <button class="qo" data-v="16 a 40"><span class="k">D</span>De 16 a 40</button>
+   <button class="qo" data-v="Mais de 40"><span class="k">E</span>Mais de 40</button>
+  </div>
+ </section>
+
+ <section class="step" data-step="q" data-key="maquina">
+  <span class="eb qn">Pergunta</span>
+  <h2>Que máquina lava o enxoval?</h2>
+  <div class="qopts">
+   <button class="qo" data-v="Doméstica de abrir por cima"><span class="k">A</span><span>Doméstica de abrir por cima<small>a tampa fica em cima</small></span></button>
+   <button class="qo" data-v="Doméstica de abrir pela frente"><span class="k">B</span><span>Doméstica de abrir pela frente<small>a porta fica na frente</small></span></button>
+   <button class="qo" data-v="Industrial"><span class="k">C</span>Máquina industrial</button>
+   <button class="qo" data-v="Lavo fora"><span class="k">D</span>Lavo fora, em lavanderia terceirizada</button>
+  </div>
+ </section>
+
+ <section class="step" data-step="q" data-key="incomoda">
+  <span class="eb qn">Pergunta</span>
+  <h2>O que mais te incomoda hoje?</h2>
+  <div class="qopts">
+   <button class="qo" data-v="Protetor solar e maquiagem"><span class="k">A</span>Mancha de protetor solar e maquiagem</button>
+   <button class="qo" data-v="Amarelando ou acinzentando"><span class="k">B</span>Lençol e toalha amarelando ou acinzentando</button>
+   <button class="qo" data-v="Hóspede reclamando"><span class="k">C</span>Hóspede reclamando ou avaliação ruim</button>
+   <button class="qo" data-v="Enxoval durando pouco"><span class="k">D</span>Enxoval durando pouco</button>
+   <button class="qo" data-v="Gasto com produto"><span class="k">E</span>Gasto com produto</button>
+  </div>
+ </section>
+
+ <section class="step" data-step="q" data-key="descarte">
+  <span class="eb qn">Pergunta</span>
+  <h2>Quanto enxoval você joga fora ou troca por ano por causa de mancha?</h2>
+  <div class="qopts">
+   <button class="qo" data-v="Quase nada"><span class="k">A</span>Quase nada</button>
+   <button class="qo" data-v="Algumas peças"><span class="k">B</span>Algumas peças</button>
+   <button class="qo" data-v="Muita coisa"><span class="k">C</span>Muita coisa</button>
+   <button class="qo" data-v="Não sei"><span class="k">D</span>Não sei dizer</button>
+  </div>
+ </section>
+
+ <section class="step" data-step="q" data-key="quem_lava">
+  <span class="eb qn">Pergunta</span>
+  <h2>Quem lava?</h2>
+  <div class="qopts">
+   <button class="qo" data-v="Eu mesmo(a)"><span class="k">A</span>Eu mesmo(a)</button>
+   <button class="qo" data-v="Funcionário(a) ou camareira"><span class="k">B</span>Funcionário(a) ou camareira</button>
+   <button class="qo" data-v="Lavanderia terceirizada"><span class="k">C</span>Lavanderia terceirizada</button>
+  </div>
+ </section>
+
+ <!-- só para máquina industrial -->
+ <section class="step" data-step="q" data-key="cargo" data-if="maquina=Industrial">
+  <span class="eb qn">Pergunta</span>
+  <h2>Qual é a sua função na operação?</h2>
+  <div class="qopts">
+   <button class="qo" data-v="Dono(a)"><span class="k">A</span>Dono(a) ou sócio(a)</button>
+   <button class="qo" data-v="Gerente"><span class="k">B</span>Gerente</button>
+   <button class="qo" data-v="Governanta"><span class="k">C</span>Governanta</button>
+   <button class="qo" data-v="Funcionário(a)"><span class="k">D</span>Funcionário(a)</button>
+  </div>
+ </section>
+
+ <section class="step" data-step="contato">
+  <span class="eb">Seu diagnóstico está pronto</span>
+  <h2>Para quem é o diagnóstico e a apostila?</h2>
+  <p class="mut">Assim que você enviar, aparece o seu diagnóstico e o botão para baixar a apostila.</p>
+  <form id="form" novalidate>
+   <div class="fld"><label for="nome">Seu nome</label><input id="nome" autocomplete="name" maxlength="60" placeholder="Nome e sobrenome"></div>
+   <div class="fld"><label for="whats">WhatsApp com DDD</label><input id="whats" type="tel" inputmode="tel" autocomplete="tel" maxlength="20" placeholder="(11) 99999-9999"></div>
+   <div class="fld"><label for="cidade">Cidade</label><input id="cidade" autocomplete="address-level2" maxlength="60" placeholder="Ex.: Florianópolis - SC"></div>
+   <p class="err" id="err" role="alert"></p>
+   <button class="btn pri" type="submit">Ver meu diagnóstico</button>
+  </form>
+  <p class="nota">Seus dados ficam só com a Spuma Academy. <a href="../privacidade.html" style="color:var(--mute)">Privacidade</a></p>
+ </section>
+
+ <section class="step" data-step="analise">
+  <span class="eb">Analisando suas respostas</span>
+  <h2>Montando o seu diagnóstico…</h2>
+  <div class="analise"><ul id="checks"><li>Tipo de hospedagem e tamanho</li><li>Máquina e quem lava</li><li>Onde o enxoval está perdendo</li><li>Separando a sua apostila</li></ul></div>
+ </section>
+
+ <section class="step" data-step="res">
+  <!-- Máquina doméstica ou lavanderia terceirizada -->
+  <div class="res" id="rDom">
+   <span class="eb">Seu diagnóstico</span>
+   <h2><span class="nm"></span>, <span id="dTitulo"></span></h2>
+   <div class="box">
+    <div class="dlbox"><img src="../img/impecavel/capa-01.jpg" alt="" width="910" height="1286"><div><h3 style="margin:0 0 4px;font-size:18px">Sua apostila Impecável</h3><p>Pronta para baixar: PDF de 23 páginas, escrito para máquina doméstica.</p></div></div>
+    <a class="btn pri dl" href="../apostilas/impecavel-airbnb-pousada-hotel.pdf" style="margin-top:14px">Baixar minha apostila grátis</a>
+   </div>
+   <div class="box rows" id="dResumo"></div>
+   <div id="dPontos" style="display:flex;flex-direction:column;gap:14px"></div>
+   <div class="conta" id="dConta"></div>
+   <span class="eb" style="margin-top:8px">O próximo passo</span>
+   <h2 id="oTitulo">Quer ver o processo sendo feito, peça por peça?</h2>
+   <p class="mut" id="oTexto">A apostila é a base. No treinamento em vídeo, o Ivan mostra o molho, a máquina e quanto usar de cada produto. Na plataforma, você leva todos os cursos da Spuma Academy.</p>
+   <div class="mini2">
+    <div class="pl hi">
+     <span class="tag">Mais escolhido</span>
+     <p class="k">Plataforma completa</p>
+     <h3>Spuma Academy Airbnb, Pousada e Hotel</h3>
+     <p class="par">12x de R$ 20,25</p>
+     <p class="vista">ou R$ 197 à vista</p>
+     <p class="d">O treinamento Enxoval sem Mancha + Tratamento de Manchas Intensivo, Químicos na Prática, Tratamento de Água, Tecidos, apostilas e aulas ao vivo.</p>
+     <a class="btn pri" data-plano="197" href="#">Quero a plataforma completa</a>
+    </div>
+    <div class="pl">
+     <p class="k">Só o treinamento</p>
+     <h3>Enxoval sem Mancha no Airbnb</h3>
+     <p class="par">12x de R$ 9,97</p>
+     <p class="vista">ou R$ 97 à vista</p>
+     <p class="d">8 videoaulas com os PDFs: o processo da apostila feito na prática.</p>
+     <a class="btn sec" data-plano="97" href="#">Quero só o treinamento</a>
+    </div>
+   </div>
+   <a class="link" id="verPagina" href="../plataforma-airbnb/">Ver tudo o que vem na plataforma</a>
+   <p class="nota">Compra segura pela Greenn. Garantia de 7 dias.</p>
+  </div>
+
+  <!-- Máquina industrial -->
+  <div class="res" id="rInd">
+   <span class="eb">Seu diagnóstico</span>
+   <h2><span class="nm"></span>, a Bia vai te chamar no WhatsApp</h2>
+   <div class="box rows" id="iResumo"></div>
+   <div class="ponto"><h3>Máquina industrial pede um processo próprio</h3><p>Temperatura, tempo, ordem dos produtos e dosagem mudam quando a lavadora é industrial. O Ivan monta esse processo para hotéis e pousadas, ajustado à máquina, à água e ao enxoval de cada operação.</p></div>
+   <div class="ponto" id="iDor"></div>
+   <p class="mut">A Bia, da equipe Spuma Academy, vai te chamar no WhatsApp para entender o seu caso e marcar uma conversa com o Ivan. Se preferir, chame agora.</p>
+   <a class="btn wa" id="waInd" href="https://wa.me/5571991807051" target="_blank" rel="noopener">Chamar a Bia no WhatsApp</a>
+   <div class="box">
+    <div class="dlbox"><img src="../img/impecavel/capa-01.jpg" alt="" width="910" height="1286"><div><h3 style="margin:0 0 4px;font-size:18px">Enquanto isso, a apostila</h3><p>A base do processo e das manchas do hóspede, para você e a equipe.</p></div></div>
+    <a class="btn sec dl" href="../apostilas/impecavel-airbnb-pousada-hotel.pdf" style="margin-top:14px">Baixar a apostila grátis</a>
+   </div>
+  </div>
+ </section>
+
+ <button class="voltar" type="button" id="voltar" hidden>← Voltar</button>
+</div>
+
+<script src="../impecavel-airbnb/comum.js"></script>
+<script>
+(function(){
+  var S=SPUMA, qs=S.qs, TESTE=S.TESTE;
+  var SB='https://hxnkkzvalxbcdjqxwrqt.supabase.co/rest/v1/quiz_leads';
+  var KEY='sb_publishable_msyT-c2J0qNjkzo1iUUbUQ_9bCChaA4';
+  var R={}, steps=[].slice.call(document.querySelectorAll('.step')), i=0, hist=[];
+  var voltar=document.getElementById('voltar');
+  function ok(st){ var c=st.dataset.if; if(!c) return true; return c.split('|').some(function(p){ var kv=p.split('='); return R[kv[0]]===kv[1]; }); }
+  function next(from){ var n=from+1; while(n<steps.length && steps[n].dataset.step==='q' && !ok(steps[n])) n++; return n; }
+  function nPerg(){ return steps.filter(function(s){ return s.dataset.step==='q' && ok(s); }).length; }
+  function show(n,back){
+    if(!back) hist.push(i);
+    steps[i].classList.remove('on'); i=n; var st=steps[i]; st.classList.add('on');
+    if(st.dataset.step==='q'){
+      var pos=steps.slice(0,i+1).filter(function(s){ return s.dataset.step==='q' && ok(s); }).length;
+      var e=st.querySelector('.qn'); if(e) e.textContent='Pergunta '+pos+' de '+nPerg();
+    }
+    var t=st.dataset.step;
+    voltar.hidden=!(t==='q'||t==='contato');
+    document.getElementById('prog').style.width=Math.min(100,Math.round(i/(steps.length-1)*100))+'%';
+    window.scrollTo(0,0);
+  }
+  voltar.addEventListener('click',function(){ if(hist.length){ var p=hist.pop(); if(p===0){ hist=[]; } show(p,true); } });
+  if(TESTE){ document.getElementById('testbar').style.display='block'; }
+
+  document.getElementById('comecar').addEventListener('click',function(){ S.px('trackCustom','QuizInicio',{quiz:'airbnb'}); show(next(0)); });
+  steps.forEach(function(s,idx){ if(s.dataset.step!=='q') return;
+    [].slice.call(s.querySelectorAll('.qo')).forEach(function(o){ o.type='button'; o.addEventListener('click',function(){
+      R[s.dataset.key]=o.dataset.v;
+      if(s.dataset.key==='maquina' && o.dataset.v!=='Industrial') delete R.cargo;
+      S.px('trackCustom','QuizResposta',{quiz:'airbnb',pergunta:s.dataset.key,resposta:o.dataset.v});
+      show(next(idx));
+    }); });
+  });
+
+  function digits(s){ return (s||'').replace(/\D/g,''); }
+  function perfil(){
+    if(R.maquina==='Industrial') return 'industrial';
+    if(R.maquina==='Lavo fora') return 'terceirizada';
+    return 'domestica';
+  }
+  var GRANDE=['6 a 15','16 a 40','Mais de 40'];
+
+  document.getElementById('form').addEventListener('submit',function(e){
+    e.preventDefault();
+    var err=document.getElementById('err');
+    var nome=document.getElementById('nome').value.trim(), w=digits(document.getElementById('whats').value), cid=document.getElementById('cidade').value.trim();
+    if(nome.length<2){ err.textContent='Escreva seu nome.'; return; }
+    if(w.length<10||w.length>13){ err.textContent='Confira o WhatsApp com DDD, por exemplo (11) 99999-9999.'; return; }
+    if(cid.length<3){ err.textContent='Escreva a sua cidade.'; return; }
+    err.textContent='';
+    var ph=w.length<=11?'55'+w:w, pf=perfil();
+    var decisor=R.cargo==='Dono(a)'||R.cargo==='Gerente';
+    var grande=GRANDE.indexOf(R.unidades)>=0;
+    var qual=(pf==='industrial'&&decisor)||(pf==='domestica'&&grande);
+    var nivel=pf==='industrial'?(decisor?'industrial_decisor':'industrial_equipe'):(pf==='domestica'?(grande?'domestica_6mais':'domestica'):'terceirizada');
+    R.cidade=cid; R.perfil=pf; R.teste=TESTE;
+    var dados={nome:nome,whatsapp:ph,segmento:R.local||null,tipo_lavanderia:pf==='industrial'?'Hospedagem · máquina industrial':(pf==='terceirizada'?'Hospedagem · lava em lavanderia terceirizada':'Hospedagem · máquina doméstica'),
+      maquinas:R.maquina||null,cargo:R.cargo||R.quem_lava||null,porte:R.unidades||null,urgencia:R.incomoda||null,qualificado:qual,nivel:nivel,
+      pontos:qual?100:(pf==='industrial'?40:(grande?30:10)),respostas:R,
+      utm_source:qs.get('utm_source'),utm_medium:qs.get('utm_medium'),utm_campaign:qs.get('utm_campaign'),utm_content:qs.get('utm_content'),utm_term:qs.get('utm_term'),fbclid:qs.get('fbclid'),
+      pagina:'/quiz-airbnb/'};
+    if(!TESTE) try{ fetch(SB,{method:'POST',headers:{'apikey':KEY,'Authorization':'Bearer '+KEY,'Content-Type':'application/json','Prefer':'return=minimal'},body:JSON.stringify(dados),keepalive:true}); }catch(x){}
+    S.px('init','1608967560405738',{ph:ph,fn:nome.toLowerCase().split(' ')[0],ct:cid.toLowerCase().split(/[-,\/]/)[0].trim(),country:'br'});
+    var info={content_name:'Quiz Airbnb, Pousada e Hotel',quiz:'airbnb',perfil:pf,maquina:R.maquina,porte:R.unidades,qualificado:qual?'sim':'nao',value:qual?100:10,currency:'BRL'};
+    /* Regra deste funil: Lead para todo quiz concluído; LeadQualificado para industrial dono/gerente e doméstica com 6+ */
+    S.px('track','Lead',info);
+    if(qual) S.px('trackCustom','LeadQualificado',info);
+    S.px('trackCustom','QuizAirbnbConcluido',info);
+    show(i+1);
+    var li=[].slice.call(document.querySelectorAll('#checks li')), k=0;
+    var t=setInterval(function(){ if(k<li.length){ li[k++].classList.add('ok'); } else { clearInterval(t); resultado(nome.split(' ')[0],pf); } },550);
+  });
+
+  function esc(s){ return String(s).replace(/[&<>"]/g,function(c){ return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]; }); }
+  function ponto(t,p){ return '<div class="ponto"><h3>'+t+'</h3><p>'+p+'</p></div>'; }
+  function linha(a,b){ return '<div class="row"><span>'+a+'</span><b>'+esc(b)+'</b></div>'; }
+
+  var DOR={
+    'Protetor solar e maquiagem':['Protetor solar e maquiagem são manchas redutoras','Existem só dois tipos de mancha: as oxidantes (suor, sangue, café, mofo) e as redutoras (protetor solar, maquiagem, ferrugem). Cloro age nas oxidantes. Nas redutoras ele não resolve, e é por isso que a fronha sai da máquina do mesmo jeito. A apostila mostra o produto e o molho certos para cada tipo.'],
+    'Amarelando ou acinzentando':['O amarelado e o cinza vêm do processo','Lençol que amarela mesmo com produto bom costuma ser água com ferro ou resíduo que se acumula lavagem após lavagem. Toalha cinza é sujeira que a máquina doméstica, sem água quente, não tira por inteiro. O molho antes da máquina faz o papel da água quente.'],
+    'Hóspede reclamando':['O hóspede não vê o processo, vê a fronha','Uma única peça com mancha na cama vira comentário na avaliação. O que resolve é padronizar: a mesma receita toda vez, o molho certo para cada mancha e um checklist do enxoval antes do check-in.'],
+    'Enxoval durando pouco':['Enxoval vai para o lixo antes da hora por dois motivos','A mancha que não sai, e o produto forte na dose errada, que desgasta o tecido para tentar tirar a mancha. Com a dose certa e o molho certo, a peça sai limpa na primeira lavagem e dura mais.'],
+    'Gasto com produto':['Gasto alto costuma ser dose no olho','Quando o resultado não vem, a tendência é colocar mais produto ou comprar outro. A apostila traz os 5 produtos que você precisa e o ponto de partida de cada dose, para gastar só o necessário.']
+  };
+  var MAQ={
+    'Doméstica de abrir por cima':'A apostila foi escrita para a sua máquina: doméstica de abertura superior, sem água quente.',
+    'Doméstica de abrir pela frente':'A apostila foi escrita para a sua máquina: doméstica de abertura frontal, sem água quente.'
+  };
+
+  function resultado(n,pf){
+    show(i+1);
+    [].slice.call(document.querySelectorAll('.nm')).forEach(function(s){ s.textContent=n; });
+    var d=DOR[R.incomoda]||DOR['Hóspede reclamando'];
+    var utmQ=['utm_source','utm_medium','utm_campaign','utm_content','utm_term','fbclid'].filter(function(k){return qs.get(k);}).map(function(k){return k+'='+encodeURIComponent(qs.get(k));});
+    utmQ.push('origem=quiz-airbnb'); if(TESTE) utmQ.push('teste=1');
+    var pag='../plataforma-airbnb/?'+utmQ.join('&');
+    if(pf==='industrial'){
+      document.getElementById('rInd').classList.add('on');
+      document.getElementById('iResumo').innerHTML=linha('Hospedagem',R.local+' · '+R.unidades+(R.unidades==='1'?' quarto':' quartos'))+linha('Máquina','Industrial')+linha('Função',R.cargo||'')+linha('Cidade',R.cidade);
+      document.getElementById('iDor').innerHTML='<h3>'+d[0]+'</h3><p>'+d[1]+'</p>';
+      var wi=document.getElementById('waInd');
+      wi.href=S.wa('Oi, Bia! Sou '+n+', '+(R.cargo||'').toLowerCase()+' de '+(R.local||'').toLowerCase()+' em '+R.cidade+' ('+R.unidades+' quartos, máquina industrial). Fiz o diagnóstico do enxoval e quero conversar com o Ivan.');
+      wi.addEventListener('click',function(){ S.px('trackCustom','CliqueWhatsBia',{pagina:'quiz-airbnb'}); });
+    } else {
+      document.getElementById('rDom').classList.add('on');
+      var terc=pf==='terceirizada';
+      document.getElementById('dTitulo').textContent=terc?'o seu enxoval depende de quem lava, e quem responde ao hóspede é você':'o seu enxoval tem conserto na máquina que você já tem';
+      document.getElementById('dResumo').innerHTML=linha('Hospedagem',R.local+' · '+R.unidades+(R.local==='Airbnb ou temporada'?(R.unidades==='1'?' imóvel':' imóveis'):(R.unidades==='1'?' quarto':' quartos')))+linha('Máquina',terc?'Lavanderia terceirizada':R.maquina)+linha('Quem lava',R.quem_lava)+linha('Maior incômodo',R.incomoda);
+      var ps=ponto(d[0],d[1]);
+      if(terc) ps+=ponto('Saiba o que cobrar da lavanderia','Com o conteúdo, você reconhece qual mancha é qual, sabe o que é possível tirar e o que não é aceitável receber de volta. Fica mais fácil cobrar a lavanderia ou decidir lavar em casa.');
+      else ps+=ponto('Feito para a sua máquina',MAQ[R.maquina]||MAQ['Doméstica de abrir por cima']);
+      if(R.quem_lava==='Funcionário(a) ou camareira') ps+=ponto('A equipe segue a mesma receita','A apostila tem uma página para colar na parede: o passo a passo que a camareira segue sempre do mesmo jeito, mesmo quando você não está.');
+      else if(R.quem_lava==='Eu mesmo(a)') ps+=ponto('Menos tempo entre um hóspede e outro','Com a rotina certa, a roupa limpa vai para a máquina enquanto a suja fica de molho. Você para de lavar a mesma peça duas vezes.');
+      document.getElementById('dPontos').innerHTML=ps;
+      var dc=document.getElementById('dConta');
+      if(R.descarte==='Muita coisa'||R.descarte==='Algumas peças'){
+        dc.innerHTML='<b>A conta do prejuízo.</b> Você disse que troca '+(R.descarte==='Muita coisa'?'muita coisa':'algumas peças')+' por ano por causa de mancha. A conta é simples: <b>jogos trocados por ano × preço do jogo</b>, mais as reservas que uma avaliação ruim afasta. <a href="'+pag+'#conta">Faça a conta com os seus números</a>.';
+      } else if(R.descarte==='Não sei'){
+        dc.innerHTML='<b>Vale descobrir.</b> Conte quantos jogos de cama e toalhas foram trocados no último ano por mancha. A conta é: <b>jogos trocados × preço do jogo</b>. <a href="'+pag+'#conta">Faça a conta com os seus números</a>.';
+      } else {
+        dc.innerHTML='<b>Ótimo sinal.</b> Você quase não perde peça por mancha. O ganho agora é manter o padrão com a mesma receita e gastar só o produto necessário em cada lavagem.';
+      }
+      if(terc){
+        document.getElementById('oTitulo').textContent='Quer entender o processo a fundo?';
+        document.getElementById('oTexto').textContent='No treinamento em vídeo, o Ivan mostra o processo completo, do molho à dosagem. Serve para cobrar a lavanderia com conhecimento ou para lavar em casa. Na plataforma, você leva todos os cursos da Spuma Academy.';
+      }
+      var vp=document.getElementById('verPagina'); vp.href=pag;
+      vp.addEventListener('click',function(){ S.px('trackCustom','CliquePaginaPlataforma',{origem:'quiz-airbnb'}); });
+      S.ligarOferta('quiz-airbnb');
+    }
+    [].slice.call(document.querySelectorAll('.res.on .dl')).forEach(function(a){ S.ligarDownload(a,'ApostilaDownload','quiz-airbnb'); });
+  }
+})();
+</script>
+</body>
+</html>
