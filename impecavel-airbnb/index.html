@@ -6,7 +6,7 @@
 <title>Apostila grátis Impecável · Enxoval de Airbnb, pousada e hotel na máquina doméstica</title>
 <meta name="description" content="Apostila gratuita para quem lava o enxoval de Airbnb, pousada ou hotel em máquina doméstica: o processo, os produtos, quanto usar e como tirar cada mancha do hóspede.">
 <meta property="og:title" content="Apostila grátis Impecável · Spuma Academy">
-<meta property="og:description" content="Para quem lava o enxoval do Airbnb, da pousada ou do hotel em máquina de casa. Baixe grátis, sem cadastro.">
+<meta property="og:description" content="Para quem lava o enxoval do Airbnb, da pousada ou do hotel em máquina de casa. Baixe grátis.">
 <meta property="og:image" content="https://manchas.spumaacademy.com.br/img/impecavel/capa-01.jpg">
 <link rel="icon" href="../img/logo.png">
 <script>
@@ -25,14 +25,14 @@ if(!/[?&]teste=1/.test(location.search)){fbq('init','1608967560405738');fbq('tra
  <div class="hero">
   <div>
    <span class="maq"><i></i>Para quem lava em máquina doméstica</span>
-   <p class="kick">Apostila grátis · sem cadastro</p>
+   <p class="kick">Apostila grátis</p>
    <h1>O enxoval do seu Airbnb <b>sem mancha</b>, lavado na máquina de casa</h1>
    <p class="lead">Protetor solar, maquiagem, lençol amarelado, toalha cinza. A apostila Impecável mostra o processo, os produtos e quanto usar de cada um, para quem lava em máquina de abertura superior ou frontal, sem água quente.</p>
    <div class="ctas">
     <a class="btn pri" id="baixar" href="../apostilas/impecavel-airbnb-pousada-hotel.pdf">Baixar a apostila grátis</a>
     <a class="btn sec" href="#oferta">Quero o treinamento em vídeo</a>
    </div>
-   <p class="mini">PDF de 23 páginas. Baixa na hora, sem formulário.<br>Hotel ou pousada com máquina industrial? <a href="../impecavel-hotel/">A sua apostila é por aqui</a>.</p>
+   <p class="mini">PDF de 23 páginas. Três respostas rápidas e ela baixa na hora.<br>Hotel ou pousada com máquina industrial? <a href="../impecavel-hotel/">A sua apostila é por aqui</a>.</p>
   </div>
   <div class="capa"><span class="selo">Grátis</span><img src="../img/impecavel/capa-01.jpg" alt="Capa da apostila Impecável para Airbnb, pousada e hotel" width="910" height="1286"></div>
  </div>
@@ -115,7 +115,7 @@ if(!/[?&]teste=1/.test(location.search)){fbq('init','1608967560405738');fbq('tra
  <section>
   <h2>Perguntas rápidas</h2>
   <details><summary>Serve para máquina de abertura superior?</summary><p>Sim. A apostila foi feita para máquina doméstica de abertura superior e frontal, com ou sem tanquinho, e sem água quente.</p></details>
-  <details><summary>Preciso de cadastro para baixar?</summary><p>Não. É só tocar em "Baixar a apostila grátis".</p></details>
+  <details><summary>Preciso de cadastro para baixar?</summary><p>Só nome, WhatsApp e quantos imóveis ou quartos você gerencia. A apostila baixa assim que você envia.</p></details>
   <details><summary>Tenho pousada com máquina industrial. Serve?</summary><p>A base serve, mas o processo industrial é outro. <a href="../impecavel-hotel/" style="color:var(--or)">Responda 7 perguntas rápidas aqui</a> e a equipe da Spuma Academy te ajuda com o seu caso.</p></details>
   <details><summary>Qual a diferença entre o treinamento e a plataforma?</summary><p>O treinamento (R$ 97) é só o curso Enxoval sem Mancha no Airbnb. A plataforma (R$ 197) inclui esse curso e todos os outros: Lavanderia Básico, Tratamento de Manchas Intensivo, Químicos na Prática, Tratamento de Água, Tecidos com a Tabela Fibralab, as apostilas e as aulas ao vivo.</p></details>
   <details><summary>Tenho dúvida. Falo com quem?</summary><p>Com a Bia, da equipe Spuma Academy: <a id="waFaq" href="https://wa.me/5571991807051" style="color:var(--or)">chamar no WhatsApp</a>.</p></details>
@@ -126,15 +126,56 @@ if(!/[?&]teste=1/.test(location.search)){fbq('init','1608967560405738');fbq('tra
  <div class="wrap">Spuma Academy · Grupo Spuma · <a href="../privacidade.html">Privacidade</a> · <a href="../termos.html">Termos</a></div>
 </footer>
 
+
+<div class="mod" id="mod" hidden>
+ <form class="form" id="formA" novalidate>
+  <button type="button" class="x" id="fechar" aria-label="Fechar">×</button>
+  <h2>Para quem eu envio a apostila?</h2>
+  <p class="sub">Responda e o PDF baixa na hora.</p>
+  <div class="f"><label for="nomeA">Seu nome</label><input id="nomeA" autocomplete="name" placeholder="Nome e sobrenome"></div>
+  <div class="f"><label for="whatsA">WhatsApp com DDD</label><input id="whatsA" type="tel" inputmode="tel" autocomplete="tel" placeholder="(11) 99999-9999"></div>
+  <div class="f"><label for="qtdA">Quantos imóveis ou quartos você gerencia?</label>
+   <select id="qtdA"><option value="">Escolha</option><option>1</option><option>2 a 5</option><option>6 a 15</option><option>Mais de 15</option></select></div>
+  <p class="err" id="errA"></p>
+  <button class="btn pri" type="submit" style="width:100%">Baixar a apostila</button>
+ </form>
+</div>
+<style>
+.mod{position:fixed;inset:0;z-index:50;background:rgba(5,10,24,.78);display:flex;align-items:center;justify-content:center;padding:16px max(16px,env(safe-area-inset-right,0px)) 16px max(16px,env(safe-area-inset-left,0px));overflow:auto}
+.mod[hidden]{display:none}
+.mod .form{position:relative;width:100%;max-width:440px}
+.mod .x{position:absolute;right:10px;top:8px;width:44px;height:44px;border:0;background:none;color:var(--ink);font-size:28px;cursor:pointer}
+</style>
 <div class="toast" id="toast" role="status">Sua apostila está baixando. Quer ver o processo em vídeo? Veja abaixo.</div>
 
 <script src="comum.js"></script>
 <script>
 (function(){
   var S=SPUMA;
-  S.ligarDownload(document.getElementById('baixar'),'ApostilaAirbnb','impecavel-airbnb',function(){
-    var t=document.getElementById('toast'); t.classList.add('on');
-    setTimeout(function(){ t.classList.remove('on'); },5000);
+  var mod=document.getElementById('mod'), b=document.getElementById('baixar');
+  var SB='https://hxnkkzvalxbcdjqxwrqt.supabase.co/rest/v1/quiz_leads', KEY='sb_publishable_msyT-c2J0qNjkzo1iUUbUQ_9bCChaA4';
+  var feito=false; b.href=S.APOSTILA; b.setAttribute('download','Impecavel_Airbnb_Pousada_Hotel_Spuma_Academy.pdf');
+  b.addEventListener('click',function(e){ if(feito) return; e.preventDefault(); mod.hidden=false; document.getElementById('nomeA').focus(); S.px('trackCustom','ApostilaAirbnbAbriuForm'); });
+  document.getElementById('fechar').addEventListener('click',function(){ mod.hidden=true; });
+  mod.addEventListener('click',function(e){ if(e.target===mod) mod.hidden=true; });
+  document.getElementById('formA').addEventListener('submit',function(e){
+    e.preventDefault();
+    var nome=document.getElementById('nomeA').value.trim(), w=document.getElementById('whatsA').value.replace(/\D/g,''), q=document.getElementById('qtdA').value, err=document.getElementById('errA');
+    if(nome.length<2){ err.textContent='Escreva seu nome.'; return; }
+    if(w.length<10||w.length>13){ err.textContent='Confira o WhatsApp com DDD.'; return; }
+    if(!q){ err.textContent='Escolha quantos imóveis ou quartos.'; return; }
+    err.textContent='';
+    var ph=w.length<=11?'55'+w:w, qual=(q==='6 a 15'||q==='Mais de 15'), qs=S.qs;
+    var dados={nome:nome,whatsapp:ph,segmento:'Airbnb, pousada ou hotel',tipo_lavanderia:'Máquina doméstica',porte:q,qualificado:qual,nivel:qual?'airbnb_6mais':'airbnb',
+      respostas:{imoveis_quartos:q,maquina:'Doméstica'},utm_source:qs.get('utm_source'),utm_medium:qs.get('utm_medium'),utm_campaign:qs.get('utm_campaign'),utm_content:qs.get('utm_content'),utm_term:qs.get('utm_term'),fbclid:qs.get('fbclid'),pagina:'/impecavel-airbnb/'};
+    if(!S.TESTE) try{ fetch(SB,{method:'POST',headers:{'apikey':KEY,'Authorization':'Bearer '+KEY,'Content-Type':'application/json','Prefer':'return=minimal'},body:JSON.stringify(dados),keepalive:true}); }catch(x){}
+    S.px('init','1608967560405738',{ph:ph,fn:nome.toLowerCase().split(' ')[0],country:'br'});
+    var info={content_name:'Apostila Impecável Airbnb',origem:'impecavel-airbnb',porte:q};
+    S.px('track','Lead',info); S.px('trackCustom','ApostilaAirbnb',info); if(qual) S.px('trackCustom','LeadQualificado',info);
+    var a=document.createElement('a'); a.href=S.APOSTILA; a.download='Impecavel_Airbnb_Pousada_Hotel_Spuma_Academy.pdf'; document.body.appendChild(a); a.click(); a.remove();
+    feito=true; mod.hidden=true; b.textContent='Baixar de novo';
+    var t=document.getElementById('toast'); t.classList.add('on'); setTimeout(function(){ t.classList.remove('on'); },6000);
+    document.getElementById('oferta').scrollIntoView({behavior:'smooth'});
   });
   S.ligarOferta('impecavel-airbnb');
   document.getElementById('waFaq').href=S.wa('Oi, Bia! Vim pela apostila Impecável e tenho uma dúvida.');
