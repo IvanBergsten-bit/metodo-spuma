@@ -1,0 +1,281 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="robots" content="noindex">
+<title>Pedido recebido | Spuma Academy</title>
+<link rel="icon" href="../img/logo.png">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<!-- Meta Pixel: só PageView e clique. A compra é marcada pela Greenn. -->
+<script>
+!function(f,b,e,v,n,t,s){if(f.fbq)return;n=f.fbq=function(){n.callMethod?n.callMethod.apply(n,arguments):n.queue.push(arguments)};if(!f._fbq)f._fbq=n;n.push=n;n.loaded=!0;n.version='2.0';n.queue=[];t=b.createElement(e);t.async=!0;t.src=v;s=b.getElementsByTagName(e)[0];s.parentNode.insertBefore(t,s)}(window,document,'script','https://connect.facebook.net/en_US/fbevents.js');
+fbq('init','1608967560405738');fbq('track','PageView');
+</script>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&display=swap">
+<style>
+/* Layout: página longa de venda em blocos curtos, coluna única centralizada, faixas alternando índigo profundo e índigo claro */
+:root{
+  --bg:#0c0230; --bg2:#160650; --card:#1f0b66; --line:#3a2390;
+  --fg:#f4f0ff; --muted:#bdb2ee; --mag:#f230b8; --lar:#f7a93a; --ok:#3fd69a; --bad:#ff6b7d;
+  --grad:linear-gradient(90deg,#f230b8,#f7a93a);
+  --font:'Inter',system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;
+  color-scheme:dark;
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;background:var(--bg);color:var(--fg);font-family:var(--font);font-size:17px;line-height:1.6;-webkit-font-smoothing:antialiased}
+.band{padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px));padding-block:64px}
+.band.alt{background:var(--bg2)}
+.wrap{max-width:980px;margin:0 auto;display:flex;flex-direction:column;gap:28px}
+.narrow{max-width:720px;margin:0 auto}
+.eyebrow{display:inline-block;font-size:13px;font-weight:800;letter-spacing:.14em;text-transform:uppercase;color:var(--lar)}
+h1,h2,h3{margin:0;text-wrap:balance;line-height:1.12}
+h1{font-size:clamp(32px,5.6vw,54px);font-weight:900;letter-spacing:-.02em}
+h2{font-size:clamp(26px,4vw,38px);font-weight:900;letter-spacing:-.015em;text-align:center}
+h3{font-size:20px;font-weight:800}
+.g{background:var(--grad);-webkit-background-clip:text;background-clip:text;color:transparent}
+p{margin:0}
+.lead{color:var(--muted);font-size:clamp(17px,2.2vw,20px);max-width:60ch}
+.center{text-align:center;margin-inline:auto}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:10px;background:var(--grad);color:#1a0640;font-weight:900;
+  text-transform:uppercase;letter-spacing:.04em;font-size:17px;padding:20px 34px;border-radius:14px;text-decoration:none;
+  box-shadow:0 12px 40px -10px rgba(242,48,184,.65);transition:transform .15s ease,box-shadow .15s ease;text-align:center}
+.btn:hover{transform:translateY(-2px);box-shadow:0 18px 50px -10px rgba(242,48,184,.8)}
+.btn:focus-visible{outline:3px solid var(--fg);outline-offset:3px}
+.micro{font-size:14px;color:var(--muted);display:flex;gap:16px;flex-wrap:wrap;justify-content:center}
+.micro span::before{content:"✓ ";color:var(--ok);font-weight:800}
+/* hero */
+.top{padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px));padding-block:22px 0}
+.top img{height:34px;display:block;margin:0 auto}
+.hero{display:grid;grid-template-columns:1.15fr .85fr;grid-template-areas:"head video" "rest video";gap:20px 40px;align-items:start}
+.h-head{grid-area:head;align-self:end}.h-video{grid-area:video;display:flex;flex-direction:column;gap:8px;align-items:center}.h-rest{grid-area:rest}
+.h-video vturb-smartplayer{border-radius:18px;overflow:hidden;box-shadow:0 30px 80px -30px rgba(242,48,184,.55)}
+.vnote{font-size:13px;color:var(--muted);margin:0;text-align:center}
+.hero>div{min-width:0;display:flex;flex-direction:column;gap:20px}
+.hero .photo{position:relative;border-radius:22px;overflow:hidden;aspect-ratio:4/5;max-width:100%;
+  box-shadow:0 30px 80px -30px rgba(242,48,184,.55)}
+.hero .photo img{width:100%;height:100%;object-fit:cover;display:block}
+.hero .tag{position:absolute;left:14px;right:14px;bottom:14px;background:rgba(12,2,48,.82);backdrop-filter:blur(6px);
+  border:1px solid var(--line);border-radius:14px;padding:12px 14px;font-size:14px}
+.hero .tag b{display:block;font-size:16px}
+.stats{display:flex;gap:22px;flex-wrap:wrap}
+.stat b{display:block;font-size:30px;font-weight:900;font-variant-numeric:tabular-nums}
+.stat span{font-size:13px;color:var(--muted)}
+/* promessa */
+.promise{display:grid;grid-template-columns:repeat(4,1fr);gap:1px;background:var(--line);border-radius:18px;overflow:hidden}
+.promise div{background:var(--bg);padding:20px;display:flex;flex-direction:column;gap:6px;min-width:0}
+.promise span{font-size:12px;font-weight:800;letter-spacing:.12em;text-transform:uppercase;color:var(--lar)}
+.promise b{font-size:16px;line-height:1.35}
+.focus{margin-top:22px;display:flex;flex-direction:column;gap:12px;text-align:center;align-items:center}
+.focus p{margin:0;font-size:16px}
+.chips{display:flex;flex-wrap:wrap;gap:8px;justify-content:center}
+.chips span{padding:7px 14px;border-radius:99px;border:1px solid var(--mag);font-size:14px;font-weight:700}
+@media (max-width:820px){.promise{grid-template-columns:1fr 1fr}}
+@media (max-width:480px){.promise{grid-template-columns:1fr}}
+/* contraste */
+.vs{display:grid;grid-template-columns:1fr 1fr;gap:18px}
+.col{border-radius:18px;padding:26px;display:flex;flex-direction:column;gap:12px;min-width:0}
+.col.no{background:rgba(255,107,125,.08);border:1px solid rgba(255,107,125,.35)}
+.col.yes{background:rgba(63,214,154,.08);border:1px solid rgba(63,214,154,.4)}
+.col h3{font-size:15px;letter-spacing:.1em;text-transform:uppercase}
+.col.no h3{color:var(--bad)} .col.yes h3{color:var(--ok)}
+.col ul{margin:0;padding:0;list-style:none;display:flex;flex-direction:column;gap:10px}
+.col li{padding-left:28px;position:relative}
+.col.no li::before{content:"✕";position:absolute;left:0;color:var(--bad);font-weight:900}
+.col.yes li::before{content:"✓";position:absolute;left:0;color:var(--ok);font-weight:900}
+/* dores */
+.pains{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.pain{background:var(--card);border-radius:14px;padding:16px 18px;font-style:italic;color:#e6defc;border-left:4px solid var(--mag)}
+.obst{display:grid;grid-template-columns:repeat(3,1fr);gap:16px}
+.ob{background:transparent;border:1px solid var(--line);border-radius:16px;padding:22px;display:flex;flex-direction:column;gap:8px}
+.ob .n{font-size:13px;font-weight:800;color:var(--lar);letter-spacing:.1em}
+.ob p{color:var(--muted);font-size:15.5px}
+/* provas */
+.proofs{display:grid;grid-template-columns:repeat(4,1fr);gap:16px}
+.proof{margin:0;background:var(--card);border-radius:18px;overflow:hidden;display:flex;flex-direction:column;min-width:0}
+.proof img{width:100%;aspect-ratio:9/14;object-fit:cover;object-position:top;display:block;max-width:100%}
+.proof figcaption{padding:14px 16px 18px;display:flex;flex-direction:column;gap:4px;font-size:14px}
+.proof q{font-style:italic;color:#e6defc;font-size:15px}
+.proof b{margin-top:6px}
+.proof span{color:var(--muted);font-size:13px}
+/* método */
+.steps{display:grid;grid-template-columns:repeat(3,1fr);gap:16px}
+.step{background:var(--card);border-radius:18px;padding:26px;display:flex;flex-direction:column;gap:10px}
+.step .num{font-size:44px;font-weight:900;line-height:1}
+.step p{color:var(--muted);font-size:15.5px}
+.bar{display:grid;grid-template-columns:repeat(4,1fr);gap:1px;background:var(--line);border-radius:16px;overflow:hidden}
+.bar div{background:var(--bg2);padding:18px;text-align:center}
+.bar b{display:block;font-size:26px;font-weight:900;font-variant-numeric:tabular-nums}
+.bar span{font-size:13px;color:var(--muted)}
+/* público */
+.fit{display:grid;grid-template-columns:1fr 1fr;gap:18px}
+.choice{text-align:center;font-size:19px;font-weight:700;max-width:46ch;margin:0 auto}
+/* módulos */
+.mods{display:flex;flex-direction:column;gap:12px}
+.mod{display:grid;grid-template-columns:64px 1fr;gap:18px;background:var(--card);border-radius:16px;padding:22px;align-items:start}
+.mod .n{font-size:30px;font-weight:900}
+.mod div{min-width:0}
+.mod ul{margin:8px 0 0;padding-left:18px;color:var(--muted);font-size:15.5px;display:flex;flex-direction:column;gap:4px}
+/* oferta */
+.offer{background:linear-gradient(160deg,#2a0c80,#1a0758);border:1px solid #5b3bd0;border-radius:26px;padding:36px 28px;
+  display:flex;flex-direction:column;gap:20px;align-items:center;text-align:center;max-width:620px;margin:0 auto;
+  box-shadow:0 40px 100px -40px rgba(247,169,58,.45)}
+.stack{width:100%;display:flex;flex-direction:column;gap:8px;text-align:left}
+.stack div{display:flex;gap:10px;align-items:baseline;padding-bottom:8px;border-bottom:1px dashed var(--line)}
+.stack div::before{content:"✓";color:var(--ok);font-weight:900}
+.price small{display:block;color:var(--muted);font-size:15px}
+.price .big{font-size:clamp(46px,9vw,68px);font-weight:900;line-height:1;font-variant-numeric:tabular-nums}
+.price .alt{font-size:18px;color:var(--fg);font-weight:600}
+.badges{display:flex;gap:10px;flex-wrap:wrap;justify-content:center}
+.badges span{font-size:13px;border:1px solid var(--line);border-radius:999px;padding:6px 12px;color:var(--muted)}
+/* autoridade */
+.auth{display:grid;grid-template-columns:.8fr 1.2fr;gap:36px;align-items:center}
+.auth .ph{border-radius:20px;overflow:hidden;aspect-ratio:1/1;max-width:100%}
+.auth .ph img{width:100%;height:100%;object-fit:cover;display:block}
+.auth>div{min-width:0;display:flex;flex-direction:column;gap:16px}
+.auth ul{margin:0;padding:0;list-style:none;display:flex;flex-direction:column;gap:10px}
+.auth li{padding-left:30px;position:relative}
+.auth li::before{content:"";position:absolute;left:0;top:.45em;width:14px;height:14px;border-radius:4px;background:var(--grad)}
+/* garantia */
+.guar{display:flex;gap:28px;align-items:center;justify-content:center;flex-wrap:wrap}
+.seal{width:150px;height:150px;border-radius:50%;flex:none;display:flex;flex-direction:column;align-items:center;justify-content:center;
+  border:3px solid var(--lar);color:var(--lar);font-weight:900;text-align:center;line-height:1.05}
+.seal b{font-size:52px}
+.guar p{max-width:52ch;color:var(--muted)}
+/* faq */
+.faq{display:flex;flex-direction:column;gap:10px}
+details{background:var(--card);border-radius:14px;padding:4px 20px}
+summary{cursor:pointer;font-weight:700;padding:16px 0;list-style:none;display:flex;justify-content:space-between;gap:12px}
+summary::-webkit-details-marker{display:none}
+summary::after{content:"+";color:var(--lar);font-size:22px;line-height:1}
+details[open] summary::after{content:"–"}
+details p{color:var(--muted);padding-bottom:18px;font-size:15.5px}
+footer{padding-block:34px 110px;text-align:center;color:var(--muted);font-size:13px;padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px))}
+footer img{height:28px;margin-bottom:10px}
+/* barra fixa mobile */
+.sticky{position:fixed;left:0;right:0;bottom:0;z-index:20;display:none;align-items:center;gap:12px;
+  padding:10px max(14px,env(safe-area-inset-right,0px)) calc(10px + env(safe-area-inset-bottom,0px)) max(14px,env(safe-area-inset-left,0px));
+  background:rgba(12,2,48,.94);backdrop-filter:blur(8px);border-top:1px solid var(--line)}
+.sticky .p{font-size:13px;color:var(--muted);line-height:1.2}
+.sticky .p b{display:block;color:var(--fg);font-size:17px}
+.sticky .btn{padding:14px 18px;font-size:14px;flex:1}
+@media (max-width:820px){
+  .hero{grid-template-columns:1fr;grid-template-areas:"head" "video" "rest"}
+  .auth{grid-template-columns:1fr}
+  .hero .photo{max-width:420px;margin:0 auto;width:100%}
+  .auth .ph{max-width:340px;margin:0 auto;width:100%}
+  .vs,.pains,.fit{grid-template-columns:1fr}
+  .obst,.steps{grid-template-columns:1fr}
+  .proofs{grid-template-columns:1fr 1fr}
+  .bar{grid-template-columns:1fr 1fr}
+  .band{padding-block:48px}
+  .sticky{display:flex}
+  .hero h1,.hero .lead{text-align:center}
+  .hero .stats{justify-content:center}
+  .hero .cta{align-items:center}
+}
+
+@media (prefers-reduced-motion:reduce){*{transition:none!important;scroll-behavior:auto!important}}
+
+.hero1{max-width:820px;margin:0 auto;display:flex;flex-direction:column;gap:20px;text-align:center;align-items:center}
+.hero1 h1{font-size:clamp(31px,5.4vw,50px)}
+.fotos{display:grid;grid-template-columns:repeat(4,1fr);gap:10px;width:100%}
+.fotos figure{margin:0;border-radius:14px;overflow:hidden;background:var(--card)}
+.fotos img{width:100%;aspect-ratio:4/3;object-fit:cover;display:block}
+.fotos figcaption{padding:8px;font-size:14px;font-weight:700;text-align:center}
+.erro{background:rgba(247,169,58,.09);border:1px solid rgba(247,169,58,.45);border-radius:18px;padding:26px;display:flex;flex-direction:column;gap:12px}
+.erro h3{color:var(--lar)}
+.apr{margin:0;padding:0;list-style:none;display:flex;flex-direction:column;gap:12px}
+.apr li{background:var(--card);border-radius:14px;padding:16px 18px 16px 48px;position:relative}
+.apr li::before{content:"✓";position:absolute;left:18px;color:var(--ok);font-weight:900}
+.duas{display:grid;grid-template-columns:1.1fr .9fr;gap:18px;align-items:start}
+.op2{border:1px solid var(--line);border-radius:26px;padding:30px 24px;display:flex;flex-direction:column;gap:16px;text-align:center;align-items:center}
+.btn2{display:inline-flex;justify-content:center;border:2px solid var(--line);color:var(--fg);font-weight:800;padding:16px 22px;border-radius:14px;text-decoration:none;text-align:center;width:100%}
+.btn2:focus-visible{outline:3px solid var(--fg);outline-offset:3px}
+@media (max-width:820px){.fotos{grid-template-columns:1fr 1fr}.duas{grid-template-columns:1fr}}
+
+.ok{display:flex;gap:16px;align-items:center;text-align:left;background:rgba(63,214,154,.09);border:1px solid rgba(63,214,154,.45);border-radius:18px;padding:18px 20px;width:100%}
+.ok svg{flex:none;width:40px;height:40px}
+.ok b{display:block;font-size:18px}.ok p{color:var(--muted);font-size:15.5px}
+.de{color:var(--muted);font-size:16px}.de s{color:var(--fg)}
+.lk{color:var(--fg);font-weight:700;text-underline-offset:4px;background:none;border:0;font-family:inherit;font-size:16px;text-decoration:underline;cursor:pointer;padding:10px}
+.lk:focus-visible{outline:3px solid var(--fg);outline-offset:3px}
+.lk.nao{color:var(--muted);font-weight:500}
+[hidden]{display:none!important}
+.fim{max-width:640px;margin:0 auto;text-align:center;display:flex;flex-direction:column;gap:18px;align-items:center;min-height:50vh;justify-content:center}
+.cmp{width:100%;display:grid;grid-template-columns:1fr 1fr;gap:18px;text-align:left}
+.cmp .c{border:1px solid var(--line);border-radius:18px;padding:22px;display:flex;flex-direction:column;gap:10px}
+.cmp .c.m{background:var(--card);border-color:var(--mag)}
+.cmp p{color:var(--muted);font-size:15.5px}
+@media (max-width:820px){.cmp{grid-template-columns:1fr}}
+</style>
+</head>
+<body>
+<header class="top"><img src="../img/aula97/logo-branco.png" alt="Spuma Academy"></header>
+<main id="oferta">
+<section class="band">
+ <div class="hero1">
+  <div class="ok" role="status"><svg viewBox="0 0 24 24" fill="none" stroke="#3fd69a" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="10"/><path d="M7.5 12.5l3 3 6-6.5"/></svg>
+   <div><b>Recebemos o seu pedido da aula.</b><p>O acesso chega no seu e-mail assim que o pagamento for confirmado.</p></div></div>
+  <span class="eyebrow">Condição de aluno da aula</span>
+  <h1>Agora leve o treinamento completo, <span class="g">mancha por mancha</span></h1>
+  <p class="lead">A aula ensina a decidir entre oxidar e reduzir. O curso Método Spuma PRO mostra o tratamento de cada mancha, para você consultar no dia a dia da lavanderia.</p>
+ </div>
+</section>
+<section class="band alt">
+ <div class="wrap">
+  <div class="offer">
+   <h2 style="font-size:28px">Curso Método Spuma PRO</h2>
+   <div class="stack"><div>Treinamento completo de tratamento de manchas</div><div>Biblioteca de Manchas para consultar quando a peça chegar</div><div>Curso Conceitos Básicos de Lavanderia</div><div>12 meses de acesso e certificado</div><div>Garantia dupla: 7 dias incondicional e 30 dias de resultado</div></div>
+   <div class="price"><p class="de">Na página do curso: <s>R$ 290,83</s></p><div class="big g">12x R$ 20,25</div><div class="alt">ou R$ 197 à vista</div></div>
+   <a class="btn cta" id="cta" href="https://payfast.greenn.com.br/187311/offer/Omg7Tg?ch_id=145633" data-upsell-loading style="width:100%">Sim, quero o curso completo</a>
+   <p class="lead" id="nota" style="font-size:14.5px">Cartão, Pix ou boleto.</p>
+   <a class="lk" id="outro" href="https://payfast.greenn.com.br/187311/offer/Omg7Tg?ch_id=145633" hidden>Prefiro pagar com Pix ou outro cartão</a>
+   <button class="lk nao" id="nao" type="button">Não, quero ficar só com a aula</button>
+  </div>
+  <div class="cmp">
+   <div class="c"><h3>A aula que você comprou</h3><p>3 horas gravadas: diagnóstico, oxidantes e redutores e o fluxo de decisão.</p></div>
+   <div class="c m"><h3>O curso completo</h3><p>O treinamento inteiro, com a Biblioteca de Manchas, o curso básico de lavanderia e o certificado para quem conclui.</p></div>
+  </div>
+ </div>
+</section>
+<section class="band">
+ <div class="wrap">
+  <div class="guar"><div class="seal"><b>7</b>DIAS DE<br>GARANTIA</div>
+   <div style="display:flex;flex-direction:column;gap:10px"><h2 style="text-align:left">Você testa sem risco</h2><p>Achou que o curso não é para você? Peça em até 7 dias e devolvemos todo o dinheiro. E se você aplicar o método como ensinado e não funcionar, mostre o que fez em até 30 dias e devolvemos também.</p></div></div>
+ </div>
+</section>
+</main>
+<main id="fim" hidden><section class="band"><div class="fim">
+ <h1 style="font-size:clamp(28px,5vw,42px)">Tudo certo com a sua aula</h1>
+ <p class="lead">O acesso chega no e-mail que você usou na compra, assim que o pagamento for confirmado. Se não aparecer, olhe também a caixa de spam. Bons estudos!</p>
+ <button class="lk" id="volta" type="button">Ver de novo a condição do curso completo</button>
+</div></section></main>
+<footer><img src="../img/aula97/logo-branco.png" alt="Spuma Academy"><br>Spuma Academy · Grupo Spuma<br><br><a href="../termos.html" style="color:var(--muted)">Termos de uso</a> · <a href="../privacidade.html" style="color:var(--muted)">Política de privacidade</a></footer>
+<script>
+/* Compra em um clique da Greenn (upsell 9019). Quem chega sem a sessão da compra vai para o pagamento normal. */
+(function(){
+  var q=new URLSearchParams(location.search), cta=document.getElementById('cta'), rot=cta.textContent;
+  if(q.get('token')){
+    var u=new URL('https://payfast.greenn.com.br/one-click/9019');
+    ['token','s_id','ch_id'].forEach(function(p){if(q.get(p))u.searchParams.set(p,q.get(p));});
+    cta.href=u.toString();
+    document.getElementById('nota').textContent='Usa o mesmo cartão da compra da aula. Você confirma antes de pagar.';
+    document.getElementById('outro').hidden=false;
+  }
+  function solta(){cta.textContent=rot;cta.removeAttribute('aria-busy');cta.style.opacity='';cta.style.pointerEvents='';}
+  function marca(){if(window.fbq)fbq('track','InitiateCheckout',{content_name:'Metodo Spuma PRO - aluno da aula',value:197,currency:'BRL'});}
+  cta.addEventListener('click',function(e){
+    if(cta.getAttribute('aria-busy')==='true'){e.preventDefault();return;}
+    marca();cta.setAttribute('aria-busy','true');cta.textContent='Abrindo...';cta.style.opacity='.7';cta.style.pointerEvents='none';setTimeout(solta,10000);
+  });
+  document.getElementById('outro').addEventListener('click',marca);
+  window.addEventListener('pageshow',function(e){if(e.persisted)solta();});
+  function troca(f){document.getElementById('oferta').hidden=f;document.getElementById('fim').hidden=!f;scrollTo(0,0);}
+  document.getElementById('nao').addEventListener('click',function(){troca(true);});
+  document.getElementById('volta').addEventListener('click',function(){troca(false);});
+})();
+</script>
+</body>
+</html>
