@@ -58,7 +58,7 @@ textarea{min-height:90px;resize:vertical}
 <body>
 <div class="wrap">
  <img class="logo" src="../img/logo.png" alt="Spuma Academy">
- <span class="eyebrow">Imersão Processo de Lavagem · Hoje, 14/12, às 18h</span>
+ <span class="eyebrow">Imersão Processo de Lavagem · Sábado, 09/01, às 14h</span>
  <h1>Quanto o <span>relave</span> custa para a sua lavanderia?</h1>
  <p class="sub">5 perguntas rápidas. No final você vê quanto a roupa que volta para relavar custa por mês e por ano. Traga esse número para a aula.</p>
  <div class="prog"><i id="bar"></i></div>
@@ -122,8 +122,7 @@ textarea{min-height:90px;resize:vertical}
   </div>
   <p id="rTxt"></p>
   <p class="prem" id="rPrem"></p>
-  <a class="btn" href="https://chat.whatsapp.com/BtfcZQBR3d85HyFsuU0bVX" target="_blank" rel="noopener" id="wa">Ir para o grupo da Imersão</a>
-  <a class="btn3" href="https://meet.google.com/axm-swpe-gmx" target="_blank" rel="noopener">Link da aula (hoje, 18h)</a>
+  <a class="btn" href="/imersao-processo/" id="wa">Ver a Imersão de 09/01</a>
   <button class="back" type="button" id="refaz">← refazer a conta</button>
  </div>
 
@@ -175,10 +174,10 @@ textarea{min-height:90px;resize:vertical}
   document.getElementById('rKgd').textContent=kgf(kgd);
   document.getElementById('rKga').textContent=kgf(kgd*DIAS*12);
   var meta=Math.max(0,(rl-6))/rl; 
-  document.getElementById('rTxt').textContent= rl>6 ? 'Se o relave cair de '+rl.toLocaleString('pt-BR')+'% para 6%, isso dá cerca de '+brl(ano*meta)+' por ano que deixam de ir embora na máquina. Hoje às 18h, na Imersão, o Ivan mostra como montar o processo para chegar lá. Tira um print desta tela e traz para a aula.' : 'Seu relave já está baixo. Na aula de hoje às 18h você vê como padronizar o processo para manter esse número e reduzir o custo por quilo. Tira um print e traz para a aula.';
+  document.getElementById('rTxt').textContent= rl>6 ? 'Se o relave cair de '+rl.toLocaleString('pt-BR')+'% para 6%, isso dá cerca de '+brl(ano*meta)+' por ano que deixam de ir embora na máquina. No sábado, 09/01, às 14h, na Imersão, o Ivan mostra como montar o processo para chegar lá. Tira um print desta tela e traz para a aula.' : 'Seu relave já está baixo. Na aula de sábado, 09/01, às 14h, você vê como padronizar o processo para manter esse número e reduzir o custo por quilo. Tira um print e traz para a aula.';
   document.getElementById('rPrem').textContent='Conta usada: '+kgf(kg)+'/dia × '+rl.toLocaleString('pt-BR')+'% de relave × R$ '+cu.toLocaleString('pt-BR',{minimumFractionDigits:2})+'/kg × '+DIAS+' dias por mês.'+(NS.kg||NS.relave||NS.custo?' Onde você marcou "Não sei", usamos valores médios.':'');
   document.getElementById('res').classList.add('on'); window.scrollTo({top:0,behavior:'smooth'});
-  var dados={nome:R.nome,whatsapp:R.whatsapp,maquinas:R.maquina,porte:kg+' kg/dia',nivel:rl+'%',pagina:'calculadora-relave-14-12',qualificado:true,utm_source:qs.get('utm_source')||'grupo-imersao',utm_campaign:'imersao-14-12',respostas:{maquina:R.maquina,kg_dia:kg,relave_pct:rl,custo_kg:cu,nao_sei:NS,custo_mes:Math.round(mes),custo_ano:Math.round(ano)}};
+  var dados={nome:R.nome,whatsapp:R.whatsapp,maquinas:R.maquina,porte:kg+' kg/dia',nivel:rl+'%',pagina:'calculadora-relave-09-01',qualificado:true,utm_source:qs.get('utm_source')||'grupo-imersao',utm_campaign:'imersao-14-12',respostas:{maquina:R.maquina,kg_dia:kg,relave_pct:rl,custo_kg:cu,nao_sei:NS,custo_mes:Math.round(mes),custo_ano:Math.round(ano)}};
   if(!TESTE){ try{ fetch(SB,{method:'POST',headers:{'apikey':KEY,'Authorization':'Bearer '+KEY,'Content-Type':'application/json','Prefer':'return=minimal'},body:JSON.stringify(dados),keepalive:true}); }catch(x){} }
   px('trackCustom','CalcRelaveResultado',{custo_ano:Math.round(ano)});
  });
