@@ -331,7 +331,6 @@ ul.lista{margin:0;padding-left:20px;display:flex;flex-direction:column;gap:6px}
    <p class="err" id="err" role="alert"></p>
    <button class="btn" type="submit">Ver meu diagnóstico</button>
   </form>
-  <p class="note">Seus dados ficam só com a Spuma Academy.</p>
  </section>
 
  <section class="step" data-step="analise">
@@ -413,7 +412,7 @@ ul.lista{margin:0;padding-left:20px;display:flex;flex-direction:column;gap:6px}
     if(!lav) return 'outro';
     var dono=R.quem_e==='Dono de lavanderia'||R.quem_e==='Hotel ou hospital';
     var tipoOk=R.tipo==='Industrial'||R.tipo==='Própria';
-    var kgOk=!!R.kg_dia; /* 22/12: qualquer volume entra; o filtro é ter máquina industrial e poder investir */
+    var kgOk=['500 a 1.500 kg','1.500 a 2.500 kg','2.500 a 4.000 kg','Mais de 4.000 kg'].indexOf(R.kg_dia)>=0; /* 24/12: só aprova acima de 500 kg/dia; "Até 500 kg" e "Não sei" vão para o resultado do curso */
     var maqOk=R.maquinas==='1'||R.maquinas==='2 ou 3'||R.maquinas==='4 ou mais';
     var invOk=R.investimento==='Sim'||R.investimento==='Sim, parcelado';
     if(dono&&tipoOk&&kgOk&&maqOk&&invOk) return 'dono_qualificado';
@@ -461,6 +460,7 @@ ul.lista{margin:0;padding-left:20px;display:flex;flex-direction:column;gap:6px}
       var F2=qs.get('f')==='2';var cal=(F2?'../hibrida/':'../industrial/')+'?nome='+encodeURIComponent(n)+'&cidade='+encodeURIComponent(R.cidade||'')+(TESTE?'&teste=1':'')+['utm_source','utm_medium','utm_campaign','utm_content'].map(function(k){return qs.get(k)?'&'+k+'='+encodeURIComponent(qs.get(k)):'';}).join('')+(pf==='gestor_industrial'?'&gestor=1':'');
       var aA=document.getElementById('aAgendar'); aA.href=cal; aA.addEventListener('click',function(){px('trackCustom','CliqueVSLIndustrial',{quiz:'mentoria'});});
       document.getElementById('aWhats').href=wa('Oi! Fiz o diagnóstico do relave ('+brl(perda)+'/mês) e quero agendar a conversa com o Ivan. Sou '+n+', de '+(R.cidade||'')+'.');
+      document.getElementById('aWhats').addEventListener('click',function(){ px('track','Contact',{content_name:'Quiz Mentoria',quiz:'mentoria',perfil:pf}); px('trackCustom','CliqueWhatsQuiz',{quiz:'mentoria',perfil:pf}); });
     } else if(pf==='distribuidor'){
       document.getElementById('rC').classList.add('on');
       var G=[['c_processo','Montar o processo de lavagem do zero'],['c_otimizar','Otimizar água, tempo e produto'],['c_custo','Calcular o custo por quilo'],['c_causa','Achar a causa da mancha e do relave']];
