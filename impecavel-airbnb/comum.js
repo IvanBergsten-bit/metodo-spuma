@@ -3,8 +3,8 @@
    Usados pelas duas páginas: /impecavel-airbnb/ e /impecavel-hotel/
    Enquanto o link começar com "PREENCHER", o botão abre o WhatsApp da Bia.
    ===================================================================== */
-var CHECKOUT_97  = 'https://payfast.greenn.com.br/211114/offer/EcJLnS?ch_id=139468';
-var CHECKOUT_197 = 'https://payfast.greenn.com.br/216677?ch_id=139468&b_id_1=199751&b_offer_1=apMQcJ';
+var CHECKOUT_97  = 'https://payfast.greenn.com.br/211114/offer/EcJLnS?ch_id=139468&b_id_1=200573&b_offer_1=4cO96l';
+var CHECKOUT_197 = 'https://payfast.greenn.com.br/216677?ch_id=139468&b_id_1=200573&b_offer_1=5BCoiH&b_id_2=199751&b_offer_2=apMQcJ';
 /* ===================================================================== */
 
 var SPUMA = (function(){
