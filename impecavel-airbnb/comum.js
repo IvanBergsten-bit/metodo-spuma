@@ -5,6 +5,8 @@
    ===================================================================== */
 var CHECKOUT_97  = 'https://payfast.greenn.com.br/211114/offer/EcJLnS?ch_id=139468&b_id_1=200573&b_offer_1=4cO96l&b_id_2=199751&b_offer_2=MuByed';
 var CHECKOUT_197 = 'https://payfast.greenn.com.br/216677?ch_id=139468&b_id_1=200573&b_offer_1=5BCoiH&b_id_2=199751&b_offer_2=MuByed';
+/* Oferta de R$ 194 (12x de R$ 19,94) só da página /treinamento-airbnb/. Falta criar na Greenn, no produto 216677. Enquanto for PREENCHER, a página mostra "Abre em breve". */
+var CHECKOUT_194 = 'PREENCHER';
 /* ===================================================================== */
 
 var SPUMA = (function(){
@@ -21,7 +23,8 @@ var SPUMA = (function(){
   }
   function ligarOferta(origem){
     var PL={97:{url:CHECKOUT_97,nome:'Treinamento Enxoval sem Mancha no Airbnb',msg:'Oi, Bia! Baixei a apostila Impecável e quero o treinamento Enxoval sem Mancha no Airbnb (R$ 97).'},
-            197:{url:CHECKOUT_197,nome:'Plataforma Spuma Academy completa',msg:'Oi, Bia! Baixei a apostila Impecável e quero a plataforma Spuma Academy completa (R$ 197).'}};
+            197:{url:CHECKOUT_197,nome:'Plataforma Spuma Academy completa',msg:'Oi, Bia! Baixei a apostila Impecável e quero a plataforma Spuma Academy completa (R$ 197).'},
+            194:{url:CHECKOUT_194,nome:'Plataforma Spuma Academy completa',msg:'Oi, Bia! Vi o treinamento Enxoval sem Mancha no Airbnb e quero o acesso completo à plataforma (R$ 194).'}};
     [].slice.call(document.querySelectorAll('[data-plano]')).forEach(function(a){
       var v=+a.getAttribute('data-plano'), p=PL[v], pronto=p.url.indexOf('PREENCHER')!==0;
       a.href=pronto?utm(p.url):wa(p.msg);

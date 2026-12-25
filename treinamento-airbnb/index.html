@@ -1,0 +1,268 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Enxoval sem Mancha no Airbnb · Treinamento para máquina doméstica</title>
+<meta name="description" content="Treinamento em vídeo para quem tem Airbnb ou pousada e lava em máquina doméstica: o molho, os produtos e a dose para começar.">
+<meta property="og:title" content="Enxoval sem Mancha no Airbnb">
+<meta property="og:description" content="Treinamento em vídeo para quem lava o enxoval do hóspede em máquina doméstica.">
+<meta property="og:image" content="https://manchas.spumaacademy.com.br/img/impecavel/capa-treinamento-real.jpg">
+<meta name="robots" content="noindex">
+<link rel="icon" href="../img/logo.png">
+<script>
+!function(f,b,e,v,n,t,s){if(f.fbq)return;n=f.fbq=function(){n.callMethod?n.callMethod.apply(n,arguments):n.queue.push(arguments)};if(!f._fbq)f._fbq=n;n.push=n;n.loaded=!0;n.version='2.0';n.queue=[];t=b.createElement(e);t.async=!0;t.src=v;s=b.getElementsByTagName(e)[0];s.parentNode.insertBefore(t,s)}(window,document,'script','https://connect.facebook.net/en_US/fbevents.js');
+if(!/[?&]teste=1/.test(location.search)){fbq('init','1608967560405738');fbq('track','PageView');fbq('track','ViewContent',{content_name:'Treinamento Enxoval sem Mancha no Airbnb',content_ids:['impecavel_97'],content_type:'product',value:97,currency:'BRL'});}
+</script>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;600;700&family=Inter:wght@400;500;600;700;800&display=swap">
+<link rel="stylesheet" href="../impecavel-airbnb/estilo.css">
+<style>
+.hero2{padding:16px 0 30px;display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,.9fr);gap:36px;align-items:center}
+@media(max-width:820px){.hero2{grid-template-columns:minmax(0,1fr);gap:22px;padding-top:6px}}
+.hero2 h1{font-size:clamp(29px,6.6vw,48px)}
+.prod{justify-self:center;width:min(380px,82vw)}
+.prod img{width:100%;height:auto;display:block;border-radius:20px;box-shadow:0 30px 60px -20px rgba(0,0,0,.8),0 0 0 1px rgba(255,255,255,.08)}
+.btn small{display:block;font-weight:600;font-size:13px;opacity:.85}
+.btn.pri{flex-direction:column;gap:2px;line-height:1.2;max-width:480px}
+.selos{display:flex;flex-wrap:wrap;gap:8px 16px;margin-top:12px;color:var(--mute);font-size:13px}
+.selos span::before{content:"✓ ";color:var(--ok);font-weight:700}
+.como{display:grid;grid-template-columns:minmax(0,300px) minmax(0,1fr);gap:36px;align-items:center}
+@media(max-width:820px){.como{grid-template-columns:minmax(0,1fr);gap:22px}.como .vid{justify-self:center;width:min(290px,76vw)}}
+.vid video{width:100%;aspect-ratio:9/16;display:block;border-radius:20px;background:#120538;border:1px solid var(--line)}
+.dor{list-style:none;margin:0;padding:0;display:grid;gap:12px}
+.dor li{border-left:3px solid var(--mag);padding:4px 0 4px 16px;color:var(--soft)}
+.dor b{display:block;color:var(--ink);font-size:17px}
+.aulas{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:0 32px}
+@media(max-width:820px){.aulas{grid-template-columns:minmax(0,1fr)}}
+.aulas li{display:grid;grid-template-columns:34px minmax(0,1fr);gap:12px;padding:14px 0;border-top:1px solid var(--line)}
+.aulas i{font:700 22px/1.2 "Space Grotesk";color:var(--or);font-style:normal}
+.aulas b{display:block}
+.aulas span{color:var(--soft);font-size:15px}
+.btn.meio{margin-top:26px}
+@media(max-width:820px){.ofertas .hi{order:0;margin-top:12px}}
+.of .pr{font-size:clamp(34px,8.8vw,42px)}
+.of .vista{color:var(--soft);font-size:16px;margin:4px 0 14px}
+.of .vista small{display:block;color:var(--mute);font-size:12.5px;margin-top:4px}
+.of .btn{max-width:none}
+.of .mais{margin:0 0 12px;padding:10px 12px;border-radius:12px;background:rgba(244,122,31,.14);color:var(--ink);font-weight:600;font-size:15px}
+.b97{border:2px solid var(--or);background:rgba(244,122,31,.1)}
+.btn.off{background:#26325c;color:var(--soft);box-shadow:none;pointer-events:none}
+.esc{border:1px solid var(--line);background:var(--bg2);color:var(--ink);border-radius:22px;padding:22px 18px 18px;width:min(460px,calc(100vw - 24px));max-height:calc(100dvh - 24px);overflow:auto;position:fixed;inset:0;margin:auto}
+.esc::backdrop{background:rgba(4,8,20,.78)}
+.esc h2{margin:0 0 14px;font-size:24px}
+.fechar{position:absolute;top:10px;right:10px;width:44px;height:44px;border:0;background:none;color:var(--soft);font-size:28px;line-height:1;cursor:pointer}
+.op{display:grid;grid-template-columns:26px minmax(0,1fr);gap:12px;padding:16px 14px;margin:0 0 12px;border:2px solid var(--line);border-radius:16px;background:var(--card);cursor:pointer}
+.op.comp{border-color:#8a4a1c}
+.op input{position:absolute;opacity:0}
+.bola{width:24px;height:24px;border-radius:50%;border:2px solid var(--mute);margin-top:2px;display:grid;place-items:center}
+.op:has(input:checked){border-color:var(--or);background:#1d2448}
+.op:has(input:checked) .bola{border-color:var(--or)}
+.op:has(input:checked) .bola::after{content:"";width:12px;height:12px;border-radius:50%;background:var(--or)}
+.op:has(input:focus-visible){outline:3px solid #ffd2ad;outline-offset:2px}
+.op:has(input:disabled){cursor:default}
+.op:has(input:disabled) .bola{opacity:.4}
+.tx>*{display:block}
+.tx em{width:max-content;font:800 11px Inter;letter-spacing:.08em;text-transform:uppercase;background:var(--or);color:#140a02;border-radius:99px;padding:4px 10px;margin-bottom:8px}
+.tx b{font-size:16.5px;line-height:1.25}
+.tx span{color:var(--soft);font-size:14.5px;margin-top:3px}
+.tx strong{font:700 25px/1.15 "Space Grotesk";margin-top:8px}
+.tx small{color:var(--mute);font-size:12.5px;margin-top:3px}
+.tx .breve{color:#ffcf70;font-style:normal;font-weight:700;font-size:14px;margin-top:6px}
+.tx .breve[hidden]{display:none}
+.esc .btn{max-width:none}
+.esc-n{margin:10px 0 0;text-align:center;color:var(--mute);font-size:13px}
+.aviso{margin:18px auto 0;max-width:640px;padding:14px 16px;border:1px solid #ffb020;border-radius:14px;background:rgba(255,176,32,.08);color:var(--soft);font-size:14.5px}
+.aviso b{color:#ffcf70}
+.extra{margin:18px auto 0;max-width:640px;color:var(--soft);font-size:14.5px;text-align:center}
+.gar{display:grid;grid-template-columns:72px minmax(0,1fr);gap:16px;align-items:center;background:var(--card);border:1px solid var(--line);border-radius:18px;padding:20px;margin:20px auto 0;max-width:560px}
+.gar .sel{width:72px;height:72px;border-radius:50%;border:2px solid var(--ok);display:flex;flex-direction:column;align-items:center;justify-content:center;font:700 22px/1 "Space Grotesk";color:var(--ok)}
+.gar .sel small{font:700 10px Inter;letter-spacing:.06em;text-transform:uppercase;margin-top:2px}
+.gar p{margin:0;color:var(--soft)}
+.gar h3{margin:0 0 4px}
+.fixa{position:fixed;left:0;right:0;bottom:0;z-index:20;background:rgba(10,18,38,.97);border-top:1px solid var(--line);padding:10px 14px calc(10px + env(safe-area-inset-bottom,0px));display:flex;align-items:center;gap:12px;transform:translateY(110%);visibility:hidden;transition:transform .25s,visibility .25s}
+.fixa.on{transform:none;visibility:visible}
+.fixa .btn{width:100%;max-width:none;min-height:50px;padding:12px 18px;font-size:16px}
+@media(prefers-reduced-motion:reduce){.fixa{transition:none}}
+@media(min-width:821px){.fixa{display:none}}
+</style>
+</head>
+<body>
+<div class="testbar" id="testbar">MODO TESTE · não dispara pixel</div>
+
+<div class="wrap">
+ <header><img src="../img/logo-h-cores.png" alt="Spuma Academy" width="180" height="60"><span>Treinamento em vídeo<br>Airbnb e pousada</span></header>
+ <div class="hero2" id="topo">
+  <div>
+   <span class="maq"><i></i>Para quem lava em máquina doméstica</span>
+   <h1>Pare de jogar enxoval fora <b>por causa de mancha</b></h1>
+   <p class="lead">Cloro direto na mancha de protetor solar faz ela aparecer ainda mais. Neste treinamento, para quem tem Airbnb ou pousada, você aprende a descobrir o que tem na peça, qual produto usar e em que ordem, na máquina que você já tem e sem água quente.</p>
+   <a class="btn pri" data-lugar="topo" href="#oferta">Quero o treinamento</a>
+   <div class="selos"><span>7 dias de garantia</span><span>Acesso logo após o pagamento</span><span>Compra pela Greenn</span></div>
+  </div>
+  <div class="prod"><img src="../img/impecavel/capa-treinamento-real.jpg" alt="Treinamento Enxoval sem Mancha no Airbnb, com Ivan Bergstén" width="1024" height="1024"></div>
+ </div>
+</div>
+
+<div class="wrap">
+ <section>
+  <div class="como">
+   <div class="vid"><video id="vsl" controls playsinline preload="none" poster="../video/treinamento-airbnb.jpg"><source src="../video/treinamento-airbnb.mp4" type="video/mp4"></video></div>
+   <div>
+    <h2 style="font-size:clamp(25px,4.6vw,38px);line-height:1.1;margin:0 0 18px">Quase nunca é a máquina. É o processo.</h2>
+    <ul class="dor">
+     <li><b>A fronha volta com protetor solar</b>Você coloca cloro e a mancha aparece ainda mais.</li>
+     <li><b>O lençol vai amarelando</b>Ele está inteiro, mas não dá mais para colocar na cama de um hóspede.</li>
+     <li><b>Cada pessoa lava de um jeito</b>Sem uma ordem combinada, o gasto com produto sobe e a toalha nunca sai igual.</li>
+    </ul>
+    <a class="btn pri meio" data-lugar="video" href="#oferta">Quero o treinamento</a>
+   </div>
+  </div>
+ </section>
+
+ <section>
+  <h2>O que você aprende no mini curso</h2>
+  <p class="sub">São 8 aulas narradas e com ilustração, cerca de 9 minutos no total. Cada uma responde uma dúvida. Você assiste, vai para a máquina e revê a aula certa com a peça na mão.</p>
+  <ol class="aulas">
+   <li><i>1</i><div><b>Sujeira não é mancha</b><span>O teste simples para saber o que você tem na mão antes de usar qualquer produto.</span></div></li>
+   <li><i>2</i><div><b>As 4 ferramentas da lavagem</b><span>O que falta na máquina de casa e como compensar, mesmo sem água quente.</span></div></li>
+   <li><i>3</i><div><b>Os produtos que você precisa</b><span>Os 5 produtos, para que serve cada um e em que peça usar.</span></div></li>
+   <li><i>4</i><div><b>O processo em 3 passos</b><span>A ordem de lavar, o molho e a dose para começar.</span></div></li>
+   <li><i>5</i><div><b>Água com ferro</b><span>Por que a roupa só amarela e o que fazer antes da lavagem.</span></div></li>
+   <li><i>6</i><div><b>Lavou e não ficou bom?</b><span>Como olhar a peça e corrigir a receita. Aqui entra a mancha de protetor solar.</span></div></li>
+   <li><i>7</i><div><b>O que comprar</b><span>Exemplos de produto para cada função e o que nunca misturar.</span></div></li>
+   <li><i>8</i><div><b>O mapa da lavagem</b><span>O caminho inteiro num desenho só, para a sua equipe seguir.</span></div></li>
+  </ol>
+  <a class="btn pri meio" data-lugar="aulas" href="#oferta">Quero o treinamento</a>
+ </section>
+
+ <section>
+  <div class="ivan">
+   <img src="../img/aula97/ivan-estudio.jpg" alt="Ivan Bergstén, de camisa branca e braços cruzados" loading="lazy" width="720" height="900">
+   <div>
+    <p class="kick">Quem ensina</p>
+    <h2 style="font-size:clamp(25px,4.6vw,36px);margin:0 0 8px">Ivan Bergstén</h2>
+    <p class="sub" style="margin:0">Diretor de treinamentos da Spuma Academy, do Grupo Spuma.</p>
+    <ul>
+     <li>Engenheiro mecânico, com três pós-graduações</li>
+     <li>Dono de lavanderias</li>
+     <li>Criador do Método SPUMA de tratamento de manchas</li>
+     <li>Monta o processo de lavagem de lavanderias de hotel, pousada e aluguel por temporada</li>
+    </ul>
+   </div>
+  </div>
+ </section>
+
+ <section>
+  <h2>Perguntas frequentes</h2>
+  <details><summary>Serve para máquina de abrir por cima?</summary><p>Sim. Serve para máquina doméstica de abrir por cima ou pela frente, com ou sem tanquinho, e sem água quente.</p></details>
+  <details><summary>Toda mancha sai?</summary><p>Não. Algumas peças não voltam. O treinamento mostra como descobrir o que é, o que tentar antes de jogar fora e o que não fazer para a mancha não piorar.</p></details>
+  <details><summary>Preciso comprar produto caro?</summary><p>Não. São 5 produtos: desengraxante, peróxido, cloro, ácido oxálico e amaciante. A aula 7 mostra exemplos do que comprar.</p></details>
+  <details><summary>Quanto tempo dura o mini curso?</summary><p>Cerca de 9 minutos, em 8 aulas curtas. É de propósito: você vê tudo antes da próxima lavagem, mostra a quem lava e revê por 1 ano. Se quiser se aprofundar, o acesso completo tem os outros cursos.</p></details>
+  <details><summary>Como recebo o acesso?</summary><p>A Greenn envia o acesso para o seu e-mail logo depois que o pagamento é confirmado. O acesso vale por 1 ano. Se quiser para sempre, marque o acesso vitalício no pagamento, por mais R$ 47.</p></details>
+  <details><summary>E se eu não gostar?</summary><p>Você tem 7 dias de garantia. Pede o reembolso pela própria Greenn e recebe o valor de volta.</p></details>
+  <details><summary>Tenho outra dúvida ou uso máquina industrial</summary><p>Fale com a Bia, da equipe Spuma Academy: <a id="waFaq" href="https://wa.me/5571991807051" style="color:var(--or)">chamar no WhatsApp</a>. Na lavadora industrial o processo é outro, e ela te mostra o caminho certo.</p></details>
+ </section>
+
+ <section id="oferta">
+  <h2>O próximo hóspede já pode encontrar a cama impecável</h2>
+  <p class="sub">Escolha como quer começar e compare com o preço do último jogo de cama que você jogou fora. Nas duas opções, o acesso vale por 1&nbsp;ano, sem mensalidade.</p>
+  <div class="ofertas">
+   <div class="of">
+    <p class="k">Para começar</p>
+    <h3>Enxoval sem Mancha no Airbnb</h3>
+    <div class="pr">12x de R$ 9,97</div>
+    <p class="vista">ou R$ 97 à vista<small>No cartão em 12x, com juros. Total: R$ 119,64.</small></p>
+    <ul>
+     <li><b>Mini curso de enxoval para Airbnb</b></li>
+     <li><b>PDFs de apoio</b> para consultar na hora de lavar</li>
+     <li><b>1 ano de acesso</b></li>
+     <li><b>7 dias de garantia</b></li>
+    </ul>
+    <a class="btn sec b97" data-plano="97" data-lugar="oferta" href="#oferta">Quero o treinamento</a>
+   </div>
+   <div class="of hi">
+    <span class="tag">Mais completa</span>
+    <p class="k">Para dominar o assunto</p>
+    <h3>Acesso completo à plataforma</h3>
+    <div class="pr">12x de R$ 19,94</div>
+    <p class="vista">ou R$ 194 à vista<small>No cartão em 12x, com juros. Total: R$ 239,28.</small></p>
+    <p class="mais">Você sai de 1 curso para 5, por R$&nbsp;9,97 a mais na parcela.</p>
+    <ul>
+     <li><b>Mini curso de enxoval para Airbnb</b>, com os PDFs de apoio</li>
+     <li><b>Tratamento de Manchas Intensivo:</b> como identificar a mancha e escolher o produto</li>
+     <li><b>Químicos na Prática:</b> o que faz cada produto, como comprar e como dosar</li>
+     <li><b>Tratamento de Água:</b> o que o ferro e a dureza fazem com o enxoval</li>
+     <li><b>Tecidos + Tabela Fibralab:</b> o que cada tecido aguenta</li>
+     <li><b>Indicação de produtos</b>, com o link de compra de cada um</li>
+     <li><b>Apostilas da coleção e aulas ao vivo</b> com o Ivan</li>
+     <li><b>1 ano de acesso</b> e <b>7 dias de garantia</b></li>
+    </ul>
+    <a class="btn pri" id="b194" data-plano="194" data-lugar="oferta" href="#oferta">Quero o acesso completo</a>
+   </div>
+  </div>
+  <p class="extra">Se quiser, no pagamento você marca o acesso vitalício por mais R$ 47 e uma reunião individual com o Ivan sobre o seu enxoval por mais R$ 97.</p>
+  <p class="aviso"><b>Segurança nas aulas e na sua lavanderia:</b> nunca coloque cloro sobre o ácido oxálico. Enxágue bem entre um e outro, com o ambiente ventilado: a mistura pode soltar gás tóxico.</p>
+  <div class="gar"><div class="sel" aria-hidden="true">7<small>dias</small></div><div><h3>Assista e decida depois</h3><p>Assista às aulas e faça uma lavagem. Se não for para você, peça o reembolso pela Greenn em até 7 dias e receba o valor de volta.</p></div></div>
+ </section>
+</div>
+
+<footer>
+ <div class="wrap">Spuma Academy · Grupo Spuma · <a href="../privacidade.html">Privacidade</a> · <a href="../termos.html">Termos</a><br><small>Treinamento independente, sem vínculo com o Airbnb.</small></div>
+</footer>
+
+<dialog class="esc" id="escolha" aria-labelledby="escT">
+ <form method="dialog"><button class="fechar" aria-label="Fechar">×</button></form>
+ <h2 id="escT">Qual você quer?</h2>
+ <div role="radiogroup" aria-labelledby="escT">
+  <label class="op comp"><input type="radio" name="pl" value="194"><span class="bola"></span><span class="tx"><em>Mais completa</em><b>Acesso completo à plataforma</b><span>5 cursos, apostilas e aulas ao vivo</span><strong>12x de R$&nbsp;19,94</strong><small>ou R$ 194 à vista. Em 12x, com juros: R$&nbsp;239,28.</small><i class="breve" hidden>Abre em breve</i></span></label>
+  <label class="op"><input type="radio" name="pl" value="97"><span class="bola"></span><span class="tx"><b>Mini curso de enxoval para Airbnb</b><span>Com os PDFs de apoio</span><strong>12x de R$&nbsp;9,97</strong><small>ou R$ 97 à vista. Em 12x, com juros: R$&nbsp;119,64.</small></span></label>
+ </div>
+ <a class="btn pri" id="ir" data-lugar="escolha" href="#oferta">Ir para o pagamento</a>
+ <p class="esc-n">1 ano de acesso e 7 dias de garantia nas duas opções.</p>
+</dialog>
+
+<div class="fixa" id="fixa" aria-hidden="true">
+ <a class="btn pri" data-lugar="barra" href="#oferta" tabindex="-1">Quero o treinamento</a>
+</div>
+
+<script src="../impecavel-airbnb/comum.js"></script>
+<script>
+(function(){
+  var S=SPUMA, P='treinamento-airbnb';
+  /* clique no botão: evento próprio, com o lugar do botão; o InitiateCheckout sai em ligarOferta */
+  [].slice.call(document.querySelectorAll('[data-plano]')).forEach(function(a){
+    a.addEventListener('click',function(){ S.px('trackCustom','CliqueComprar',{pagina:P,lugar:a.getAttribute('data-lugar'),plano:a.getAttribute('data-plano')}); });
+  });
+  [].slice.call(document.querySelectorAll('a[data-lugar]:not([data-plano]):not(#ir)')).forEach(function(a){
+    a.addEventListener('click',function(){ S.px('trackCustom','CliqueQueroTreinamento',{pagina:P,lugar:a.getAttribute('data-lugar')}); });
+  });
+  S.ligarOferta(P);
+  /* escolha entre as duas ofertas: abre em qualquer "Quero o treinamento" fora dos cartões */
+  var dlg=document.getElementById('escolha'), ir=document.getElementById('ir'), b194=document.getElementById('b194');
+  var rs=[].slice.call(dlg.querySelectorAll('input')), tem194=CHECKOUT_194.indexOf('PREENCHER')!==0;
+  if(!tem194){ rs[0].disabled=true; dlg.querySelector('.breve').hidden=false; b194.removeAttribute('href'); b194.className='btn off'; b194.setAttribute('aria-disabled','true'); b194.textContent='Abre em breve'; }
+  rs[tem194?0:1].checked=true;
+  function sel(){ return document.querySelector('a[data-plano="'+(rs[0].checked?194:97)+'"]'); }
+  function pinta(){ ir.href=sel().href; ir.textContent=(rs[0].checked?'Quero o acesso completo':'Quero o mini curso'); }
+  rs.forEach(function(x){ x.addEventListener('change',pinta); }); pinta();
+  ir.addEventListener('click',function(e){ e.preventDefault(); sel().click(); });
+  dlg.addEventListener('click',function(e){ if(e.target===dlg) dlg.close(); });
+  if(dlg.showModal) [].slice.call(document.querySelectorAll('a[data-lugar]:not([data-plano]):not(#ir)')).forEach(function(a){
+    a.addEventListener('click',function(e){ e.preventDefault(); dlg.showModal(); S.px('trackCustom','AbriuEscolha',{pagina:P}); });
+  });
+  document.getElementById('waFaq').href=S.wa('Oi, Bia! Estou vendo o treinamento Enxoval sem Mancha no Airbnb e tenho uma dúvida.');
+  var v=document.getElementById('vsl'), viu={};
+  function marca(n){ if(!viu[n]){ viu[n]=1; S.px('trackCustom',n,{pagina:P}); } }
+  v.addEventListener('play',function(){ marca('VideoVendaPlay'); });
+  v.addEventListener('timeupdate',function(){ if(v.duration&&v.currentTime/v.duration>.5) marca('VideoVenda50'); });
+  var fixa=document.getElementById('fixa'), of=document.getElementById('oferta');
+  if('IntersectionObserver' in window){
+    var a=true,b=false; function upd(){ var on=!a&&!b; fixa.classList.toggle('on',on); fixa.setAttribute('aria-hidden',on?'false':'true'); fixa.querySelector('a').tabIndex=on?0:-1; }
+    new IntersectionObserver(function(e){ a=e[0].isIntersecting; upd(); }).observe(document.getElementById('topo'));
+    new IntersectionObserver(function(e){ b=e[0].isIntersecting; if(b) marca('ViuOferta'); upd(); }).observe(of);
+  }
+})();
+</script>
+</body>
+</html>
