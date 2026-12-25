@@ -175,7 +175,7 @@ if(!/[?&]teste=1/.test(location.search)){fbq('init','1608967560405738');fbq('tra
     var a=document.createElement('a'); a.href=S.APOSTILA; a.download='Impecavel_Airbnb_Pousada_Hotel_Spuma_Academy.pdf'; document.body.appendChild(a); a.click(); a.remove();
     feito=true; mod.hidden=true; b.textContent='Baixar de novo';
     var t=document.getElementById('toast'); t.classList.add('on'); setTimeout(function(){ t.classList.remove('on'); },6000);
-    document.getElementById('oferta').scrollIntoView({behavior:'smooth'});
+    S.videoPos('impecavel-airbnb',document.getElementById('oferta'));
   });
   S.ligarOferta('impecavel-airbnb');
   var vt=document.getElementById('verTudo'), kp=['utm_source','utm_medium','utm_campaign','utm_content','utm_term','fbclid','teste'].filter(function(k){return S.qs.get(k);}).map(function(k){return k+'='+encodeURIComponent(S.qs.get(k));}); kp.push('origem=impecavel-airbnb'); vt.href='../plataforma-airbnb/?'+kp.join('&');

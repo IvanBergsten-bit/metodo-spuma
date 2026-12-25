@@ -394,7 +394,7 @@ if(!/[?&]teste=1/.test(location.search)){fbq('init','1608967560405738');fbq('tra
       vp.addEventListener('click',function(){ S.px('trackCustom','CliquePaginaPlataforma',{origem:'quiz-airbnb'}); });
       S.ligarOferta('quiz-airbnb');
     }
-    [].slice.call(document.querySelectorAll('.res.on .dl')).forEach(function(a){ S.ligarDownload(a,'ApostilaDownload','quiz-airbnb'); });
+    [].slice.call(document.querySelectorAll('.res.on .dl')).forEach(function(a){ S.ligarDownload(a,'ApostilaDownload','quiz-airbnb',function(){ if(document.getElementById('rDom').classList.contains('on')) S.videoPos('quiz-airbnb',document.getElementById('dResumo')); }); });
   }
 })();
 </script>
