@@ -21,13 +21,13 @@
    +'.ri label{display:block;text-align:left;font-size:14px;font-weight:700;margin:10px 0 4px}.ri input{width:100%;box-sizing:border-box;min-height:50px;border-radius:12px;border:1px solid rgba(255,255,255,.3);background:#fff;color:#1b0a3d;font:600 16px Manrope,system-ui,sans-serif;padding:10px 14px}'
    +'.ri .go{display:flex;align-items:center;justify-content:center;width:100%;box-sizing:border-box;min-height:54px;margin:16px 0 0;padding:14px 18px;border:0;border-radius:999px;background:#25d366;color:#06331a;font:800 17px Manrope,system-ui,sans-serif;text-decoration:none;cursor:pointer}.ri .sm{font-size:13.5px;margin:10px 0 0;color:#bdb3d6}.ri .er{color:#ffb4a2;font-weight:700;min-height:1em;margin:8px 0 0}.ri a.pv{color:#d9d2ea}';
   function el(t,c,x){ var e=document.createElement(t); if(c) e.className=c; if(x) e.textContent=x; return e; }
-  function limpa(){ box.textContent=''; if(TESTE) box.appendChild(el('p','sm','Página em modo de teste: nada é gravado.')); }
+  function limpa(){ box.textContent=''; if(TESTE) box.appendChild(el('p','sm','Página em modo de teste: a resposta não é gravada.')); }
   function pergunta(i){
     limpa(); var q=P[i];
     box.appendChild(el('p','k',i===0?'Antes da aula · 3 perguntas rápidas':'Pergunta '+(i+1)+' de 3'));
     box.appendChild(el('h2','',q.t));
     if(i===0) box.appendChild(el('p','','Com as respostas, o Ivan chega na aula conhecendo a sua lavanderia. E você vê como falar com ele individualmente.'));
-    q.o.forEach(function(o){ var b=el('button','op',o[1]||o[0]); b.type='button'; b.addEventListener('click',function(){ R[q.k]=o[0]; i<P.length-1?pergunta(i+1):contato(); }); box.appendChild(b); });
+    q.o.forEach(function(o){ var b=el('button','op',o[1]||o[0]); b.type='button'; b.addEventListener('click',function(){ R[q.k]=o[0]; if(window.spConta) spConta('perguntas_'+(i+1)); i<P.length-1?pergunta(i+1):contato(); }); box.appendChild(b); });
   }
   function contato(){
     limpa(); var f=el('form'); f.noValidate=true;
