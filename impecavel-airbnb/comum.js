@@ -33,8 +33,8 @@ var SPUMA = (function(){
     });
   }
   function ligarDownload(el,evento,origem,depois){
-    el.href=APOSTILA; el.setAttribute('download','Impecavel_Airbnb_Pousada_Hotel_Spuma_Academy.pdf');
-    el.addEventListener('click',function(){ px('trackCustom',evento,{content_name:'Apostila Impecável Airbnb',origem:origem}); if(depois) setTimeout(depois,300); });
+    var outro=el.getAttribute('data-pdf'); el.href=outro||APOSTILA; el.setAttribute('download',outro?'Impecavel_Lavanderia_de_Hotel_Spuma_Academy.pdf':'Impecavel_Airbnb_Pousada_Hotel_Spuma_Academy.pdf');
+    el.addEventListener('click',function(){ px('trackCustom',evento,{content_name:outro?'Apostila Impecável Hotel':'Apostila Impecável Airbnb',origem:origem}); if(depois) setTimeout(depois,300); });
   }
   if(TESTE){ var tb=document.getElementById('testbar'); if(tb) tb.style.display='block'; }
   return {qs:qs,TESTE:TESTE,px:px,wa:wa,utm:utm,ligarOferta:ligarOferta,ligarDownload:ligarDownload,APOSTILA:APOSTILA};
