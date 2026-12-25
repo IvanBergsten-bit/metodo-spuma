@@ -8,6 +8,7 @@
 <meta property="og:title" content="Enxoval sem Mancha no Airbnb">
 <meta property="og:description" content="Treinamento em vídeo para quem lava o enxoval do hóspede em máquina doméstica.">
 <meta property="og:image" content="https://manchas.spumaacademy.com.br/img/impecavel/capa-treinamento-real.jpg">
+<meta name="robots" content="noindex">
 <link rel="icon" href="../img/logo.png">
 <script>
 !function(f,b,e,v,n,t,s){if(f.fbq)return;n=f.fbq=function(){n.callMethod?n.callMethod.apply(n,arguments):n.queue.push(arguments)};if(!f._fbq)f._fbq=n;n.push=n;n.loaded=!0;n.version='2.0';n.queue=[];t=b.createElement(e);t.async=!0;t.src=v;s=b.getElementsByTagName(e)[0];s.parentNode.insertBefore(t,s)}(window,document,'script','https://connect.facebook.net/en_US/fbevents.js');
@@ -45,6 +46,34 @@ if(!/[?&]teste=1/.test(location.search)){fbq('init','1608967560405738');fbq('tra
 .of .vista small{display:block;color:var(--mute);font-size:12.5px;margin-top:4px}
 .of .btn{max-width:none}
 .of .mais{margin:0 0 12px;padding:10px 12px;border-radius:12px;background:rgba(244,122,31,.14);color:var(--ink);font-weight:600;font-size:15px}
+.b97{border:2px solid var(--or);background:rgba(244,122,31,.1)}
+.btn.off{background:#26325c;color:var(--soft);box-shadow:none;pointer-events:none}
+.esc{border:1px solid var(--line);background:var(--bg2);color:var(--ink);border-radius:22px;padding:22px 18px 18px;width:min(460px,calc(100vw - 24px));max-height:calc(100dvh - 24px);overflow:auto;position:fixed;inset:0;margin:auto}
+.esc::backdrop{background:rgba(4,8,20,.78)}
+.esc h2{margin:0 0 14px;font-size:24px}
+.fechar{position:absolute;top:10px;right:10px;width:44px;height:44px;border:0;background:none;color:var(--soft);font-size:28px;line-height:1;cursor:pointer}
+.op{display:grid;grid-template-columns:26px minmax(0,1fr);gap:12px;padding:16px 14px;margin:0 0 12px;border:2px solid var(--line);border-radius:16px;background:var(--card);cursor:pointer}
+.op.comp{border-color:#8a4a1c}
+.op input{position:absolute;opacity:0}
+.bola{width:24px;height:24px;border-radius:50%;border:2px solid var(--mute);margin-top:2px;display:grid;place-items:center}
+.op:has(input:checked){border-color:var(--or);background:#1d2448}
+.op:has(input:checked) .bola{border-color:var(--or)}
+.op:has(input:checked) .bola::after{content:"";width:12px;height:12px;border-radius:50%;background:var(--or)}
+.op:has(input:focus-visible){outline:3px solid #ffd2ad;outline-offset:2px}
+.op:has(input:disabled){cursor:default}
+.op:has(input:disabled) .bola{opacity:.4}
+.tx>*{display:block}
+.tx em{width:max-content;font:800 11px Inter;letter-spacing:.08em;text-transform:uppercase;background:var(--or);color:#140a02;border-radius:99px;padding:4px 10px;margin-bottom:8px}
+.tx b{font-size:16.5px;line-height:1.25}
+.tx span{color:var(--soft);font-size:14.5px;margin-top:3px}
+.tx strong{font:700 25px/1.15 "Space Grotesk";margin-top:8px}
+.tx small{color:var(--mute);font-size:12.5px;margin-top:3px}
+.tx .breve{color:#ffcf70;font-style:normal;font-weight:700;font-size:14px;margin-top:6px}
+.tx .breve[hidden]{display:none}
+.esc .btn{max-width:none}
+.esc-n{margin:10px 0 0;text-align:center;color:var(--mute);font-size:13px}
+.aviso{margin:18px auto 0;max-width:640px;padding:14px 16px;border:1px solid #ffb020;border-radius:14px;background:rgba(255,176,32,.08);color:var(--soft);font-size:14.5px}
+.aviso b{color:#ffcf70}
 .extra{margin:18px auto 0;max-width:640px;color:var(--soft);font-size:14.5px;text-align:center}
 .gar{display:grid;grid-template-columns:72px minmax(0,1fr);gap:16px;align-items:center;background:var(--card);border:1px solid var(--line);border-radius:18px;padding:20px;margin:20px auto 0;max-width:560px}
 .gar .sel{width:72px;height:72px;border-radius:50%;border:2px solid var(--ok);display:flex;flex-direction:column;align-items:center;justify-content:center;font:700 22px/1 "Space Grotesk";color:var(--ok)}
@@ -150,7 +179,7 @@ if(!/[?&]teste=1/.test(location.search)){fbq('init','1608967560405738');fbq('tra
      <li><b>1 ano de acesso</b></li>
      <li><b>7 dias de garantia</b></li>
     </ul>
-    <a class="btn sec" data-plano="97" data-lugar="oferta" href="#oferta">Quero o treinamento</a>
+    <a class="btn sec b97" data-plano="97" data-lugar="oferta" href="#oferta">Quero o treinamento</a>
    </div>
    <div class="of hi">
     <span class="tag">Mais completa</span>
@@ -169,10 +198,11 @@ if(!/[?&]teste=1/.test(location.search)){fbq('init','1608967560405738');fbq('tra
      <li><b>Apostilas da coleção e aulas ao vivo</b> com o Ivan</li>
      <li><b>1 ano de acesso</b> e <b>7 dias de garantia</b></li>
     </ul>
-    <a class="btn pri" data-plano="194" data-lugar="oferta" href="#oferta">Quero o acesso completo</a>
+    <a class="btn pri" id="b194" data-plano="194" data-lugar="oferta" href="#oferta">Quero o acesso completo</a>
    </div>
   </div>
   <p class="extra">Se quiser, no pagamento você marca o acesso vitalício por mais R$ 47 e uma reunião individual com o Ivan sobre o seu enxoval por mais R$ 97.</p>
+  <p class="aviso"><b>Segurança nas aulas e na sua lavanderia:</b> nunca coloque cloro sobre o ácido oxálico. Enxágue bem entre um e outro, com o ambiente ventilado: a mistura pode soltar gás tóxico.</p>
   <div class="gar"><div class="sel" aria-hidden="true">7<small>dias</small></div><div><h3>Assista e decida depois</h3><p>Assista às aulas e faça uma lavagem. Se não for para você, peça o reembolso pela Greenn em até 7 dias e receba o valor de volta.</p></div></div>
  </section>
 </div>
@@ -180,6 +210,17 @@ if(!/[?&]teste=1/.test(location.search)){fbq('init','1608967560405738');fbq('tra
 <footer>
  <div class="wrap">Spuma Academy · Grupo Spuma · <a href="../privacidade.html">Privacidade</a> · <a href="../termos.html">Termos</a><br><small>Treinamento independente, sem vínculo com o Airbnb.</small></div>
 </footer>
+
+<dialog class="esc" id="escolha" aria-labelledby="escT">
+ <form method="dialog"><button class="fechar" aria-label="Fechar">×</button></form>
+ <h2 id="escT">Qual você quer?</h2>
+ <div role="radiogroup" aria-labelledby="escT">
+  <label class="op comp"><input type="radio" name="pl" value="194"><span class="bola"></span><span class="tx"><em>Mais completa</em><b>Acesso completo à plataforma</b><span>5 cursos, apostilas e aulas ao vivo</span><strong>12x de R$&nbsp;19,94</strong><small>ou R$ 194 à vista. Em 12x, com juros: R$&nbsp;239,28.</small><i class="breve" hidden>Abre em breve</i></span></label>
+  <label class="op"><input type="radio" name="pl" value="97"><span class="bola"></span><span class="tx"><b>Mini curso de enxoval para Airbnb</b><span>Com os PDFs de apoio</span><strong>12x de R$&nbsp;9,97</strong><small>ou R$ 97 à vista. Em 12x, com juros: R$&nbsp;119,64.</small></span></label>
+ </div>
+ <a class="btn pri" id="ir" data-lugar="escolha" href="#oferta">Ir para o pagamento</a>
+ <p class="esc-n">1 ano de acesso e 7 dias de garantia nas duas opções.</p>
+</dialog>
 
 <div class="fixa" id="fixa" aria-hidden="true">
  <a class="btn pri" data-lugar="barra" href="#oferta" tabindex="-1">Quero o treinamento</a>
@@ -193,10 +234,23 @@ if(!/[?&]teste=1/.test(location.search)){fbq('init','1608967560405738');fbq('tra
   [].slice.call(document.querySelectorAll('[data-plano]')).forEach(function(a){
     a.addEventListener('click',function(){ S.px('trackCustom','CliqueComprar',{pagina:P,lugar:a.getAttribute('data-lugar'),plano:a.getAttribute('data-plano')}); });
   });
-  [].slice.call(document.querySelectorAll('a[data-lugar]:not([data-plano])')).forEach(function(a){
+  [].slice.call(document.querySelectorAll('a[data-lugar]:not([data-plano]):not(#ir)')).forEach(function(a){
     a.addEventListener('click',function(){ S.px('trackCustom','CliqueQueroTreinamento',{pagina:P,lugar:a.getAttribute('data-lugar')}); });
   });
   S.ligarOferta(P);
+  /* escolha entre as duas ofertas: abre em qualquer "Quero o treinamento" fora dos cartões */
+  var dlg=document.getElementById('escolha'), ir=document.getElementById('ir'), b194=document.getElementById('b194');
+  var rs=[].slice.call(dlg.querySelectorAll('input')), tem194=CHECKOUT_194.indexOf('PREENCHER')!==0;
+  if(!tem194){ rs[0].disabled=true; dlg.querySelector('.breve').hidden=false; b194.removeAttribute('href'); b194.className='btn off'; b194.setAttribute('aria-disabled','true'); b194.textContent='Abre em breve'; }
+  rs[tem194?0:1].checked=true;
+  function sel(){ return document.querySelector('a[data-plano="'+(rs[0].checked?194:97)+'"]'); }
+  function pinta(){ ir.href=sel().href; ir.textContent=(rs[0].checked?'Quero o acesso completo':'Quero o mini curso'); }
+  rs.forEach(function(x){ x.addEventListener('change',pinta); }); pinta();
+  ir.addEventListener('click',function(e){ e.preventDefault(); sel().click(); });
+  dlg.addEventListener('click',function(e){ if(e.target===dlg) dlg.close(); });
+  if(dlg.showModal) [].slice.call(document.querySelectorAll('a[data-lugar]:not([data-plano]):not(#ir)')).forEach(function(a){
+    a.addEventListener('click',function(e){ e.preventDefault(); dlg.showModal(); S.px('trackCustom','AbriuEscolha',{pagina:P}); });
+  });
   document.getElementById('waFaq').href=S.wa('Oi, Bia! Estou vendo o treinamento Enxoval sem Mancha no Airbnb e tenho uma dúvida.');
   var v=document.getElementById('vsl'), viu={};
   function marca(n){ if(!viu[n]){ viu[n]=1; S.px('trackCustom',n,{pagina:P}); } }

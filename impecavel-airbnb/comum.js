@@ -5,7 +5,7 @@
    ===================================================================== */
 var CHECKOUT_97  = 'https://payfast.greenn.com.br/211114/offer/EcJLnS?ch_id=139468&b_id_1=200573&b_offer_1=4cO96l&b_id_2=199751&b_offer_2=MuByed';
 var CHECKOUT_197 = 'https://payfast.greenn.com.br/216677?ch_id=139468&b_id_1=200573&b_offer_1=5BCoiH&b_id_2=199751&b_offer_2=MuByed';
-/* Oferta de R$ 194 (12x de R$ 19,94) só da página /treinamento-airbnb/. Falta criar na Greenn, no produto 216677. NÃO publicar a página antes. */
+/* Oferta de R$ 194 (12x de R$ 19,94) só da página /treinamento-airbnb/. Falta criar na Greenn, no produto 216677. Enquanto for PREENCHER, a página mostra "Abre em breve". */
 var CHECKOUT_194 = 'PREENCHER';
 /* ===================================================================== */
 
