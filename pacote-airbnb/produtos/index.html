@@ -1,0 +1,59 @@
+<!doctype html>
+<html lang="pt-BR"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Produtos para o enxoval | Spuma Academy</title><meta name="robots" content="noindex">
+<link rel="icon" href="../../img/logo-h-cores.png">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;600;700&family=Inter:wght@400;500;600;700;800&display=swap">
+<link rel="stylesheet" href="../../impecavel-airbnb/estilo.css"><link rel="stylesheet" href="../pacote.css"></head>
+<body><div class="wrap">
+<header><img src="../../img/logo-h-cores.png" alt="Spuma Academy" width="180" height="60"><span>Enxoval sem Mancha<br>no Airbnb</span></header>
+<nav class="top" aria-label="Materiais do treinamento"><a aria-current="page" href="./">Produtos</a><a href="../checklist/">Checklist da troca</a><a href="../calculadora/">Calculadora de perda</a></nav>
+<div class="cab"><h1>Qual produto usar e <b>onde comprar</b></h1><p class="lead">Para o enxoval de Airbnb e pousada, em máquina doméstica.</p></div>
+<div class="perigo" role="note"><p><b>Nunca misture cloro com ácido oxálico, tira-ferrugem ou vinagre.</b> A mistura solta gás tóxico.</p><p>Usou ácido oxálico? Enxágue muito bem antes de usar cloro na mesma peça.</p></div>
+<section><h2>Os produtos</h2><p class="sub">Toque no botão para abrir o produto na loja.</p><div id="lista"></div>
+<p class="mini">Confira preço, frete e vendedor na hora da compra. Vale outra marca com a mesma função, de preferência com registro na Anvisa no rótulo.</p></section>
+<section><h2>Qual produto para cada mancha</h2><p class="sub">Primeiro tire a sujeira. Depois trate a mancha que sobrou.</p>
+<table><thead><tr><th>Mancha</th><th>1. Tire a sujeira</th><th>2. Tire a mancha</th><th>Nunca faça</th></tr></thead><tbody id="manchas"></tbody></table></section>
+<section><h2>Não sabe qual é a mancha?</h2><ol class="passos"><li>Esfregue de leve com um pouco de desengraxante. Saiu? Era sujeira.</li><li>Não saiu? É mancha. Olhe o contorno.</li><li><b>Espalhado, sem borda:</b> use peróxido.</li><li><b>Borda bem definida:</b> use ácido oxálico.</li><li>Na dúvida, comece pelo peróxido. Não saiu? Enxágue bem e passe para o ácido oxálico.</li></ol></section>
+<section><h2>Antes de abrir o produto</h2><div class="perigo"><p><b>Produto profissional é concentrado.</b> Use luvas, trabalhe com o ambiente ventilado e dilua como o rótulo manda.</p><p>Use um produto por vez e enxágue bem antes de trocar.</p><p>Guarde na embalagem original, longe de crianças e animais.</p><p>Misturou por engano e sentiu cheiro forte? Saia, abra as janelas e ligue para o Disque-Intoxicação: <a style="color:#ffb3b3" href="tel:08007226001">0800 722 6001</a>.</p></div></section>
+<div class="rod">Ficou com dúvida? <a href="https://wa.me/5571991807051" target="_blank" rel="noopener">Chame a Bia no WhatsApp</a>.<br>Spuma Academy · Ivan Bergstén</div>
+</div>
+<script>
+/* Os links vêm da planilha "Links da página de produtos". Enquanto ela não responde, vale a lista abaixo. */
+const PLANILHA='117-6sHrYtKbI85p5PjeiqFcnojJp-Ps7DgZUwehnLeQ';
+const FUNCOES=[
+ {id:'deseng',r:/deseng/,t:'Desengraxante',d:'Tira a sujeira e a gordura do corpo, da maquiagem e do protetor solar. É a base: vai no molho e na máquina.'},
+ {id:'perox',r:/perox|alvejante|percarb/,t:'Alvejante de peróxido, sem cloro',d:'Tira a mancha espalhada, sem borda: sangue, suor, café, vinho e mofo. Serve para peça branca e colorida.'},
+ {id:'acido',r:/acido|oxalic|ferrugem|redutor/,t:'Ácido oxálico',d:'Tira a mancha com borda definida: protetor solar e ferrugem. Também cuida da água com ferro.',a:'Use luva. Enxágue muito bem antes de usar cloro na mesma peça e nunca misture os dois.'},
+ {id:'cloro',r:/cloro|hipoclor|sanitaria/,t:'Cloro',d:'Último recurso para a mancha espalhada que resistiu ao peróxido. Só em peça branca de algodão, sem elastano.',a:'Nunca use em protetor solar ou ferrugem. Nunca misture com ácido oxálico, tira-ferrugem ou vinagre.'},
+ {id:'amac',r:/amaci/,t:'Amaciante',d:'Fecha a lavagem, no último enxágue, sempre diluído.'},
+ {id:'outros',r:/./,t:'Outros produtos',d:''}];
+const PADRAO=[
+ ['Norsan DXS · 5 L','Desengraxante','Desengraxante têxtil. É o que a Spuma usa.','','https://www.mercadolivre.com.br/desengordurante-textil-lavanderia-5l-norsan-dxs-tira-gordura/up/MLBU5755807372'],
+ ['Renko Klyo Pine · 5 L','Desengraxante','Boa alternativa ao Norsan DXS, com o mesmo uso.','','https://www.mercadolivre.com.br/detergente-desengraxante-renko-klyo-pine-5l/up/MLBU738658332'],
+ ['Desengraxante H7 Limpeza Pesada · 5 L','Desengraxante','Mais intenso, mas é feito para carro.','Só em último caso.','https://www.mercadolivre.com.br/desengraxante-h7-limpeza-pesada-110-removedor-5-litros/up/MLBU3345300951'],
+ ['Xtreme Alvfresh, da Spartan · 5 L','Peróxido','Tira a mancha sem cloro e preserva o algodão.','Muito concentrado (50%): use luva e siga a diluição do rótulo.','https://www.mercadolivre.com.br/xtreme-alvfresh-alvejante-de-peroxido-de-hidrogenio-spartan/p/MLB34086069'],
+ ['Vanish líquido','Peróxido','A opção de mercado, mais diluída.','',''],
+ ['Ácido oxálico 99% (sal azedo) · 1 kg','Ácido oxálico','Em pó. Dissolva bem na água antes de colocar a roupa.','','https://www.mercadolivre.com.br/sal-azedo-acido-oxalico-99-1-kg-madeira-barco-lancha/up/MLBU1737559956'],
+ ['Hipoclorito de sódio 12% · 5 L','Cloro','Bem mais forte que a água sanitária.','Não use a dose da água sanitária: dilua como o rótulo deste produto manda.',''],
+ ['Água sanitária de mercado','Cloro','A opção mais fraca, para usar em casa. Tem em qualquer mercado.','',''],
+ ['O amaciante que você já usa','Amaciante','Diluído ou no compartimento da máquina.','','']];
+const norm=s=>String(s||'').normalize('NFD').replace(/[\u0300-\u036f]/g,'').toLowerCase();
+const el=(t,c,x)=>{const e=document.createElement(t);if(c)e.className=c;if(x)e.textContent=x;return e};
+function link(u){try{const x=new URL(String(u||'').trim());return x.protocol==='https:'?x:null}catch(e){return null}}
+function mostra(linhas){
+ const L=document.getElementById('lista');L.textContent='';
+ const g={};linhas.forEach(l=>{const f=FUNCOES.find(f=>f.r.test(norm(l[1])))||FUNCOES[5];(g[f.id]=g[f.id]||[]).push(l)});
+ FUNCOES.forEach(f=>{if(!g[f.id])return;const d=el('div','fn');d.append(el('h3','',f.t));if(f.d)d.append(el('p','',f.d));if(f.a)d.append(el('p','al',f.a));
+  g[f.id].forEach(([n,,u,c,k])=>{const r=el('div','pr'),i=el('div');i.append(el('b','',n));if(u)i.append(el('span','',u));if(c)i.append(el('em','',c));r.append(i);
+   const x=link(k);if(x){const a=el('a','btn pri',/(^|\.)mercadolivre\.com(\.br)?$|(^|\.)meli\.la$/.test(x.hostname)?'Comprar no Mercado Livre':'Comprar');a.href=x.href;a.target='_blank';a.rel='noopener';a.setAttribute('aria-label',a.textContent+': '+n);r.append(a)}
+   d.append(r)});L.append(d)})}
+mostra(PADRAO);
+if(PLANILHA)fetch('https://docs.google.com/spreadsheets/d/'+PLANILHA+'/gviz/tq?tqx=out:json&headers=1&range=A:E').then(r=>r.text()).then(t=>{
+ const j=JSON.parse(t.slice(t.indexOf('{'),t.lastIndexOf('}')+1));
+ const l=j.table.rows.map(r=>[0,1,2,3,4].map(i=>r.c&&r.c[i]&&r.c[i].v!=null?String(r.c[i].v).trim():'')).filter(r=>r[0]&&r[0]!=='Produto');
+ if(l.length)mostra(l)}).catch(()=>{});
+const TAG={ox:'Ácido oxálico',pe:'Peróxido',no:'Só lavar'};
+const M=[["Protetor solar e bronzeador", "Desengraxante na marca por 10 a 15 minutos e depois molho.", "ox", "Ficou a marca alaranjada: molho com ácido oxálico por 30 minutos.", "Cloro. A mancha aparece ainda mais."], ["Maquiagem, base e batom", "Desengraxante dos dois lados do tecido e molho longo.", "pe", "Sobrou cor: peróxido. Se ainda ficou a borda, enxágue bem e use ácido oxálico por 30 minutos.", "Cloro antes de tirar a parte oleosa: a cor fixa."], ["Ferrugem", "Enxágue a sujeira solta.", "ox", "Ácido oxálico ou tira-ferrugem só na mancha, pelo tempo do rótulo.", "Cloro. A ferrugem escurece e fixa."], ["Suor e desodorante", "Desengraxante na região.", "pe", "Molho com peróxido.", "Ferro quente antes de sair: o calor fixa o amarelo."], ["Sangue", "Água fria, o quanto antes.", "pe", "Molho com peróxido.", "Água quente, ferro ou secadora antes de sair."], ["Café, chá e chocolate", "Água fria e depois desengraxante.", "pe", "Molho com peróxido.", "Começar com água quente."], ["Vinho, açaí e suco de uva", "Água fria, sem esfregar.", "pe", "Molho com peróxido o quanto antes.", "Deixar secar para tratar depois."], ["Leite", "Água fria e depois desengraxante.", "pe", "Molho com peróxido.", "Água quente no começo: o calor fixa."], ["Mofo", "Lave com desengraxante.", "pe", "Molho longo com peróxido. Seque bem.", "Guardar a peça úmida: o mofo volta."], ["Lençol e fronha amarelados", "Molho com desengraxante.", "pe", "Peróxido. Se não mudar nada, teste a água: pode ser ferro.", "Só aumentar o cloro."], ["Toalha encardida ou cinza", "Molho longo com desengraxante.", "pe", "Máquina com desengraxante e peróxido.", "Encher a máquina de toalha."], ["Marca de sabão ou amaciante", "Desengraxante na marca.", "no", "Lave de novo, com o produto diluído.", "Produto puro em cima da roupa."]];
+document.getElementById('manchas').innerHTML=M.map(([m,s,k,r,n])=>`<tr><th scope="row">${m}</th><td data-l="1. Tire a sujeira">${s}</td><td data-l="2. Tire a mancha"><span class="tag ${k}">${TAG[k]}</span><br>${r}</td><td class="n" data-l="Nunca faça">${n}</td></tr>`).join('');
+</script></body></html>
