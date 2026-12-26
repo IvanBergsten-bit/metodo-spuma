@@ -56,7 +56,10 @@ p{margin:0}
 .opt .k{flex:none;width:28px;height:28px;border-radius:8px;display:grid;place-items:center;background:var(--bg2);color:var(--lar);font-weight:800;font-size:14px}
 .opt.sel{border-color:var(--mag);background:#2b1186}
 .opt.sel .k{background:var(--grad);color:#1a0640}
-.btn[disabled]{opacity:.45;cursor:not-allowed;box-shadow:none}
+/* várias respostas: opções mais baixas e o Continuar sempre visível no pé da tela */
+.step[data-multi] .opts{gap:8px}.step[data-multi] .opt{padding:11px 14px;font-size:16px}
+.seguir{position:sticky;bottom:max(12px,env(safe-area-inset-bottom,0px));z-index:2}
+.btn[disabled]{background:#4a3a8c;color:#cfc6f5;cursor:not-allowed;box-shadow:none}
 .btn{display:flex;align-items:center;justify-content:center;width:100%;background:var(--grad);color:#1a0640;font:900 17px var(--font);text-transform:uppercase;letter-spacing:.04em;padding:19px 22px;border-radius:14px;border:0;cursor:pointer;text-decoration:none;box-shadow:0 12px 40px -10px rgba(242,48,184,.65)}
 .btn:focus-visible{outline:3px solid #fff;outline-offset:3px}
 .note{font-size:13px;color:var(--muted);text-align:center}
