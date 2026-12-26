@@ -54,6 +54,9 @@ p{margin:0}
 .opt:active{transform:scale(.99)}
 .opt:focus-visible{outline:3px solid var(--lar);outline-offset:2px}
 .opt .k{flex:none;width:28px;height:28px;border-radius:8px;display:grid;place-items:center;background:var(--bg2);color:var(--lar);font-weight:800;font-size:14px}
+.opt.sel{border-color:var(--mag);background:#2b1186}
+.opt.sel .k{background:var(--grad);color:#1a0640}
+.btn[disabled]{opacity:.45;cursor:not-allowed;box-shadow:none}
 .btn{display:flex;align-items:center;justify-content:center;width:100%;background:var(--grad);color:#1a0640;font:900 17px var(--font);text-transform:uppercase;letter-spacing:.04em;padding:19px 22px;border-radius:14px;border:0;cursor:pointer;text-decoration:none;box-shadow:0 12px 40px -10px rgba(242,48,184,.65)}
 .btn:focus-visible{outline:3px solid #fff;outline-offset:3px}
 .note{font-size:13px;color:var(--muted);text-align:center}
@@ -118,13 +121,15 @@ ul.lista{margin:0;padding-left:20px;display:flex;flex-direction:column;gap:6px}
    <button class="opt" data-v="Vou abrir"><span class="k">E</span>Ainda vou abrir minha lavanderia</button>
   </div>
  </section>
- <section class="step" data-step="q" data-key="tipo" data-if="quem_e=Dono de lavanderia|quem_e=Hotel ou hospital|quem_e=Gestor de lavanderia">
+ <section class="step" data-step="q" data-key="tipo_lav" data-if="quem_e=Dono de lavanderia|quem_e=Hotel ou hospital|quem_e=Gestor de lavanderia">
   <span class="eyebrow qn">Pergunta</span>
-  <h2>Que tipo de lavanderia?</h2>
+  <h2>Que tipo de lavanderia é a sua?</h2>
   <div class="opts">
-   <button class="opt" data-v="Industrial"><span class="k">A</span>Industrial: atendo hotéis, hospitais ou empresas</button>
-   <button class="opt" data-v="Própria"><span class="k">B</span>Lavanderia própria do hotel, hospital ou clínica</button>
-   <button class="opt" data-v="Self-service ou doméstica"><span class="k">C</span>Self-service, comercial ou doméstica</button>
+   <button class="opt" data-v="Doméstica"><span class="k">A</span>Doméstica ou de bairro: roupa de casa, por peça ou por quilo</button>
+   <button class="opt" data-v="Self-service"><span class="k">B</span>Self-service: o cliente lava e seca sozinho</button>
+   <button class="opt" data-v="Hoteleira"><span class="k">C</span>Hoteleira: enxoval de hotel, pousada, motel ou Airbnb</button>
+   <button class="opt" data-v="Hospitalar"><span class="k">D</span>Hospitalar: hospital, clínica ou casa de repouso</button>
+   <button class="opt" data-v="Industrial"><span class="k">E</span>Industrial: grande volume para várias empresas, uniformes, restaurantes</button>
   </div>
  </section>
  <section class="step" data-step="q" data-key="kg_dia" data-if="quem_e=Dono de lavanderia|quem_e=Hotel ou hospital|quem_e=Gestor de lavanderia">
@@ -149,16 +154,36 @@ ul.lista{margin:0;padding-left:20px;display:flex;flex-direction:column;gap:6px}
    <button class="opt" data-v="4 ou mais"><span class="k">D</span>4 ou mais</button>
   </div>
  </section>
- <section class="step" data-step="q" data-key="atende" data-if="quem_e=Dono de lavanderia|quem_e=Hotel ou hospital|quem_e=Gestor de lavanderia">
+ <section class="step" data-step="q" data-key="maquinas_tipo" data-multi="1" data-if="maquinas=1|maquinas=2 ou 3|maquinas=4 ou mais">
   <span class="eyebrow qn">Pergunta</span>
-  <h2>Quem são os principais clientes?</h2>
+  <h2>Que tipos de máquina vocês têm?</h2>
+  <p class="muted">Marque todas as que se aplicam.</p>
   <div class="opts">
-   <button class="opt" data-v="Hotel e pousada"><span class="k">A</span>Hotéis e pousadas</button>
-   <button class="opt" data-v="Hospital e clínica"><span class="k">B</span>Hospitais e clínicas</button>
-   <button class="opt" data-v="Motel"><span class="k">C</span>Motéis</button>
-   <button class="opt" data-v="Vários"><span class="k">D</span>Um pouco de cada</button>
-   <button class="opt" data-v="Pessoa física"><span class="k">E</span>Pessoa física / público</button>
+   <button class="opt" data-v="Lavadora doméstica" aria-pressed="false"><span class="k">A</span>Lavadora doméstica (de casa)</button>
+   <button class="opt" data-v="Lavadora de self-service" aria-pressed="false"><span class="k">B</span>Lavadora profissional de self-service (LG, Speed Queen e parecidas)</button>
+   <button class="opt" data-v="Lavadora extratora industrial" aria-pressed="false"><span class="k">C</span>Lavadora extratora industrial (lava e centrifuga)</button>
+   <button class="opt" data-v="Lavadora e centrífuga separadas" aria-pressed="false"><span class="k">D</span>Lavadora industrial e centrífuga separadas</button>
+   <button class="opt" data-v="Lavadora de barreira hospitalar" aria-pressed="false"><span class="k">E</span>Lavadora de barreira hospitalar</button>
+   <button class="opt" data-v="Secadora" aria-pressed="false"><span class="k">F</span>Secadora</button>
+   <button class="opt" data-v="Calandra" aria-pressed="false"><span class="k">G</span>Calandra</button>
+   <button class="opt" data-v="Não sei o tipo" aria-pressed="false" data-so="1"><span class="k">H</span>Não sei dizer o tipo</button>
   </div>
+  <button class="btn seguir" type="button" disabled>Continuar</button>
+ </section>
+ <section class="step" data-step="q" data-key="atende" data-multi="1" data-if="quem_e=Dono de lavanderia|quem_e=Hotel ou hospital|quem_e=Gestor de lavanderia">
+  <span class="eyebrow qn">Pergunta</span>
+  <h2>Que público vocês atendem?</h2>
+  <p class="muted">Marque todas as que se aplicam.</p>
+  <div class="opts">
+   <button class="opt" data-v="Hotéis e pousadas" aria-pressed="false"><span class="k">A</span>Hotéis e pousadas</button>
+   <button class="opt" data-v="Airbnb e temporada" aria-pressed="false"><span class="k">B</span>Airbnb e casas de temporada</button>
+   <button class="opt" data-v="Motéis" aria-pressed="false"><span class="k">C</span>Motéis</button>
+   <button class="opt" data-v="Hospitais e clínicas" aria-pressed="false"><span class="k">D</span>Hospitais e clínicas</button>
+   <button class="opt" data-v="Empresas e restaurantes" aria-pressed="false"><span class="k">E</span>Empresas, restaurantes e uniformes</button>
+   <button class="opt" data-v="Pessoa física" aria-pressed="false"><span class="k">F</span>Pessoa física: roupa de casa</button>
+   <button class="opt" data-v="Só a própria operação" aria-pressed="false" data-so="1"><span class="k">G</span>Só a nossa própria operação (hotel, hospital ou clínica)</button>
+  </div>
+  <button class="btn seguir" type="button" disabled>Continuar</button>
  </section>
  <section class="step" data-step="q" data-key="relave" data-if="quem_e=Dono de lavanderia|quem_e=Hotel ou hospital|quem_e=Gestor de lavanderia">
   <span class="eyebrow qn">Pergunta</span>
@@ -302,13 +327,45 @@ ul.lista{margin:0;padding-left:20px;display:flex;flex-direction:column;gap:6px}
   <span class="eyebrow qn">Pergunta</span>
   <h2>Que tipo de lavanderia você vai abrir?</h2>
   <div class="opts">
-   <button class="opt" data-v="Self-service"><span class="k">A</span>Self-service (o cliente lava e seca sozinho)</button>
-   <button class="opt" data-v="Lavanderia de bairro"><span class="k">B</span>Lavanderia de bairro ou delivery (lavagem por peça ou por quilo)</button>
-   <button class="opt" data-v="Industrial"><span class="k">C</span>Industrial (atender hotéis, pousadas, clínicas ou restaurantes)</button>
-   <button class="opt" data-v="Hospitalar"><span class="k">D</span>Hospitalar</button>
-   <button class="opt" data-v="Própria"><span class="k">E</span>Lavanderia própria dentro do meu hotel, pousada ou Airbnb</button>
+   <button class="opt" data-v="Doméstica"><span class="k">A</span>Doméstica ou de bairro: roupa de casa, por peça ou por quilo</button>
+   <button class="opt" data-v="Self-service"><span class="k">B</span>Self-service: o cliente lava e seca sozinho</button>
+   <button class="opt" data-v="Hoteleira"><span class="k">C</span>Hoteleira: enxoval de hotel, pousada, motel ou Airbnb</button>
+   <button class="opt" data-v="Hospitalar"><span class="k">D</span>Hospitalar: hospital, clínica ou casa de repouso</button>
+   <button class="opt" data-v="Industrial"><span class="k">E</span>Industrial: grande volume para várias empresas, uniformes, restaurantes</button>
    <button class="opt" data-v="Ainda não sei"><span class="k">F</span>Ainda não decidi</button>
   </div>
+ </section>
+ <section class="step" data-step="q" data-key="maquinas_tipo" data-multi="1" data-if="quem_e=Vou abrir">
+  <span class="eyebrow qn">Pergunta</span>
+  <h2>Que tipos de máquina você tem ou pretende comprar?</h2>
+  <p class="muted">Marque todas as que se aplicam.</p>
+  <div class="opts">
+   <button class="opt" data-v="Lavadora doméstica" aria-pressed="false"><span class="k">A</span>Lavadora doméstica (de casa)</button>
+   <button class="opt" data-v="Lavadora de self-service" aria-pressed="false"><span class="k">B</span>Lavadora profissional de self-service (LG, Speed Queen e parecidas)</button>
+   <button class="opt" data-v="Lavadora extratora industrial" aria-pressed="false"><span class="k">C</span>Lavadora extratora industrial (lava e centrifuga)</button>
+   <button class="opt" data-v="Lavadora e centrífuga separadas" aria-pressed="false"><span class="k">D</span>Lavadora industrial e centrífuga separadas</button>
+   <button class="opt" data-v="Lavadora de barreira hospitalar" aria-pressed="false"><span class="k">E</span>Lavadora de barreira hospitalar</button>
+   <button class="opt" data-v="Secadora" aria-pressed="false"><span class="k">F</span>Secadora</button>
+   <button class="opt" data-v="Calandra" aria-pressed="false"><span class="k">G</span>Calandra</button>
+   <button class="opt" data-v="Ainda não definidas" aria-pressed="false" data-so="1"><span class="k">H</span>Ainda não sei</button>
+  </div>
+  <button class="btn seguir" type="button" disabled>Continuar</button>
+ </section>
+ <section class="step" data-step="q" data-key="atende" data-multi="1" data-if="quem_e=Vou abrir">
+  <span class="eyebrow qn">Pergunta</span>
+  <h2>Que público você quer atender?</h2>
+  <p class="muted">Marque todas as que se aplicam.</p>
+  <div class="opts">
+   <button class="opt" data-v="Hotéis e pousadas" aria-pressed="false"><span class="k">A</span>Hotéis e pousadas</button>
+   <button class="opt" data-v="Airbnb e temporada" aria-pressed="false"><span class="k">B</span>Airbnb e casas de temporada</button>
+   <button class="opt" data-v="Motéis" aria-pressed="false"><span class="k">C</span>Motéis</button>
+   <button class="opt" data-v="Hospitais e clínicas" aria-pressed="false"><span class="k">D</span>Hospitais e clínicas</button>
+   <button class="opt" data-v="Empresas e restaurantes" aria-pressed="false"><span class="k">E</span>Empresas, restaurantes e uniformes</button>
+   <button class="opt" data-v="Pessoa física" aria-pressed="false"><span class="k">F</span>Pessoa física: roupa de casa</button>
+   <button class="opt" data-v="Só o meu próprio hotel, pousada ou Airbnb" aria-pressed="false" data-so="1"><span class="k">G</span>Só o meu próprio hotel, pousada ou Airbnb</button>
+   <button class="opt" data-v="Ainda não definido" aria-pressed="false" data-so="1"><span class="k">H</span>Ainda não sei</button>
+  </div>
+  <button class="btn seguir" type="button" disabled>Continuar</button>
  </section>
  <section class="step" data-step="q" data-key="quando_abrir" data-if="quem_e=Vou abrir">
   <span class="eyebrow qn">Pergunta</span>
@@ -400,9 +457,24 @@ ul.lista{margin:0;padding-left:20px;display:flex;flex-direction:column;gap:6px}
     if(st.dataset.step==='q'){ nq++; var e=st.querySelector('.qn'); if(e) e.textContent='Pergunta '+nq; }
     document.getElementById('prog').style.width=Math.min(100,Math.round(i/(steps.length-1)*100))+'%'; window.scrollTo(0,0); }
   document.getElementById('comecar').addEventListener('click',function(){ px('trackCustom','QuizInicio',{quiz:'mentoria'}); show(next(0)); });
+  /* 26/12: tipo de lavanderia mais detalhado (tipo_lav). R.tipo continua com os valores antigos, porque a regra de aprovado e o LeadIdeal dependem deles */
+  function tipoAntigo(){ var t=R.tipo_lav; if(!t) return undefined;
+    if(t==='Doméstica'||t==='Self-service') return 'Self-service ou doméstica';
+    return (R.quem_e==='Hotel ou hospital'&&t!=='Industrial')?'Própria':'Industrial'; }
+  function responder(s,idx,v){ R[s.dataset.key]=v; if(s.dataset.key==='tipo_lav') R.tipo=tipoAntigo();
+    px('trackCustom','QuizResposta',{quiz:'mentoria',pergunta:s.dataset.key,resposta:v}); show(next(idx)); }
   steps.forEach(function(s,idx){ if(s.dataset.step!=='q') return;
+    if(s.dataset.multi){ /* várias respostas: marca, desmarca e segue no botão */
+      var os=[].slice.call(s.querySelectorAll('.opt')), bt=s.querySelector('.seguir');
+      var marca=function(o,on){ o.classList.toggle('sel',on); o.setAttribute('aria-pressed',on?'true':'false'); };
+      os.forEach(function(o){ o.type='button'; o.addEventListener('click',function(){
+        var on=!o.classList.contains('sel');
+        if(on) os.forEach(function(x){ if(x!==o&&(o.dataset.so||x.dataset.so)) marca(x,false); });
+        marca(o,on); bt.disabled=!os.some(function(x){return x.classList.contains('sel');}); }); });
+      bt.addEventListener('click',function(){ var v=os.filter(function(x){return x.classList.contains('sel');}).map(function(x){return x.dataset.v;}); if(v.length) responder(s,idx,v.join(', ')); });
+      return; }
     s.querySelectorAll('.opt').forEach(function(o){ o.type='button'; o.addEventListener('click',function(){
-      R[s.dataset.key]=o.dataset.v; px('trackCustom','QuizResposta',{quiz:'mentoria',pergunta:s.dataset.key,resposta:o.dataset.v}); show(next(idx)); }); }); });
+      responder(s,idx,o.dataset.v); }); }); });
   var KG={'Até 500 kg':300,'500 a 1.500 kg':1000,'1.500 a 2.500 kg':2000,'2.500 a 4.000 kg':3200,'Mais de 4.000 kg':5000,'Não sei':300};
   var RL={'Não sei':.10,'Até 5%':.04,'5 a 10%':.08,'10 a 20%':.15,'Mais de 20%':.25};
   function brl(v){ return 'R$ '+Math.round(v).toLocaleString('pt-BR'); }
@@ -420,6 +492,14 @@ ul.lista{margin:0;padding-left:20px;display:flex;flex-direction:column;gap:6px}
     return 'lavanderia';
   }
   function digits(s){ return (s||'').replace(/\D/g,''); }
+  /* 26/12: o que a pessoa respondeu sobre a lavanderia, para a mensagem do WhatsApp */
+  function resumo(){ var p=[], min=function(x){return x.split(', ').map(function(y){return /^Airbnb/.test(y)?y:y.charAt(0).toLowerCase()+y.slice(1);}).join(', ');};
+    var t=R.tipo_lav||R.tipo_abrir; if(t) p.push('Tipo: '+(t==='Ainda não sei'?'ainda não decidi':min(t)));
+    if(R.kg_dia&&R.kg_dia!=='Não sei') p.push('Volume: '+min(R.kg_dia)+' por dia');
+    if(R.maquinas==='Nenhuma') p.push('Máquinas: domésticas');
+    else if(R.maquinas_tipo) p.push('Máquinas: '+min(R.maquinas_tipo)+(R.maquinas?' ('+R.maquinas+(R.maquinas==='1'?' industrial':' industriais')+')':''));
+    if(R.atende) p.push('Público: '+min(R.atende));
+    return p.length?' '+p.join('. ')+'.':''; }
   function wa(txt){ return 'https://wa.me/'+WA+'?text='+encodeURIComponent(txt); }
   document.getElementById('form').addEventListener('submit',function(e){
     e.preventDefault();
@@ -431,7 +511,7 @@ ul.lista{margin:0;padding-left:20px;display:flex;flex-direction:column;gap:6px}
     var ph=w.length<=11?'55'+w:w, pf=perfil(), qual=pf==='dono_qualificado';
     var kg=KG[R.kg_dia]||0, rl=RL[R.relave]||0, perda=kg*rl*2*26;
     R.cidade=cid; R.prejuizo_mes=Math.round(perda); R.perfil=pf; R.teste=TESTE;
-    var dados={nome:nome,whatsapp:ph,segmento:R.quem_e,tipo_lavanderia:R.tipo||R.tipo_dist||R.tipo_abrir||null,maquinas:R.maquinas||null,cargo:R.quem_e,porte:R.kg_dia||R.clientes_lav||null,
+    var dados={nome:nome,whatsapp:ph,segmento:R.quem_e,tipo_lavanderia:R.tipo_lav||R.tipo_dist||R.tipo_abrir||null,maquinas:R.maquinas||null,cargo:R.quem_e,porte:R.kg_dia||R.clientes_lav||null,
       urgencia:R.quando||R.quando_abrir||null,qualificado:qual,nivel:pf,pontos:Math.round(perda),respostas:R,
       utm_source:qs.get('utm_source'),utm_medium:qs.get('utm_medium'),utm_campaign:qs.get('utm_campaign'),utm_content:qs.get('utm_content'),utm_term:qs.get('utm_term'),fbclid:qs.get('fbclid'),
       pagina:'/mentoria/'+(TESTE?'?teste=1':'')};
@@ -457,9 +537,9 @@ ul.lista{margin:0;padding-left:20px;display:flex;flex-direction:column;gap:6px}
       document.getElementById('aNome').textContent=n;
       document.getElementById('aValor').textContent=brl(perda)+' por mês';if(qs.get('f')==='2'){var al=document.querySelector('#rA .alerta p:nth-child(2)');if(al)al.innerHTML='Pelo seu perfil, você se qualifica para o <b>Diagnóstico Estratégico</b> com o Ivan. Antes, assista ao vídeo de 6 minutos: as 3 coisas que ele ajusta em toda lavanderia para levar o relave para abaixo de 6%.';var bt=document.getElementById('aAgendar');if(bt)bt.textContent='Assistir ao vídeo (6 min)';}
       document.getElementById('aConta').textContent=conta;
-      var F2=qs.get('f')==='2';var cal=(F2?'../hibrida/':'../industrial/')+'?nome='+encodeURIComponent(n)+'&cidade='+encodeURIComponent(R.cidade||'')+(TESTE?'&teste=1':'')+['utm_source','utm_medium','utm_campaign','utm_content'].map(function(k){return qs.get(k)?'&'+k+'='+encodeURIComponent(qs.get(k)):'';}).join('')+(pf==='gestor_industrial'?'&gestor=1':'');
+      var F2=qs.get('f')==='2';var cal=(F2?'../hibrida/':'../industrial/')+'?nome='+encodeURIComponent(n)+'&cidade='+encodeURIComponent(R.cidade||'')+(TESTE?'&teste=1':'')+'&lav='+encodeURIComponent(resumo().trim())+['utm_source','utm_medium','utm_campaign','utm_content'].map(function(k){return qs.get(k)?'&'+k+'='+encodeURIComponent(qs.get(k)):'';}).join('')+(pf==='gestor_industrial'?'&gestor=1':'');
       var aA=document.getElementById('aAgendar'); aA.href=cal; aA.addEventListener('click',function(){px('trackCustom','CliqueVSLIndustrial',{quiz:'mentoria'});});
-      document.getElementById('aWhats').href=wa('Oi! Fiz o diagnóstico do relave ('+brl(perda)+'/mês) e quero agendar a conversa com o Ivan. Sou '+n+', de '+(R.cidade||'')+'.');
+      document.getElementById('aWhats').href=wa('Oi! Fiz o diagnóstico do relave ('+brl(perda)+'/mês) e quero agendar a conversa com o Ivan. Sou '+n+', de '+(R.cidade||'')+'.'+resumo());
       document.getElementById('aWhats').addEventListener('click',function(){ px('track','Contact',{content_name:'Quiz Mentoria',quiz:'mentoria',perfil:pf}); px('trackCustom','CliqueWhatsQuiz',{quiz:'mentoria',perfil:pf}); });
     } else if(pf==='distribuidor'){
       document.getElementById('rC').classList.add('on');
@@ -478,10 +558,10 @@ ul.lista{margin:0;padding-left:20px;display:flex;flex-direction:column;gap:6px}
       var bv=document.getElementById('bVideo'), ind=R.tipo==='Industrial'||R.tipo==='Própria';
       if(ind && R.maquinas==='Nenhuma') ind=false;
       if(ind){ bv.textContent='Quero o curso Processo de Lavagem'; bv.target='_blank';
-        bv.href=wa('Oi! Sou '+n+', de '+(R.cidade||'')+'. Fiz o diagnóstico do relave e quero o curso de Processo de Lavagem.');
+        bv.href=wa('Oi! Sou '+n+', de '+(R.cidade||'')+'. Fiz o diagnóstico do relave e quero o curso de Processo de Lavagem.'+resumo());
         bv.addEventListener('click',function(){px('trackCustom','CliqueCursoProcesso',{quiz:'mentoria'});}); }
       else if(R.quem_e==='Vou abrir'){ bv.textContent='Falar com a equipe da Spuma'; bv.target='_blank';
-        bv.href=wa('Oi! Sou '+n+', de '+(R.cidade||'')+'. Vou abrir uma lavanderia'+(R.tipo_abrir&&R.tipo_abrir!=='Ainda não sei'?' ('+R.tipo_abrir.toLowerCase()+')':'')+(R.quando_abrir?', previsão: '+R.quando_abrir.toLowerCase():'')+', e quero orientação da Spuma.'); }
+        bv.href=wa('Oi! Sou '+n+', de '+(R.cidade||'')+'. Vou abrir uma lavanderia'+(R.quando_abrir?(R.quando_abrir==='Sem data'?', ainda sem data':', previsão: '+R.quando_abrir.toLowerCase()):'')+', e quero orientação da Spuma.'+resumo()); }
       else bv.href='../?'+p.toString();
     }
   }
