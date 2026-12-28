@@ -193,7 +193,7 @@ footer img{height:28px;margin-bottom:10px}
 .apr{margin:0;padding:0;list-style:none;display:flex;flex-direction:column;gap:12px}
 .apr li{background:var(--card);border-radius:14px;padding:16px 18px 16px 48px;position:relative}
 .apr li::before{content:"✓";position:absolute;left:18px;color:var(--ok);font-weight:900}
-.duas{display:grid;grid-template-columns:1.1fr .9fr;gap:18px;align-items:start}
+.duas{display:grid;grid-template-columns:1fr 1fr;gap:18px;align-items:start}
 .op2{border:1px solid var(--line);border-radius:26px;padding:30px 24px;display:flex;flex-direction:column;gap:16px;text-align:center;align-items:center}
 .btn2{display:inline-flex;justify-content:center;border:2px solid var(--line);color:var(--fg);font-weight:800;padding:16px 22px;border-radius:14px;text-decoration:none;text-align:center;width:100%}
 .btn2:focus-visible{outline:3px solid var(--fg);outline-offset:3px}
@@ -285,12 +285,12 @@ footer img{height:28px;margin-bottom:10px}
     <a class="btn buy97" href="https://payfast.greenn.com.br/199767?ch_id=145632&b_id_1=200573&b_offer_1=wwQrfS&b_id_2=199751&b_offer_2=MuByed" style="width:100%">Quero a aula agora</a>
     <div class="badges"><span>Compra segura</span><span>Cartão ou Pix</span><span>Acesso imediato</span></div>
    </div>
-   <div class="op2">
-    <span class="eyebrow">Treinamento completo</span>
-    <h3>Curso Método Spuma PRO</h3>
+   <div class="op2" style="border:2px solid var(--lar)">
+    <span class="eyebrow">Melhor opção</span>
+    <h3 style="font-size:26px">Curso Método Spuma PRO</h3>
     <div class="stack"><div>Treinamento completo, mancha por mancha</div><div>Biblioteca de Manchas</div><div>12 meses de acesso e certificado</div></div>
-    <div class="price"><b style="font-size:28px">12x R$ 29,90</b><div class="alt">ou R$ 290,83 à vista</div></div>
-    <a class="btn2 buypro" href="https://payfast.greenn.com.br/187311/offer/Fqoagd?ch_id=145633&b_id_1=200573&b_offer_1=XbL60I&b_id_2=199751&b_offer_2=MuByed">Prefiro o curso completo</a>
+    <div class="price"><div class="big g" style="font-size:clamp(38px,7vw,54px)">12x R$ 29,90</div><div class="alt">ou R$ 290,83 à vista</div></div>
+    <a class="btn buypro" style="width:100%" href="https://payfast.greenn.com.br/187311/offer/Fqoagd?ch_id=145633&b_id_1=200573&b_offer_1=XbL60I&b_id_2=199751&b_offer_2=MuByed">Quero o curso completo</a>
    </div>
   </div>
  </div>
@@ -327,6 +327,7 @@ footer img{height:28px;margin-bottom:10px}
 /* leva UTMs, fbclid e src do anúncio até o checkout da Greenn + evento de clique */
 (function(){
   var qs=new URLSearchParams(location.search);
+  try{localStorage.removeItem('spuma_origem');}catch(e){}
   document.querySelectorAll('a[href^="https://payfast.greenn.com.br"]').forEach(function(a){
     var u=new URL(a.href);
     ['utm_source','utm_medium','utm_campaign','utm_content','utm_term','fbclid','src','sck'].forEach(function(k){if(qs.get(k))u.searchParams.set(k,qs.get(k));});

@@ -4,9 +4,9 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <title>Enxoval sem Mancha no Hotel · Treinamento para lavanderia de hotel e pousada</title>
-<meta name="description" content="Treinamento em vídeo para hotel e pousada com máquina industrial: identificar a mancha, escolher o produto e fazer a equipe inteira seguir a mesma ordem.">
+<meta name="description" content="Treinamento em vídeo para hotel e pousada com máquina de casa ou industrial: identificar a mancha, escolher o produto e fazer a equipe inteira seguir a mesma ordem.">
 <meta property="og:title" content="Enxoval sem Mancha no Hotel">
-<meta property="og:description" content="Treinamento em vídeo para hotel e pousada com máquina industrial.">
+<meta property="og:description" content="Treinamento em vídeo para hotel e pousada com máquina de casa ou industrial.">
 <meta property="og:image" content="https://manchas.spumaacademy.com.br/img/impecavel/capa-treinamento-hotel.jpg">
 <link rel="icon" href="../img/logo.png">
 <script>
@@ -97,6 +97,16 @@ if(!/[?&]teste=1/.test(location.search)){fbq('init','1608967560405738');fbq('tra
 .deps figcaption{padding:10px 16px 14px;color:#1b1730;font-weight:700;font-size:15px}
 .deps small{display:block;font-weight:500;color:#5b5575}
 .nota{color:var(--mute);font-size:13.5px;margin:14px 0 0}
+.maqq{background:var(--card);border:1px solid var(--line);border-radius:20px;padding:22px 20px}
+.maqq h2{font-size:clamp(23px,4.4vw,32px);margin:0 0 14px}
+.maqb{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
+.maqb button{font:700 17px/1.25 Inter;color:var(--ink);background:rgba(244,122,31,.1);border:2px solid var(--line);border-radius:14px;padding:16px 12px;min-height:64px;cursor:pointer}
+.maqb button span{display:block;font-weight:500;font-size:13.5px;color:var(--soft);margin-top:4px}
+.maqb button[aria-pressed="true"]{border-color:var(--or);background:#1d2448}
+.maqb button:focus-visible{outline:3px solid #ffd2ad;outline-offset:2px}
+.maqr{margin:16px 0 0;color:var(--soft)}
+.maqr b{color:var(--ink)}
+[hidden]{display:none!important}
 </style></head>
 <body>
 <div class="testbar" id="testbar">MODO TESTE · não dispara pixel</div>
@@ -105,7 +115,7 @@ if(!/[?&]teste=1/.test(location.search)){fbq('init','1608967560405738');fbq('tra
  <header><img src="../img/logo-h-cores.png" alt="Spuma Academy" width="180" height="60"><span>Treinamento em vídeo<br>Hotel e pousada</span></header>
  <div class="hero2" id="topo">
   <div>
-   <span class="maq"><i></i>Para lavanderia com máquina industrial</span>
+   <span class="maq"><i></i>Para hotel e pousada, com máquina de casa ou industrial</span>
    <h1>Pare de tirar enxoval de uso <b>por causa de mancha</b></h1>
    <p class="lead">Cloro direto na mancha de protetor solar faz ela aparecer ainda mais. Neste treinamento, para hotel e pousada, a sua equipe aprende a descobrir o que tem na peça, qual tipo de produto usar e em que ordem.</p>
    <a class="btn pri" data-lugar="topo" href="#oferta">Quero o treinamento</a>
@@ -116,6 +126,17 @@ if(!/[?&]teste=1/.test(location.search)){fbq('init','1608967560405738');fbq('tra
 </div>
 
 <div class="wrap">
+ <section id="maquina" style="padding-top:8px">
+  <div class="maqq">
+   <h2>A lavadora de vocês é de casa ou é industrial?</h2>
+   <div class="maqb">
+    <button type="button" data-maq="casa" aria-pressed="false">De casa<span>lavadora comum, de residência</span></button>
+    <button type="button" data-maq="industrial" aria-pressed="false">Industrial<span>lavadora, secadora ou calandra profissional</span></button>
+   </div>
+   <p class="maqr" data-se="casa" hidden><b>Serve para vocês.</b> A aula trata a mancha pelo tipo de produto e pela ordem, e isso não muda com a máquina. As duas tabelas de parede também servem. A apostila foi escrita para lavanderia de hotel com máquina industrial: use os capítulos de manchas, tecidos e produtos.</p>
+   <p class="maqr" data-se="industrial" hidden><b>Foi feito para vocês.</b> A aula, a apostila de 40 páginas e as duas tabelas seguem a rotina da lavanderia de hotel, com lavadora, secadora e calandra.</p>
+  </div>
+ </section>
  <section>
   <div class="como">
    <div class="vid"><video id="vsl" controls playsinline preload="none" poster="../video/treinamento-hotel.jpg"><source src="../video/treinamento-hotel.mp4" type="video/mp4"></video></div>
@@ -123,7 +144,7 @@ if(!/[?&]teste=1/.test(location.search)){fbq('init','1608967560405738');fbq('tra
     <h2 style="font-size:clamp(25px,4.6vw,38px);line-height:1.1;margin:0 0 18px">Lavar de novo com mais produto quase nunca resolve</h2>
     <ul class="dor">
      <li><b>A mancha do hóspede volta para a rouparia</b>Protetor solar, maquiagem, sangue. A equipe aumenta o cloro e a marca aparece ainda mais.</li>
-     <li><b>A pilha de peça parada só cresce</b>O lençol está inteiro, mas não dá mais para colocar na cama de um hóspede.</li>
+     <li><b>A pilha de peça parada só cresce</b>Vocês compram lençol novo, e o antigo está inteiro, parado na rouparia.</li>
      <li><b>Cada turno lava de um jeito</b>Um põe mais produto, o outro encurta o molho, e o resultado muda de um dia para o outro.</li>
     </ul>
     <a class="btn pri meio" data-lugar="video" href="#oferta">Quero o treinamento</a>
@@ -187,23 +208,22 @@ if(!/[?&]teste=1/.test(location.search)){fbq('init','1608967560405738');fbq('tra
 
  <section>
   <h2>Perguntas frequentes</h2>
-  <details><summary>Serve para a minha máquina industrial?</summary><p>Sim. A aula ensina a tratar a mancha pelo tipo de produto e pela ordem, e a apostila foi escrita para lavanderia de hotel, com lavadora, secadora e calandra. A dose final segue o rótulo do seu produto e o ajuste da sua lavanderia.</p></details>
+  <details><summary>Lavo em máquina industrial. Serve?</summary><p>Sim. A aula ensina a tratar a mancha pelo tipo de produto e pela ordem, e a apostila foi escrita para lavanderia de hotel, com lavadora, secadora e calandra. A dose final segue o rótulo do seu produto e o ajuste da sua lavanderia.</p></details>
   <details><summary>Posso assistir com a equipe?</summary><p>Pode. Reúna quem lava e assistam juntos. A apostila e as tabelas ficam na lavanderia para consulta.</p></details>
   <details><summary>Toda mancha sai?</summary><p>Não. Algumas peças não voltam. O treinamento mostra como descobrir o que é, o que tentar antes de descartar e o que não fazer para a mancha não piorar.</p></details>
   <details><summary>Vou ter que trocar de fornecedor?</summary><p>Não. Você aprende o princípio ativo que resolve cada mancha e pede isso ao fornecedor que já tem, de qualquer marca.</p></details>
   <details><summary>Como recebo o acesso?</summary><p>A Greenn envia o acesso para o seu e-mail logo depois que o pagamento é confirmado. No pagamento, o produto aparece com o nome Aula Tratamento de Manchas. O acesso vale por 1 ano. Se quiser para sempre, marque o acesso vitalício no pagamento, por mais R$ 47.</p></details>
   <details><summary>E se eu não gostar?</summary><p>Você tem 7 dias de garantia. Pede o reembolso pela própria Greenn e recebe o valor de volta.</p></details>
   <details><summary>Quero o Ivan montando o processo do meu hotel</summary><p>Para isso existe a mentoria com o Ivan: reuniões individuais para olhar o processo de lavagem do seu hotel com você. Fale com a Bia, da equipe Spuma Academy: <a id="waFaq" href="https://wa.me/5571991807051" style="color:var(--or)">quero saber da mentoria</a>. Ela entende a sua operação e marca uma conversa com o Ivan.</p></details>
-  <details><summary>Lavo em máquina doméstica</summary><p>Tem um treinamento só para isso: <a href="../treinamento-airbnb/" style="color:var(--or)">Enxoval sem Mancha no Airbnb</a>.</p></details>
+  <details><summary>Lavo em máquina de casa. Serve?</summary><p>Serve. Descobrir a mancha, escolher o produto e seguir a ordem é igual nas duas máquinas, e as tabelas de manchas e de tecidos ficam na parede. A apostila foi escrita para máquina industrial: aproveite os capítulos de manchas, tecidos e produtos. A dose segue o rótulo do produto e o tamanho da sua máquina.</p></details>
  </section>
 
  <section id="oferta">
   <h2>Compare com o preço da última pilha que saiu de uso</h2>
   <p class="sub">Escolha como quer começar. Nas duas opções, o acesso vale por 1&nbsp;ano, sem mensalidade.</p>
   <div class="ofertas">
-   <div class="of hi">
-    <span class="tag">Comece por aqui</span>
-    <p class="k">Para treinar a equipe</p>
+   <div class="of">
+    <p class="k">Para começar</p>
     <h3>Enxoval sem Mancha no Hotel</h3>
     <div class="pr">12x de R$ 9,97</div>
     <p class="vista">ou R$ 97 à vista<small>No cartão em 12x, com juros. Total: R$ 119,64.</small></p>
@@ -215,13 +235,15 @@ if(!/[?&]teste=1/.test(location.search)){fbq('init','1608967560405738');fbq('tra
      <li><b>1 ano de acesso</b></li>
      <li><b>7 dias de garantia</b></li>
     </ul>
-    <a class="btn pri" data-plano="97" data-lugar="oferta" href="#oferta">Quero o treinamento</a>
+    <a class="btn sec b97" data-plano="97" data-lugar="oferta" href="#oferta">Quero o treinamento</a>
    </div>
-   <div class="of">
+   <div class="of hi">
+    <span class="tag">Melhor opção</span>
     <p class="k">Para dominar o assunto</p>
     <h3>Curso Método Spuma PRO</h3>
     <div class="pr">12x de R$ 29,90</div>
     <p class="vista">ou R$ 290,83 à vista<small>No cartão em 12x, com juros. Total: R$ 358,80.</small></p>
+    <p class="mais">O tratamento de cada mancha, por R$&nbsp;19,93 a mais na parcela.</p>
     <ul>
      <li><b>Treinamento completo</b>, mancha por mancha</li>
      <li><b>Biblioteca de Manchas</b> para consultar</li>
@@ -229,7 +251,7 @@ if(!/[?&]teste=1/.test(location.search)){fbq('init','1608967560405738');fbq('tra
      <li><b>12 meses de acesso</b></li>
      <li><b>7 dias de garantia</b></li>
     </ul>
-    <a class="btn sec b97" data-plano="290" data-lugar="oferta" href="#oferta">Quero o curso completo</a>
+    <a class="btn pri" data-plano="290" data-lugar="oferta" href="#oferta">Quero o curso completo</a>
    </div>
   </div>
   <p class="extra">Se quiser, no pagamento você marca o acesso vitalício e uma reunião individual com o Ivan sobre a sua lavanderia por mais R$ 97.</p>
@@ -246,8 +268,8 @@ if(!/[?&]teste=1/.test(location.search)){fbq('init','1608967560405738');fbq('tra
  <form method="dialog"><button class="fechar" aria-label="Fechar">×</button></form>
  <h2 id="escT">Qual você quer?</h2>
  <div role="radiogroup" aria-labelledby="escT">
-  <label class="op comp"><input type="radio" name="pl" value="97" checked><span class="bola"></span><span class="tx"><em>Comece por aqui</em><b>Enxoval sem Mancha no Hotel</b><span>Aula de 3 horas, apostila e as duas tabelas</span><strong>12x de R$&nbsp;9,97</strong><small>ou R$ 97 à vista. Em 12x, com juros: R$&nbsp;119,64.</small></span></label>
-  <label class="op"><input type="radio" name="pl" value="290"><span class="bola"></span><span class="tx"><b>Curso Método Spuma PRO</b><span>Mancha por mancha, com certificado</span><strong>12x de R$&nbsp;29,90</strong><small>ou R$ 290,83 à vista. Em 12x, com juros: R$&nbsp;358,80.</small></span></label>
+  <label class="op"><input type="radio" name="pl" value="97" checked><span class="bola"></span><span class="tx"><b>Enxoval sem Mancha no Hotel</b><span>Aula de 3 horas, apostila e as duas tabelas</span><strong>12x de R$&nbsp;9,97</strong><small>ou R$ 97 à vista. Em 12x, com juros: R$&nbsp;119,64.</small></span></label>
+  <label class="op comp"><input type="radio" name="pl" value="290"><span class="bola"></span><span class="tx"><em>Melhor opção</em><b>Curso Método Spuma PRO</b><span>Mancha por mancha, com certificado</span><strong>12x de R$&nbsp;29,90</strong><small>ou R$ 290,83 à vista. Em 12x, com juros: R$&nbsp;358,80.</small></span></label>
  </div>
  <a class="btn pri" id="ir" data-lugar="escolha" href="#oferta">Quero o treinamento</a>
  <p class="esc-n">1 ano de acesso e 7 dias de garantia nas duas opções.</p>
@@ -273,8 +295,22 @@ if(!/[?&]teste=1/.test(location.search)){fbq('init','1608967560405738');fbq('tra
           290:{url:'https://payfast.greenn.com.br/187311/offer/Fqoagd?ch_id=145633&b_id_1=200573&b_offer_1=XbL60I&b_id_2=199751&b_offer_2=MuByed',nome:'Curso Método Spuma PRO',valor:290.83,id:'curso_pro'}};
   [].slice.call(document.querySelectorAll('[data-plano]')).forEach(function(a){
     var p=PL[+a.getAttribute('data-plano')]; a.href=S.utm(p.url);
-    a.addEventListener('click',function(){ S.px('track','InitiateCheckout',{value:p.valor,currency:'BRL',content_name:p.nome,content_ids:[p.id],origem:P}); });
+    a.addEventListener('click',function(){
+      a.href=S.utm(p.url+'&src=hotel'+(maq?'-'+maq:''));
+      /* o /passo-2/ (depois da compra) usa isto para falar com quem veio do hotel */
+      try{ localStorage.setItem('spuma_origem',JSON.stringify({f:'hotel',maq:maq,t:Date.now()})); }catch(e){}
+      S.px('track','InitiateCheckout',{value:p.valor,currency:'BRL',content_name:p.nome,content_ids:[p.id],origem:P}); });
   });
+  /* máquina de casa ou industrial: botão, ou ?maquina=casa|industrial no link do anúncio */
+  var maq='', mb=[].slice.call(document.querySelectorAll('[data-maq]'));
+  function maquina(m,clicou){
+    if(m!=='casa'&&m!=='industrial') return; maq=m;
+    mb.forEach(function(b){ b.setAttribute('aria-pressed',b.getAttribute('data-maq')===m?'true':'false'); });
+    [].slice.call(document.querySelectorAll('[data-se]')).forEach(function(x){ x.hidden=x.getAttribute('data-se')!==m; });
+    if(clicou) S.px('trackCustom','EscolheuMaquina',{pagina:P,maquina:m});
+  }
+  mb.forEach(function(b){ b.addEventListener('click',function(){ maquina(b.getAttribute('data-maq'),true); }); });
+  maquina(S.qs.get('maquina'));
   /* escolha entre as duas ofertas: abre em qualquer "Quero o treinamento" fora dos cartões */
   var dlg=document.getElementById('escolha'), ir=document.getElementById('ir');
   var rs=[].slice.call(dlg.querySelectorAll('input'));

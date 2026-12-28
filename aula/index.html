@@ -185,6 +185,7 @@ footer img{height:28px;margin-bottom:10px}
 body.quiz:not(.liberado) .h-rest, body.quiz:not(.liberado) section.band:not(:first-of-type), body.quiz:not(.liberado) .sticky, body.quiz:not(.liberado) footer{display:none!important}
 body.quiz .h-video{order:-1}
 @media (prefers-reduced-motion:reduce){*{transition:none!important;scroll-behavior:auto!important}}
+.duas2{display:grid;grid-template-columns:1fr 1fr;gap:18px;align-items:start}.duas2 .offer{margin:0;max-width:none}.duas2 .price .big{font-size:clamp(38px,6vw,54px)}@media (max-width:820px){.duas2{grid-template-columns:1fr}}
 </style>
 
 <script>!function(i,n){i._plt=i._plt||(n&&n.timeOrigin?n.timeOrigin+n.now():Date.now())}(window,performance);</script>
@@ -382,6 +383,7 @@ body.quiz .h-video{order:-1}
 <!-- 8. OFERTA -->
 <section class="band alt" id="oferta">
  <div class="wrap">
+  <div class="duas2">
   <div class="offer">
    <span class="eyebrow">Acesso imediato</span>
    <h2 style="font-size:clamp(24px,3.6vw,32px)">Aula de Tratamento de Manchas</h2>
@@ -402,6 +404,24 @@ body.quiz .h-video{order:-1}
    </div>
    <a class="btn" href="https://payfast.greenn.com.br/199767?ch_id=145632&b_id_1=200573&b_offer_1=wwQrfS&b_id_2=199751&b_offer_2=MuByed" target="_blank" rel="noopener" style="width:100%">Quero acesso por R$ 97</a>
    <div class="badges"><span>🔒 Compra segura</span><span>Garantia de 7 dias</span><span>Acesso imediato</span></div>
+  </div>
+  <div class="offer" style="border:2px solid var(--lar)">
+   <span class="eyebrow">Melhor opção</span>
+   <h2 style="font-size:clamp(24px,3.6vw,32px)">Curso Método Spuma PRO</h2>
+   <div class="stack">
+    <div>Treinamento completo, mancha por mancha</div>
+    <div>Biblioteca de Manchas para consultar quando a peça chegar</div>
+    <div>Curso Conceitos Básicos de Lavanderia</div>
+    <div>12 meses de acesso e certificado</div>
+    <div>7 dias de garantia</div>
+   </div>
+   <div class="price">
+    <small>O curso inteiro por</small>
+    <div class="big g">12x R$ 29,90</div>
+    <div class="alt">ou R$ 290,83 à vista</div>
+   </div>
+   <a class="btn buypro" href="https://payfast.greenn.com.br/187311/offer/Fqoagd?ch_id=145633&b_id_1=200573&b_offer_1=XbL60I&b_id_2=199751&b_offer_2=MuByed" target="_blank" rel="noopener" style="width:100%">Quero o curso completo</a>
+  </div>
   </div>
  </div>
 </section>
@@ -487,7 +507,8 @@ body.quiz .h-video{order:-1}
     if(!u.searchParams.get('src')&&qs.get('utm_content'))u.searchParams.set('src',qs.get('utm_content'));
     if(!u.searchParams.get('sck'))u.searchParams.set('sck','pag-aula97');
     a.href=u.toString();
-    a.addEventListener('click',function(){if(window.fbq)fbq('track','InitiateCheckout',{content_name:'Aula Manchas R$97',value:97,currency:'BRL'});});
+    var pro=a.classList.contains('buypro');
+    a.addEventListener('click',function(){try{localStorage.removeItem('spuma_origem');}catch(e){} if(window.fbq)fbq('track','InitiateCheckout',{content_name:pro?'Metodo Spuma PRO':'Aula Manchas R$97',value:pro?290.83:97,currency:'BRL'});});
   });
 })();
 </script>
