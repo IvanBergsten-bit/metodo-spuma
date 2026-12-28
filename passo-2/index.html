@@ -219,16 +219,16 @@ footer img{height:28px;margin-bottom:10px}
   <div class="ok" role="status"><svg viewBox="0 0 24 24" fill="none" stroke="#3fd69a" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="10"/><path d="M7.5 12.5l3 3 6-6.5"/></svg>
    <div><b id="t-ok">Recebemos o seu pedido da aula.</b><p>O acesso chega no seu e-mail assim que o pagamento for confirmado.</p></div></div>
   <span class="eyebrow" id="t-olho">Condição de aluno da aula</span>
-  <h1>Agora leve o treinamento completo, <span class="g">mancha por mancha</span></h1>
+  <h1 id="t-h1">Agora leve o treinamento completo, <span class="g">mancha por mancha</span></h1>
   <p class="lead" id="t-lead">A aula ensina a decidir entre oxidar e reduzir. O curso Método Spuma PRO mostra o tratamento de cada mancha, para você consultar no dia a dia da lavanderia.</p>
  </div>
 </section>
 <section class="band alt">
  <div class="wrap">
   <div class="offer">
-   <h2 style="font-size:28px">Curso Método Spuma PRO</h2>
-   <div class="stack"><div>Treinamento completo de tratamento de manchas</div><div>Biblioteca de Manchas para consultar quando a peça chegar</div><div>Curso Conceitos Básicos de Lavanderia</div><div>12 meses de acesso e certificado</div><div>Garantia dupla: 7 dias incondicional e 30 dias de resultado</div></div>
-   <div class="price"><p class="de">Na página do curso: <s>R$ 290,83</s></p><div class="big g">12x R$ 20,25</div><div class="alt">ou R$ 197 à vista</div></div>
+   <h2 id="t-prod" style="font-size:28px">Curso Método Spuma PRO</h2>
+   <div class="stack" id="t-lista"><div>Treinamento completo de tratamento de manchas</div><div>Biblioteca de Manchas para consultar quando a peça chegar</div><div>Curso Conceitos Básicos de Lavanderia</div><div>12 meses de acesso e certificado</div><div>Garantia dupla: 7 dias incondicional e 30 dias de resultado</div></div>
+   <div class="price"><p class="de" id="t-de">Na página do curso: <s>R$ 290,83</s></p><div class="big g" id="t-parc">12x R$ 20,25</div><div class="alt" id="t-vista">ou R$ 197 à vista</div></div>
    <a class="btn cta" id="cta" href="https://payfast.greenn.com.br/187311/offer/Omg7Tg?ch_id=145633&b_id_1=200573&b_offer_1=EsvUzz&b_id_2=199751&b_offer_2=MuByed" data-upsell-loading style="width:100%">Sim, quero o curso completo</a>
    <p class="lead" id="nota" style="font-size:14.5px">Cartão, Pix ou boleto.</p>
    <a class="lk" id="outro" href="https://payfast.greenn.com.br/187311/offer/Omg7Tg?ch_id=145633&b_id_1=200573&b_offer_1=EsvUzz&b_id_2=199751&b_offer_2=MuByed" hidden>Prefiro pagar com Pix ou outro cartão</a>
@@ -236,14 +236,14 @@ footer img{height:28px;margin-bottom:10px}
   </div>
   <div class="cmp">
    <div class="c"><h3 id="t-c1">A aula que você comprou</h3><p id="t-c1p">3 horas gravadas: diagnóstico, oxidantes e redutores e o fluxo de decisão.</p></div>
-   <div class="c m"><h3>O curso completo</h3><p>O treinamento inteiro, com a Biblioteca de Manchas, o curso básico de lavanderia e o certificado para quem conclui.</p></div>
+   <div class="c m"><h3 id="t-c2">O curso completo</h3><p id="t-c2p">O treinamento inteiro, com a Biblioteca de Manchas, o curso básico de lavanderia e o certificado para quem conclui.</p></div>
   </div>
  </div>
 </section>
 <section class="band">
  <div class="wrap">
   <div class="guar"><div class="seal"><b>7</b>DIAS DE<br>GARANTIA</div>
-   <div style="display:flex;flex-direction:column;gap:10px"><h2 style="text-align:left">Você testa sem risco</h2><p>Achou que o curso não é para você? Peça em até 7 dias e devolvemos todo o dinheiro. E se você aplicar o método como ensinado e não funcionar, mostre o que fez em até 30 dias e devolvemos também.</p></div></div>
+   <div style="display:flex;flex-direction:column;gap:10px"><h2 style="text-align:left">Você testa sem risco</h2><p id="t-gar">Achou que o curso não é para você? Peça em até 7 dias e devolvemos todo o dinheiro. E se você aplicar o método como ensinado e não funcionar, mostre o que fez em até 30 dias e devolvemos também.</p></div></div>
  </div>
 </section>
 </main>
@@ -275,7 +275,7 @@ footer img{height:28px;margin-bottom:10px}
 <script>
 /* Compra em um clique da Greenn (upsell 9019). Quem chega sem a sessão da compra vai para o pagamento normal. */
 (function(){
-  var q=new URLSearchParams(location.search), cta=document.getElementById('cta'), rot=cta.textContent;
+  var q=new URLSearchParams(location.search), cta=document.getElementById('cta'), rot=cta.textContent, valor=197, nome='Metodo Spuma PRO - aluno da aula';
   if(q.get('token')){
     var u=new URL('https://payfast.greenn.com.br/one-click/9019');
     ['token','s_id','ch_id'].forEach(function(p){if(q.get(p))u.searchParams.set(p,q.get(p));});
@@ -284,7 +284,7 @@ footer img{height:28px;margin-bottom:10px}
     document.getElementById('outro').hidden=false;
   }
   function solta(){cta.textContent=rot;cta.removeAttribute('aria-busy');cta.style.opacity='';cta.style.pointerEvents='';}
-  function marca(){if(window.fbq)fbq('track','InitiateCheckout',{content_name:'Metodo Spuma PRO - aluno da aula',value:197,currency:'BRL'});}
+  function marca(){if(window.fbq)fbq('track','InitiateCheckout',{content_name:nome,value:valor,currency:'BRL'});}
   cta.addEventListener('click',function(e){
     if(cta.getAttribute('aria-busy')==='true'){e.preventDefault();return;}
     marca();cta.setAttribute('aria-busy','true');cta.textContent='Abrindo...';cta.style.opacity='.7';cta.style.pointerEvents='none';setTimeout(solta,10000);
@@ -292,12 +292,13 @@ footer img{height:28px;margin-bottom:10px}
   document.getElementById('outro').addEventListener('click',marca);
   window.addEventListener('pageshow',function(e){if(e.persisted)solta();});
   /* de onde veio: a página do hotel grava spuma_origem no clique de compra; o Airbnb chega com ?menor=airbnb */
-  var de='aula', maq='', id=function(x){return document.getElementById(x);};
-  try{var o=JSON.parse(localStorage.getItem('spuma_origem')||'null');if(o&&o.f==='hotel'&&Date.now()-o.t<3*864e5){de='hotel';maq=o.maq||'';}}catch(e){}
+  var de='aula', maq='', painel=false, id=function(x){return document.getElementById(x);};
+  try{var o=JSON.parse(localStorage.getItem('spuma_origem')||'null');if(o&&o.f==='hotel'&&Date.now()-o.t<3*864e5){de='hotel';maq=o.maq||'';painel=o.p==='painel_hotel';}}catch(e){}
   if(q.get('de')==='hotel')de='hotel';
   if(q.get('menor')==='airbnb'){de='airbnb';id('ctaM').href='https://payfast.greenn.com.br/200573/offer/4cO96l?ch_id=139468';}
   if(q.get('menor')==='curso'){de='curso';id('ctaM').href='https://payfast.greenn.com.br/200573/offer/EsvUzz?ch_id=139468';}
-  if(q.get('menor')==='plataforma'){de='plataforma';id('ctaM').href='https://payfast.greenn.com.br/200573/offer/5BCoiH?ch_id=139468';}
+  var ph=q.get('menor')==='plataforma'&&painel; /* recusou a reunião depois de comprar o painel de hotel */
+  if(q.get('menor')==='plataforma'){de='plataforma';id('ctaM').href='https://payfast.greenn.com.br/200573/offer/'+(ph?'PUW12z':'5BCoiH')+'?ch_id=139468';}
   if(de==='curso'||de==='plataforma'){
     id('t-m').textContent=de==='curso'?'o seu curso':'a sua plataforma';
     id('t-fim').textContent=de==='curso'?'Tudo certo com o seu curso':'Tudo certo com a sua plataforma';
@@ -309,12 +310,25 @@ footer img{height:28px;margin-bottom:10px}
   if(de==='hotel'){
     id('t-ok').textContent='Recebemos o seu pedido do treinamento.';
     id('t-olho').textContent='Condição para quem comprou o treinamento';
-    id('t-lead').textContent='O treinamento ensina a sua equipe a decidir entre oxidar e reduzir. O curso Método Spuma PRO mostra o tratamento de cada mancha, para consultar no dia a dia da lavanderia do hotel.';
+    id('t-h1').innerHTML='Agora leve o painel completo, <span class="g">com todos os cursos</span>';
+    id('t-lead').textContent='O treinamento ensina a sua equipe a decidir entre oxidar e reduzir. O painel de hotel e pousada traz os outros cursos, na ordem certa para a sua máquina. Você paga só a diferença.';
+    id('t-prod').textContent='Painel Hotel e Pousada: acesso completo';
+    id('t-lista').innerHTML='<div>Tratamento de Manchas Intensivo, mancha por mancha</div><div>Químicos na Prática e Como Montar um Processo de Lavagem</div><div>Tratamento de Água e Tecidos</div><div>Caminho para máquina industrial e para máquina de casa (8 aulas escritas)</div><div>1 ano de acesso e 7 dias de garantia</div>';
+    id('t-de').innerHTML='Na página: <s>R$ 290,83</s>';id('t-parc').textContent='12x R$ 19,93';id('t-vista').textContent='ou R$ 193,83 à vista';
+    id('t-c2').textContent='O painel completo';id('t-c2p').textContent='Todos os cursos de hotel e pousada, além de tudo o que você já comprou.';
+    id('t-gar').textContent='Achou que o painel não é para você? Peça em até 7 dias e devolvemos todo o dinheiro.';
+    cta.href='https://payfast.greenn.com.br/218584/offer/GSfln1?ch_id=139468&b_id_1=200573&b_offer_1=PUW12z&b_id_2=199751&b_offer_2=MuByed&src=hotel-upgrade';
+    cta.textContent=rot='Sim, quero o painel completo';
+    id('nota').textContent='Cartão, Pix ou boleto.';id('outro').hidden=true;valor=193.83;nome='Painel Hotel e Pousada - upgrade';
     id('t-c1').textContent='O treinamento que você comprou';
     id('t-c1p').textContent='A aula de 3 horas, a apostila da lavanderia de hotel e as tabelas de manchas e de tecidos.';
     id('nao').textContent='Não, quero ficar só com o treinamento';
     id('mentoria').hidden=maq==='casa';
     id('wa').href='https://wa.me/5571991807051?text='+encodeURIComponent('Oi, Bia! Comprei o treinamento Enxoval sem Mancha no Hotel e quero saber da mentoria para o meu hotel.');
+  }
+  if(ph){
+    id('t-m').textContent='o seu painel';id('t-fim').textContent='Tudo certo com o seu painel';id('mentoria').hidden=maq==='casa';
+    id('wa').href='https://wa.me/5571991807051?text='+encodeURIComponent('Oi, Bia! Comprei o painel de hotel e pousada e quero saber da mentoria para o meu hotel.');
   }
   id('ctaM').addEventListener('click',function(){if(window.fbq)fbq('track','InitiateCheckout',{content_name:'Acesso vitalicio - '+de,value:47,currency:'BRL'});});
   function mostra(n){['oferta','menor','fim'].forEach(function(x){id(x).hidden=x!==n;});scrollTo(0,0);}
