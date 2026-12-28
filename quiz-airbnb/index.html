@@ -326,10 +326,10 @@ if(!/[?&]teste=1/.test(location.search)){fbq('init','1608967560405738');fbq('tra
       utm_source:qs.get('utm_source'),utm_medium:qs.get('utm_medium'),utm_campaign:qs.get('utm_campaign'),utm_content:qs.get('utm_content'),utm_term:qs.get('utm_term'),fbclid:qs.get('fbclid'),
       pagina:'/quiz-airbnb/'};
     if(!TESTE) try{ fetch(SB,{method:'POST',headers:{'apikey':KEY,'Authorization':'Bearer '+KEY,'Content-Type':'application/json','Prefer':'return=minimal'},body:JSON.stringify(dados),keepalive:true}); }catch(x){}
-    var info={content_name:'Quiz Airbnb, Pousada e Hotel',quiz:'airbnb',perfil:pf,maquina:R.maquina,porte:R.unidades,qualificado:qual?'sim':'nao',value:qual?100:10,currency:'BRL'};
-    /* Regra deste funil: Lead para todo quiz concluído; LeadQualificado para industrial dono/gerente e doméstica com 6+ */
-    S.px('track','CompleteRegistration',info); /* 28/12: Lead fica só para o aprovado da lavanderia industrial e do hotel */
-    if(qual) S.px('trackCustom','LeadQualificado',info);
+    var info={content_name:'Quiz Airbnb, Pousada e Hotel',quiz:'airbnb',perfil:pf,maquina:R.maquina,porte:R.unidades,qualificado:qual?'sim':'nao',setor:pf==='industrial'?'hotel_maquina_industrial':'airbnb_hotel_domestica',value:qual?100:10,currency:'BRL'};
+    /* 28/12: Lead e LeadQualificado são só do aprovado para a mentoria. Aqui: CompleteRegistration para todos, HospedagemQualificada para industrial dono/gerente e doméstica com 6+ */
+    S.px('track','CompleteRegistration',info);
+    if(qual) S.px('trackCustom','HospedagemQualificada',info);
     S.px('trackCustom','QuizAirbnbConcluido',info);
     show(i+1);
     var li=[].slice.call(document.querySelectorAll('#checks li')), k=0;

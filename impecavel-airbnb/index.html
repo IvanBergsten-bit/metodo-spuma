@@ -169,8 +169,8 @@ if(!/[?&]teste=1/.test(location.search)){fbq('init','1608967560405738');fbq('tra
     var dados={nome:nome,whatsapp:ph,segmento:'Airbnb, pousada ou hotel',tipo_lavanderia:'Máquina doméstica',porte:q,qualificado:qual,nivel:qual?'airbnb_6mais':'airbnb',
       respostas:{imoveis_quartos:q,maquina:'Doméstica'},utm_source:qs.get('utm_source'),utm_medium:qs.get('utm_medium'),utm_campaign:qs.get('utm_campaign'),utm_content:qs.get('utm_content'),utm_term:qs.get('utm_term'),fbclid:qs.get('fbclid'),pagina:'/impecavel-airbnb/'};
     if(!S.TESTE) try{ fetch(SB,{method:'POST',headers:{'apikey':KEY,'Authorization':'Bearer '+KEY,'Content-Type':'application/json','Prefer':'return=minimal'},body:JSON.stringify(dados),keepalive:true}); }catch(x){}
-    var info={content_name:'Apostila Impecável Airbnb',origem:'impecavel-airbnb',porte:q};
-    S.px('track','CompleteRegistration',info); S.px('trackCustom','ApostilaAirbnb',info); if(qual) S.px('trackCustom','LeadQualificado',info);
+    var info={content_name:'Apostila Impecável Airbnb',origem:'impecavel-airbnb',setor:'airbnb_hotel_domestica',porte:q};
+    S.px('track','CompleteRegistration',info); S.px('trackCustom','ApostilaAirbnb',info); if(qual) S.px('trackCustom','HospedagemQualificada',info);
     var a=document.createElement('a'); a.href=S.APOSTILA; a.download='Impecavel_Airbnb_Pousada_Hotel_Spuma_Academy.pdf'; document.body.appendChild(a); a.click(); a.remove();
     feito=true; mod.hidden=true; b.textContent='Baixar de novo';
     var t=document.getElementById('toast'); t.classList.add('on'); setTimeout(function(){ t.classList.remove('on'); },6000);

@@ -314,8 +314,8 @@ p{margin:0}
        LeadQualificado para A e B e LeadNivelA para o lead perfeito. Os parâmetros ficam disponíveis para conversões personalizadas. */
     var VAL={A:150,B:80,C:15};
     var info={content_name:'Diagnostico Manchas',content_category:R.segmento,segmento:R.segmento,tipo_lavanderia:R.tipo_lavanderia||'',maquinas:R.maquinas||'',porte:R.porte,cargo:R.cargo,mancha:R.mancha,urgencia:R.urgencia,pontos:P,nivel:nivel,qualificado:qual?'sim':'nao',value:VAL[nivel],currency:'BRL'};
-    px('track','Lead',info);
-    if(qual) px('trackCustom','LeadQualificado',info);
+    px('track','CompleteRegistration',info); /* 28/12: Lead é só do aprovado para a mentoria */
+    if(qual) px('trackCustom','DiagnosticoQualificado',info);
     if(nivel==='A') px('trackCustom','LeadNivelA',info);
     try{ sessionStorage.setItem('spuma_diag',JSON.stringify({nome:nome,seg:R.segmento,mancha:R.mancha,nivel:nivel})); }catch(x){}
     show(i+1); analisar(nome);

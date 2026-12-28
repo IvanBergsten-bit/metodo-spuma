@@ -527,6 +527,7 @@ ul.lista{margin:0;padding-left:20px;display:flex;flex-direction:column;gap:6px}
     var VAL={dono_qualificado:300,gestor_industrial:60,distribuidor:40,lavanderia:15,outro:5};
     var info={content_name:'Quiz Mentoria',quiz:'mentoria',perfil:pf,qualificado:qual?'sim':'nao',value:VAL[pf],currency:'BRL'};
     if(R.tipo){ info.tipo_lavanderia=R.tipo_lav||R.tipo; info.kg_dia=R.kg_dia; info.maquinas=R.maquinas; info.publico=R.atende; }
+    info.setor=pf==='distribuidor'?'distribuidor':R.quem_e==='Hotel ou hospital'?'hotel_hospital':R.tipo==='Industrial'?'lavanderia_industrial':'lavanderia_outra';
     /* Regra dos cursos (Kiwify): evento Lead só para o lead qualificado; os demais ficam em eventos próprios */
     px('trackCustom','QuizConcluido',info);
     if(qual){ px('track','Lead',info,{eventID:EVID}); px('trackCustom','LeadQualificado',info); }
