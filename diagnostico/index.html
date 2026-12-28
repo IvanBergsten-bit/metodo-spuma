@@ -312,7 +312,6 @@ p{margin:0}
     try{ fetch(SB,{method:'POST',headers:{'apikey':KEY,'Authorization':'Bearer '+KEY,'Content-Type':'application/json','Prefer':'return=minimal'},body:JSON.stringify(dados),keepalive:true}); }catch(x){}
     /* Meta: correspondência avançada (o pixel faz o hash), Lead com valor por nível (para otimizar por valor),
        LeadQualificado para A e B e LeadNivelA para o lead perfeito. Os parâmetros ficam disponíveis para conversões personalizadas. */
-    px('init','1608967560405738',{ph:ph,fn:nome.toLowerCase().split(' ')[0],country:'br'});
     var VAL={A:150,B:80,C:15};
     var info={content_name:'Diagnostico Manchas',content_category:R.segmento,segmento:R.segmento,tipo_lavanderia:R.tipo_lavanderia||'',maquinas:R.maquinas||'',porte:R.porte,cargo:R.cargo,mancha:R.mancha,urgencia:R.urgencia,pontos:P,nivel:nivel,qualificado:qual?'sim':'nao',value:VAL[nivel],currency:'BRL'};
     px('track','Lead',info);

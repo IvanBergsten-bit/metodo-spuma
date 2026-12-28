@@ -390,6 +390,7 @@ ul.lista{margin:0;padding-left:20px;display:flex;flex-direction:column;gap:6px}
    <div class="field" style="margin-top:12px"><label for="cidade">Cidade e estado</label><input id="cidade" autocomplete="address-level2" placeholder="Ex.: Campinas - SP" maxlength="60" required></div>
    <p class="err" id="err" role="alert"></p>
    <button class="btn" type="submit">Ver meu diagnóstico</button>
+   <p class="note"><a href="../privacidade.html" target="_blank" rel="noopener" style="color:inherit">Como usamos os seus dados</a></p>
   </form>
  </section>
 
@@ -513,18 +514,21 @@ ul.lista{margin:0;padding-left:20px;display:flex;flex-direction:column;gap:6px}
     err.textContent='';
     var ph=w.length<=11?'55'+w:w, pf=perfil(), qual=pf==='dono_qualificado';
     var kg=KG[R.kg_dia]||0, rl=RL[R.relave]||0, perda=kg*rl*2*26;
-    R.cidade=cid; R.prejuizo_mes=Math.round(perda); R.perfil=pf; R.teste=TESTE;
+    var EVID='quiz-'+(window.crypto&&crypto.randomUUID?crypto.randomUUID():Date.now()+'-'+Math.random().toString(16).slice(2)); /* 28/12: o mesmo código vai no evento da Meta e na tabela, para um segundo envio do mesmo evento não contar em dobro */
+    R.cidade=cid; R.prejuizo_mes=Math.round(perda); R.perfil=pf; R.teste=TESTE; R.evento_id=EVID;
     var dados={nome:nome,whatsapp:ph,segmento:R.quem_e,tipo_lavanderia:R.tipo_lav||R.tipo_dist||R.tipo_abrir||null,maquinas:R.maquinas||null,cargo:R.quem_e,porte:R.kg_dia||R.clientes_lav||null,
       urgencia:R.quando||R.quando_abrir||null,qualificado:qual,nivel:pf,pontos:Math.round(perda),respostas:R,
       utm_source:qs.get('utm_source'),utm_medium:qs.get('utm_medium'),utm_campaign:qs.get('utm_campaign'),utm_content:qs.get('utm_content'),utm_term:qs.get('utm_term'),fbclid:qs.get('fbclid'),
       pagina:'/mentoria/'+(TESTE?'?teste=1':'')};
     if(!TESTE) try{ fetch(SB,{method:'POST',headers:{'apikey':KEY,'Authorization':'Bearer '+KEY,'Content-Type':'application/json','Prefer':'return=minimal'},body:JSON.stringify(dados),keepalive:true}); }catch(x){}
-    px('init','1608967560405738',{ph:ph,fn:nome.toLowerCase().split(' ')[0],country:'br'});
     var VAL={dono_qualificado:300,gestor_industrial:60,distribuidor:40,lavanderia:15,outro:5};
     var info={content_name:'Quiz Mentoria',quiz:'mentoria',perfil:pf,qualificado:qual?'sim':'nao',value:VAL[pf],currency:'BRL'};
+    if(R.tipo){ info.tipo_lavanderia=R.tipo_lav||R.tipo; info.kg_dia=R.kg_dia; info.maquinas=R.maquinas; info.publico=R.atende; }
     /* Regra dos cursos (Kiwify): evento Lead só para o lead qualificado; os demais ficam em eventos próprios */
     px('trackCustom','QuizConcluido',info);
-    if(qual){ px('track','Lead',info); px('trackCustom','LeadQualificado',info); }
+    if(qual){ px('track','Lead',info,{eventID:EVID}); px('trackCustom','LeadQualificado',info); }
+    /* 28/12: aprovado E lavanderia industrial (a que lava para outros). É o evento que ensina à Meta o cliente certo */
+    if(qual&&R.tipo==='Industrial'){ px('trackCustom','LeadIndustrial',info,{eventID:EVID+'-ind'}); }
     /* Lead ideal do Ivan: dono(a) de lavanderia industrial */
     if(R.quem_e==='Dono de lavanderia'&&R.tipo==='Industrial'){ px('trackCustom','LeadIdeal',info); }
     if(pf==='distribuidor'){ px('trackCustom','LeadDistribuidor',info); if(R.interesse==='Sim'||R.interesse==='Talvez') px('trackCustom','LeadDistribuidorQuente',info); }

@@ -195,7 +195,6 @@ if(!/[?&]teste=1/.test(location.search)){fbq('init','1608967560405738');fbq('tra
       utm_source:qs.get('utm_source'),utm_medium:qs.get('utm_medium'),utm_campaign:qs.get('utm_campaign'),utm_content:qs.get('utm_content'),utm_term:qs.get('utm_term'),fbclid:qs.get('fbclid'),
       pagina:'/impecavel-hotel/'};
     if(!TESTE) try{ fetch(SB,{method:'POST',headers:{'apikey':KEY,'Authorization':'Bearer '+KEY,'Content-Type':'application/json','Prefer':'return=minimal'},body:JSON.stringify(dados),keepalive:true}); }catch(x){}
-    S.px('init','1608967560405738',{ph:ph,fn:nome.toLowerCase().split(' ')[0],country:'br'});
     var info={content_name:'Apostila Impecável Hotel',pagina:'impecavel-hotel',maquina:maq,cargo:quem,quartos:quartos,qualificado:qual?'sim':'nao',currency:'BRL',value:qual?100:(industrial?40:10)};
     S.px('trackCustom','FormApostilaHotel',info);
     var pn=nome.split(' ')[0];

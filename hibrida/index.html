@@ -80,7 +80,7 @@ h1 span{background:linear-gradient(90deg,var(--mag),var(--lar));-webkit-backgrou
  var wa=document.getElementById('wa'); wa.href='https://wa.me/'+WA+'?text='+encodeURIComponent(msg);
  wa.addEventListener('click',function(){ px('track','Contact',info); px('trackCustom','CliqueWhatsVSL',info); });
  var cal=document.getElementById('cal'); var cu=new URL(cal.href); if(nome) cu.searchParams.set('name',(qs.get('nome')||'').trim()); cu.searchParams.set('utm_source',qs.get('utm_source')||'vsl'); cu.searchParams.set('utm_medium',qs.get('utm_medium')||'site'); cu.searchParams.set('utm_campaign',qs.get('utm_campaign')||'hibrida'); cu.searchParams.set('utm_content',(qs.get('utm_content')?qs.get('utm_content')+'_':'')+'VSL-'+V.toUpperCase()); cal.href=cu.toString();
- cal.addEventListener('click',function(){ px('track','Schedule',info); px('trackCustom','CliqueAgendaVSL',info); });
+ cal.addEventListener('click',function(){ px('trackCustom','CliqueAgendaVSL',info); /* 28/12: clicar não é marcar; Schedule só com reunião marcada de verdade */ });
  function showCta(){ if(!cta.classList.contains('on')){ cta.classList.add('on'); px('trackCustom','VSLOferta',info); } }
  if(qs.get('bt')==='1'){ showCta(); try{ if(localStorage.getItem('vsl_hib_cta')) showCta(); }catch(e){} }
  try{ if(localStorage.getItem('vsl_hib_cta')) showCta(); }catch(e){}
