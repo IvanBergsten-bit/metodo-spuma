@@ -171,7 +171,7 @@ function LandingPage() {
       <section className="section-pad band-line"><div className="page-shell grid items-center gap-12 lg:grid-cols-2">
         <div className="relative mx-auto w-full max-w-md"><div className="image-frame" /><img src={ivanUrl} alt="Ivan Bergstén" className="relative aspect-[4/5] w-full rounded-md object-cover object-top" /></div>
         <div><span className="section-kicker">Quem conduz a imersão</span><h2 className="mt-4 font-display text-5xl font-black uppercase md:text-6xl">Ivan Bergstén</h2>
-          <p className="mt-6 text-lg leading-relaxed text-ink-muted">Engenheiro mecânico, com três pós-graduações e mestrado. Consultor técnico de indústrias e lavanderias em todo o Brasil.</p>
+          <p className="mt-6 text-lg leading-relaxed text-ink-muted">Engenheiro mecânico, com três pós-graduações. Consultor técnico de indústrias e lavanderias em todo o Brasil.</p>
           <p className="mt-5 text-lg leading-relaxed text-ink-muted">Nesta imersão, Ivan monta com você o processo de lavagem da sua lavanderia: do diagnóstico do que sai da máquina até o custo de cada quilo lavado.</p>
           <div className="mt-8 flex flex-wrap gap-3">{["Método técnico", "Aplicação prática", "Decisão com critério"].map((item) => <span className="proof-pill" key={item}>{item}</span>)}</div>
           <div className="mt-8"><Cta>Quero participar da imersão</Cta></div>
