@@ -1,7 +1,7 @@
 /* Página depois da compra: conta, sem nome nem telefone, até onde cada comprador foi.
-   Eventos: chegou, video_10s, video_metade, video_fim, video_som, grupo, ficha, membros, curso, perguntas_ver, perguntas_1, perguntas_2, perguntas_3, reuniao_gratis, reuniao_paga. */
+   Eventos: chegou, video_10s, video_metade, video_fim, video_som, grupo, ficha, membros, curso, perguntas_ver, perguntas_1 a perguntas_6, perguntas_fim, apostila, reuniao_gratis, reuniao_paga. */
 (function(){
-  var qs=new URLSearchParams(location.search), p=qs.get('p'); if(!p) return;
+  var qs=new URLSearchParams(location.search), p=qs.get('p')||window.spPagina; if(!p) return;
   var T=qs.get('teste')==='1', URLB='https://hxnkkzvalxbcdjqxwrqt.supabase.co/rest/v1/pagina_eventos', KEY='sb_publishable_msyT-c2J0qNjkzo1iUUbUQ_9bCChaA4', S, feito={};
   try{ S=sessionStorage.getItem('sp_s')||(crypto.randomUUID?crypto.randomUUID():String(Date.now())+Math.random().toString(16).slice(2)); sessionStorage.setItem('sp_s',S); }catch(x){ S=String(Date.now()); }
   function conta(ev){
@@ -13,7 +13,7 @@
     var a=e.target.closest&&e.target.closest('a'); if(!a) return; var h=a.getAttribute('href')||'';
     if(h.indexOf('chat.whatsapp.com')>=0||h.indexOf('ficha-contagem-relave')>=0){
       conta(h.indexOf('chat.whatsapp.com')>=0?'grupo':'ficha');
-      /* quem volta do WhatsApp ou da ficha encontra as 3 perguntas na tela */
+      /* quem volta do WhatsApp ou da ficha encontra as 6 perguntas na tela */
       setTimeout(function(){ var b=document.querySelector('.ri'); if(b) b.scrollIntoView({block:'center'}); },700);
     }
     else if(h.indexOf('app.greenn.club')>=0) conta('membros');
