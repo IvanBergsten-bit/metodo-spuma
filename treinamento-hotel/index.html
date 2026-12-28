@@ -303,7 +303,7 @@ if(!/[?&]teste=1/.test(location.search)){fbq('init','1608967560405738');fbq('tra
       a.href=S.utm(p.url+'&src=hotel'+(maq?'-'+maq:''));
       /* o /passo-2/ (depois da compra) usa isto para falar com quem veio do hotel */
       try{ localStorage.setItem('spuma_origem',JSON.stringify({f:'hotel',p:p.id,maq:maq,t:Date.now()})); }catch(e){}
-      S.px('track','InitiateCheckout',{value:p.valor,currency:'BRL',content_name:p.nome,content_ids:[p.id],origem:P}); });
+      S.px('trackCustom','CliqueCheckout',{value:p.valor,currency:'BRL',content_name:p.nome,content_ids:[p.id],origem:P}); });
   });
   /* máquina de casa ou industrial: botão, ou ?maquina=casa|industrial no link do anúncio */
   var maq='', mb=[].slice.call(document.querySelectorAll('[data-maq]'));

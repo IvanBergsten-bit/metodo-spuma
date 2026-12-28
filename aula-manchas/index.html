@@ -335,7 +335,7 @@ footer img{height:28px;margin-bottom:10px}
     if(!u.searchParams.get('sck'))u.searchParams.set('sck','lp-texto97');
     a.href=u.toString();
     var pro=a.classList.contains('buypro');
-    a.addEventListener('click',function(){if(window.fbq)fbq('track','InitiateCheckout',{content_name:pro?'Metodo Spuma PRO':'Aula Manchas R$97',value:pro?290.83:97,currency:'BRL'});});
+    a.addEventListener('click',function(){if(window.fbq)fbq('trackCustom','CliqueCheckout',{content_name:pro?'Metodo Spuma PRO':'Aula Manchas R$97',value:pro?290.83:97,currency:'BRL'});});
   });
 })();
 </script>

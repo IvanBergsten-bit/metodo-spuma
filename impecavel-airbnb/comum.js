@@ -30,7 +30,7 @@ var SPUMA = (function(){
       a.href=pronto?utm(p.url):wa(p.msg);
       if(!pronto){ a.target='_blank'; a.rel='noopener'; }
       a.addEventListener('click',function(){
-        if(pronto) px('track','InitiateCheckout',{value:v,currency:'BRL',content_name:p.nome,content_ids:['impecavel_'+v],origem:origem});
+        if(pronto) px('trackCustom','CliqueCheckout',{value:v,currency:'BRL',content_name:p.nome,content_ids:['impecavel_'+v],origem:origem});
         else px('trackCustom','OfertaViaWhats',{value:v,currency:'BRL',content_name:p.nome,origem:origem});
       });
     });
