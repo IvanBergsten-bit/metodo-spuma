@@ -516,11 +516,14 @@ ul.lista{margin:0;padding-left:20px;display:flex;flex-direction:column;gap:6px}
     var kg=KG[R.kg_dia]||0, rl=RL[R.relave]||0, perda=kg*rl*2*26;
     var EVID='quiz-'+(window.crypto&&crypto.randomUUID?crypto.randomUUID():Date.now()+'-'+Math.random().toString(16).slice(2)); /* 28/12: o mesmo código vai no evento da Meta e na tabela, para um segundo envio do mesmo evento não contar em dobro */
     R.cidade=cid; R.prejuizo_mes=Math.round(perda); R.perfil=pf; R.teste=TESTE; R.evento_id=EVID;
+    if(qual&&!TESTE){ var ck=function(n){var m=document.cookie.match('(?:^|; )'+n+'=([^;]*)');return m?m[1]:null;}; R.meta={fbp:ck('_fbp'),fbc:ck('_fbc'),navegador:navigator.userAgent}; }
     var dados={nome:nome,whatsapp:ph,segmento:R.quem_e,tipo_lavanderia:R.tipo_lav||R.tipo_dist||R.tipo_abrir||null,maquinas:R.maquinas||null,cargo:R.quem_e,porte:R.kg_dia||R.clientes_lav||null,
       urgencia:R.quando||R.quando_abrir||null,qualificado:qual,nivel:pf,pontos:Math.round(perda),respostas:R,
       utm_source:qs.get('utm_source'),utm_medium:qs.get('utm_medium'),utm_campaign:qs.get('utm_campaign'),utm_content:qs.get('utm_content'),utm_term:qs.get('utm_term'),fbclid:qs.get('fbclid'),
       pagina:'/mentoria/'+(TESTE?'?teste=1':'')};
     if(!TESTE) try{ fetch(SB,{method:'POST',headers:{'apikey':KEY,'Authorization':'Bearer '+KEY,'Content-Type':'application/json','Prefer':'return=minimal'},body:JSON.stringify(dados),keepalive:true}); }catch(x){}
+    /* só quem foi aprovado: nome, telefone e cidade, que o código da Meta embaralha antes de sair do aparelho */
+    if(qual) px('init','1608967560405738',{ph:ph,fn:nome.toLowerCase().split(' ')[0],ct:cid.toLowerCase().split(/[-,\/]/)[0].normalize('NFD').replace(/[^a-z]/g,''),country:'br'});
     var VAL={dono_qualificado:300,gestor_industrial:60,distribuidor:40,lavanderia:15,outro:5};
     var info={content_name:'Quiz Mentoria',quiz:'mentoria',perfil:pf,qualificado:qual?'sim':'nao',value:VAL[pf],currency:'BRL'};
     if(R.tipo){ info.tipo_lavanderia=R.tipo_lav||R.tipo; info.kg_dia=R.kg_dia; info.maquinas=R.maquinas; info.publico=R.atende; }
