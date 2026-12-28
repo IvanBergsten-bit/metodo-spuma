@@ -247,7 +247,7 @@ footer img{height:28px;margin-bottom:10px}
  </div>
 </section>
 </main>
-<!-- Oferta menor para quem disse "não": acesso vitalício, R$ 47 (produto 200573). Abre direto com ?menor=airbnb -->
+<!-- Oferta menor para quem disse "não": acesso vitalício, R$ 47 (produto 200573). Abre direto com ?menor=airbnb, curso ou plataforma -->
 <main id="menor" hidden><section class="band"><div class="wrap">
  <div class="hero1" style="max-width:640px"><span class="eyebrow">Só mais uma coisa</span>
   <h1 style="font-size:clamp(28px,5vw,42px)">Fique com <span id="t-m">a sua aula</span> <span class="g">para sempre</span></h1>
@@ -296,11 +296,16 @@ footer img{height:28px;margin-bottom:10px}
   try{var o=JSON.parse(localStorage.getItem('spuma_origem')||'null');if(o&&o.f==='hotel'&&Date.now()-o.t<3*864e5){de='hotel';maq=o.maq||'';}}catch(e){}
   if(q.get('de')==='hotel')de='hotel';
   if(q.get('menor')==='airbnb'){de='airbnb';id('ctaM').href='https://payfast.greenn.com.br/200573/offer/4cO96l?ch_id=139468';}
-  if(de!=='aula'){
+  if(q.get('menor')==='curso'){de='curso';id('ctaM').href='https://payfast.greenn.com.br/200573/offer/EsvUzz?ch_id=139468';}
+  if(q.get('menor')==='plataforma'){de='plataforma';id('ctaM').href='https://payfast.greenn.com.br/200573/offer/5BCoiH?ch_id=139468';}
+  if(de==='curso'||de==='plataforma'){
+    id('t-m').textContent=de==='curso'?'o seu curso':'a sua plataforma';
+    id('t-fim').textContent=de==='curso'?'Tudo certo com o seu curso':'Tudo certo com a sua plataforma';
+  }else if(de!=='aula'){
     id('t-m').textContent='o seu treinamento';
     id('t-fim').textContent='Tudo certo com o seu treinamento';
   }
-  if(de==='airbnb')id('volta').hidden=true;
+  if(de!=='aula'&&de!=='hotel')id('volta').hidden=true;
   if(de==='hotel'){
     id('t-ok').textContent='Recebemos o seu pedido do treinamento.';
     id('t-olho').textContent='Condição para quem comprou o treinamento';
