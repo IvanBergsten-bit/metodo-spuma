@@ -2,9 +2,15 @@
 <html lang="pt-BR"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="robots" content="noindex"><title>Organize a sua lavanderia com o Ivan | Spuma Academy</title>
 <!-- Oferta depois da compra (29/12/2026): duas reuniões (219673); quem recusa vê uma reunião (219676); quem comprou a básica do Airbnb vê ainda o acesso completo (216677/9R4LNa).
-     Chega da Greenn com ?de=airbnb|hotel e c=basica|completa. Depois de comprar a reunião, a Greenn manda para ?tela=fim. Vídeo do Ivan: pôr no lugar da foto (img.foto) quando ele gravar. -->
+     Chega da Greenn com ?de=airbnb|hotel e c=basica|completa. Depois de comprar a reunião, a Greenn manda para ?tela=fim. 
+     Um clique: quem acabou de comprar chega com token, s_id e ch_id; o botão abre o one-click da Greenn (9245 duas reuniões, com o funil "Organização da lavanderia" para quem recusa; 9249 uma reunião), que mostra as parcelas e pede confirmação. Sem token, vai para o pagamento normal.
+     Telas por endereço: ?tela=menor, ?tela=tchau e ?tela=fim. Vídeo do Ivan: pôr no lugar da foto (img.foto) quando ele gravar. -->
 <link rel="icon" href="../img/logo.png">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<script>
+/* guarda a sessão da compra só nesta aba e tira do endereço, antes do pixel ler a página */
+(function(){try{var q=new URLSearchParams(location.search),m=0;['token','s_id','ch_id'].forEach(function(p){var v=q.get(p);if(v){sessionStorage.setItem('org_'+p,v);q.delete(p);m=1}});if(m){var r=q.toString();history.replaceState(null,'',location.pathname+(r?'?'+r:'')+location.hash)}}catch(e){}})();
+</script>
 <!-- Meta Pixel: só PageView e clique. A compra é marcada pela Greenn. -->
 <script>
 !function(f,b,e,v,n,t,s){if(f.fbq)return;n=f.fbq=function(){n.callMethod?n.callMethod.apply(n,arguments):n.queue.push(arguments)};if(!f._fbq)f._fbq=n;n.push=n;n.loaded=!0;n.version='2.0';n.queue=[];t=b.createElement(e);t.async=!0;t.src=v;s=b.getElementsByTagName(e)[0];s.parentNode.insertBefore(t,s)}(window,document,'script','https://connect.facebook.net/en_US/fbevents.js');
@@ -230,7 +236,8 @@ footer img{height:28px;margin-bottom:10px}
  <h2 style="font-size:27px">O que você leva, por escrito</h2><div class="stack" data-l="leva"></div>
  <div class="price"><small data-t="res"></small><div class="de12">12x de</div><div class="big g" data-t="parc"></div><div class="alt" data-t="vista"></div><small style="margin-top:6px" data-t="tot"></small></div>
  <a class="btn cta" id="sim" href="#" style="width:100%" data-t="cta"></a>
- <p class="lead" style="font-size:14.5px">Cartão, Pix ou boleto. Os produtos de lavagem são comprados à parte, por você.</p>
+ <p class="lead umc" style="font-size:14.5px" hidden>Em um clique: usa a mesma forma de pagamento da sua compra, e você confirma na próxima tela. <a class="lk" style="font-size:14.5px;padding:0" id="simO" href="#">Pagar de outro jeito</a></p>
+ <p class="lead" style="font-size:14.5px"><span class="nrm">Cartão, Pix ou boleto. </span>Os produtos de lavagem são comprados à parte, por você.</p>
  <button class="lk nao" id="nao" type="button">Não, obrigado</button></div></div></section>
 <section class="band alt"><div class="quem"><h2>É para você se</h2><ul class="apr" data-l="sim"></ul><p class="nota" data-t="nao"></p>
  <p class="nota">Mudou de ideia? Você tem 7 dias para pedir o dinheiro de volta.</p></div></section>
@@ -239,7 +246,7 @@ footer img{height:28px;margin-bottom:10px}
  <h1 style="font-size:clamp(28px,5vw,42px)">Prefere começar com <span class="g">uma reunião só?</span></h1><p class="lead" data-t="m_lead"></p>
  <div class="offer" style="padding:28px 20px;width:100%"><h2 style="font-size:23px">Uma reunião com o Ivan e o plano pronto</h2><div class="stack" data-l="m_leva"></div>
  <div class="price"><div class="de12">12x de</div><div class="big g">R$&nbsp;29,90</div><div class="alt">ou R$ 290,83 à vista</div><small style="margin-top:6px">No cartão em 12x, com juros. Total: R$&nbsp;358,80.</small></div>
- <a class="btn" id="simM" href="#" style="width:100%">Quero uma reunião</a><p class="lead" style="font-size:14.5px">Sem a segunda reunião, a de ajuste depois do teste.</p>
+ <a class="btn" id="simM" href="#" style="width:100%">Quero uma reunião</a><p class="lead umc" style="font-size:14.5px" hidden>Em um clique: usa a mesma forma de pagamento da sua compra, e você confirma na próxima tela. <a class="lk" style="font-size:14.5px;padding:0" id="simMO" href="#">Pagar de outro jeito</a></p><p class="lead" style="font-size:14.5px">Sem a segunda reunião, a de ajuste depois do teste.</p>
  <button class="lk nao" id="naoM" type="button">Não, quero ficar só com o que comprei</button></div></div></section></main>
 <main id="completo" hidden><section class="band"><div class="fim" style="justify-content:flex-start;min-height:0"><span class="eyebrow">Condição para quem comprou o treinamento</span>
  <h1 style="font-size:clamp(28px,5vw,42px)">Leve também <span class="g">os outros cursos</span></h1><p class="lead">Você já tem o treinamento do enxoval. Pagando só a diferença, entra na plataforma inteira por 1 ano.</p>
@@ -261,15 +268,21 @@ var T={"airbnb": {"ok": "Recebemos o seu pedido.", "olho": "Para quem quer ajuda
  var q=new URLSearchParams(location.search), id=function(x){return document.getElementById(x)}, G='https://payfast.greenn.com.br/', DIA=864e5;
  function le(k){try{return JSON.parse(localStorage.getItem(k)||'null')}catch(e){return null}}
  function grava(k,v){try{localStorage.setItem(k,JSON.stringify(v))}catch(e){}}
- var ant=le('spuma_org')||{}, de=q.get('de')||ant.de||'airbnb', c=q.get('c')||'completa';
+ var ant=le('spuma_org')||{}, de=q.get('de')||ant.de||'airbnb', c=q.get('c')||ant.c||'completa';
  if(de!=='hotel')de='airbnb';
- if(q.get('de'))grava('spuma_org',{de:de,t:Date.now(),nao:ant.nao||0});
+ if(q.get('de'))grava('spuma_org',{de:de,c:c,t:Date.now(),nao:ant.nao||0});
  var t=T[de];
  document.querySelectorAll('[data-t]').forEach(function(e){e.innerHTML=t[e.dataset.t]});
  document.querySelectorAll('[data-l]').forEach(function(e){e.innerHTML=t[e.dataset.l].map(function(x){return e.tagName==='UL'?'<li>'+x+'</li>':'<div>'+x+'</div>'}).join('')});
  var L={sim:[G+'219673?ch_id=139468&src=organizar-'+de,679.90,'Organizacao com o Ivan, duas reunioes - '+de],
         simM:[G+'219676?ch_id=139468&src=organizar-'+de,290.83,'Organizacao com o Ivan, uma reuniao - '+de],
         simC:[G+'216677/offer/9R4LNa?ch_id=139468&b_id_1=200573&b_offer_1=5BCoiH&src=organizar-upgrade',97,'Acesso completo Airbnb - upgrade']};
+ L.simO=L.sim.slice();L.simMO=L.simM.slice();
+ /* sessão da compra: vale só nesta aba */
+ var S={};['token','s_id','ch_id'].forEach(function(p){var v=q.get(p);try{if(v)sessionStorage.setItem('org_'+p,v);else v=sessionStorage.getItem('org_'+p)}catch(e){}if(v)S[p]=v});
+ if(S.token){[['sim','9245'],['simM','9249']].forEach(function(x){var u=new URL(G+'one-click/'+x[1]);for(var p in S)u.searchParams.set(p,S[p]);L[x[0]][0]=u.toString()});
+  document.querySelectorAll('.umc').forEach(function(e){e.hidden=false});document.querySelectorAll('.nrm').forEach(function(e){e.hidden=true})}
+ function recusou(){grava('spuma_org',{de:de,c:c,t:Date.now(),nao:Date.now()})}
  Object.keys(L).forEach(function(k){var a=id(k),rot=a.textContent;a.href=L[k][0];
   function solta(){a.textContent=rot;a.removeAttribute('aria-busy')}
   a.addEventListener('click',function(e){if(a.getAttribute('aria-busy')==='true'){e.preventDefault();return}
@@ -279,10 +292,13 @@ var T={"airbnb": {"ok": "Recebemos o seu pedido.", "olho": "Para quem quer ajuda
  id('wa').href='https://wa.me/5571991807051?text='+encodeURIComponent('Oi, Bia! Comprei a organização com o Ivan e quero marcar a primeira reunião.');
  function mostra(n){['oferta','menor','completo','tchau','fim'].forEach(function(x){id(x).hidden=x!==n});scrollTo(0,0)}
  id('nao').onclick=function(){mostra('menor')};
- id('naoM').onclick=function(){grava('spuma_org',{de:de,t:Date.now(),nao:Date.now()});mostra(c==='basica'?'completo':'tchau')};
+ id('naoM').onclick=function(){recusou();mostra(c==='basica'?'completo':'tchau')};
  id('naoC').onclick=function(){mostra('tchau')};
  id('volta').onclick=function(){mostra('oferta')};
- if(q.get('tela')==='fim')mostra('fim');
+ var tl=q.get('tela');
+ if(tl==='fim')mostra('fim');
+ else if(tl==='menor')mostra('menor');
+ else if(tl==='tchau'){recusou();mostra(c==='basica'?'completo':'tchau')} /* recusou as duas na Greenn */
  else if(c==='completa'&&ant.nao&&Date.now()-ant.nao<DIA)mostra('tchau'); /* recusou há pouco e voltou do acesso completo: não repete a oferta */
 })();
 </script></body></html>
