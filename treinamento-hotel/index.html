@@ -258,7 +258,7 @@ if(!/[?&]teste=1/.test(location.search)){fbq('init','1608967560405738');fbq('tra
     <a class="btn pri" data-plano="290" data-lugar="oferta" href="#oferta">Quero o acesso completo</a>
    </div>
   </div>
-  <p class="extra">Se quiser, no pagamento você marca o acesso vitalício por mais R$ 47 e uma reunião individual com o Ivan sobre a sua lavanderia por mais R$ 97.</p>
+  <p class="extra">Se quiser, no pagamento você marca o acesso vitalício por mais R$ 47.</p>
   <p class="aviso"><b>Segurança na aula e na sua lavanderia:</b> nunca coloque cloro sobre o ácido oxálico. Enxágue bem entre um e outro, com o ambiente ventilado: a mistura pode soltar gás tóxico.</p>
   <div class="gar"><div class="sel" aria-hidden="true">7<small>dias</small></div><div><h3>Assista e decida depois</h3><p>Assista à aula com a equipe e trate a primeira peça. Se não for para o seu hotel, peça o reembolso pela Greenn em até 7 dias e receba o valor de volta.</p></div></div>
  </section>
@@ -294,9 +294,9 @@ if(!/[?&]teste=1/.test(location.search)){fbq('init','1608967560405738');fbq('tra
   [].slice.call(document.querySelectorAll('a[data-lugar]:not([data-plano]):not(#ir)')).forEach(function(a){
     a.addEventListener('click',function(){ S.px('trackCustom','CliqueQueroTreinamento',{pagina:P,lugar:a.getAttribute('data-lugar')}); });
   });
-  /* checkouts da Greenn: aula 199767 e painel de hotel 218584, os dois com vitalício e reunião individual */
+  /* checkouts da Greenn: aula 199767 e painel de hotel 218584, os dois com vitalício; a reunião de R$ 97 só na aula (29/12/2026) */
   var PL={97:{url:'https://payfast.greenn.com.br/199767?ch_id=145632&b_id_1=200573&b_offer_1=wwQrfS&b_id_2=199751&b_offer_2=MuByed',nome:'Treinamento Enxoval sem Mancha no Hotel',valor:97,id:'hotel_97'},
-          290:{url:'https://payfast.greenn.com.br/218584?ch_id=139468&b_id_1=200573&b_offer_1=PUW12z&b_id_2=199751&b_offer_2=MuByed',nome:'Painel Hotel e Pousada',valor:290.83,id:'painel_hotel'}};
+          290:{url:'https://payfast.greenn.com.br/218584?ch_id=139468&b_id_1=200573&b_offer_1=PUW12z',nome:'Painel Hotel e Pousada',valor:290.83,id:'painel_hotel'}};
   [].slice.call(document.querySelectorAll('[data-plano]')).forEach(function(a){
     var p=PL[+a.getAttribute('data-plano')]; a.href=S.utm(p.url);
     a.addEventListener('click',function(){

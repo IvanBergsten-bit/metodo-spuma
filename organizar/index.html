@@ -1,0 +1,288 @@
+<!doctype html>
+<html lang="pt-BR"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="robots" content="noindex"><title>Organize a sua lavanderia com o Ivan | Spuma Academy</title>
+<!-- Oferta depois da compra (29/12/2026): duas reuniões (219673); quem recusa vê uma reunião (219676); quem comprou a básica do Airbnb vê ainda o acesso completo (216677/9R4LNa).
+     Chega da Greenn com ?de=airbnb|hotel e c=basica|completa. Depois de comprar a reunião, a Greenn manda para ?tela=fim. Vídeo do Ivan: pôr no lugar da foto (img.foto) quando ele gravar. -->
+<link rel="icon" href="../img/logo.png">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<!-- Meta Pixel: só PageView e clique. A compra é marcada pela Greenn. -->
+<script>
+!function(f,b,e,v,n,t,s){if(f.fbq)return;n=f.fbq=function(){n.callMethod?n.callMethod.apply(n,arguments):n.queue.push(arguments)};if(!f._fbq)f._fbq=n;n.push=n;n.loaded=!0;n.version='2.0';n.queue=[];t=b.createElement(e);t.async=!0;t.src=v;s=b.getElementsByTagName(e)[0];s.parentNode.insertBefore(t,s)}(window,document,'script','https://connect.facebook.net/en_US/fbevents.js');
+fbq('init','1608967560405738');fbq('track','PageView');
+</script>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&display=swap">
+<style>
+/* Layout: página longa de venda em blocos curtos, coluna única centralizada, faixas alternando índigo profundo e índigo claro */
+:root{
+  --bg:#0c0230; --bg2:#160650; --card:#1f0b66; --line:#3a2390;
+  --fg:#f4f0ff; --muted:#bdb2ee; --mag:#f230b8; --lar:#f7a93a; --ok:#3fd69a; --bad:#ff6b7d;
+  --grad:linear-gradient(90deg,#f230b8,#f7a93a);
+  --font:'Inter',system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;
+  color-scheme:dark;
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;background:var(--bg);color:var(--fg);font-family:var(--font);font-size:17px;line-height:1.6;-webkit-font-smoothing:antialiased}
+.band{padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px));padding-block:64px}
+.band.alt{background:var(--bg2)}
+.wrap{max-width:980px;margin:0 auto;display:flex;flex-direction:column;gap:28px}
+.narrow{max-width:720px;margin:0 auto}
+.eyebrow{display:inline-block;font-size:13px;font-weight:800;letter-spacing:.14em;text-transform:uppercase;color:var(--lar)}
+h1,h2,h3{margin:0;text-wrap:balance;line-height:1.12}
+h1{font-size:clamp(32px,5.6vw,54px);font-weight:900;letter-spacing:-.02em}
+h2{font-size:clamp(26px,4vw,38px);font-weight:900;letter-spacing:-.015em;text-align:center}
+h3{font-size:20px;font-weight:800}
+.g{background:var(--grad);-webkit-background-clip:text;background-clip:text;color:transparent}
+p{margin:0}
+.lead{color:var(--muted);font-size:clamp(17px,2.2vw,20px);max-width:60ch}
+.center{text-align:center;margin-inline:auto}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:10px;background:var(--grad);color:#1a0640;font-weight:900;
+  text-transform:uppercase;letter-spacing:.04em;font-size:17px;padding:20px 34px;border-radius:14px;text-decoration:none;
+  box-shadow:0 12px 40px -10px rgba(242,48,184,.65);transition:transform .15s ease,box-shadow .15s ease;text-align:center}
+.btn:hover{transform:translateY(-2px);box-shadow:0 18px 50px -10px rgba(242,48,184,.8)}
+.btn:focus-visible{outline:3px solid var(--fg);outline-offset:3px}
+.micro{font-size:14px;color:var(--muted);display:flex;gap:16px;flex-wrap:wrap;justify-content:center}
+.micro span::before{content:"✓ ";color:var(--ok);font-weight:800}
+/* hero */
+.top{padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px));padding-block:22px 0}
+.top img{height:34px;display:block;margin:0 auto}
+.hero{display:grid;grid-template-columns:1.15fr .85fr;grid-template-areas:"head video" "rest video";gap:20px 40px;align-items:start}
+.h-head{grid-area:head;align-self:end}.h-video{grid-area:video;display:flex;flex-direction:column;gap:8px;align-items:center}.h-rest{grid-area:rest}
+.h-video vturb-smartplayer{border-radius:18px;overflow:hidden;box-shadow:0 30px 80px -30px rgba(242,48,184,.55)}
+.vnote{font-size:13px;color:var(--muted);margin:0;text-align:center}
+.hero>div{min-width:0;display:flex;flex-direction:column;gap:20px}
+.hero .photo{position:relative;border-radius:22px;overflow:hidden;aspect-ratio:4/5;max-width:100%;
+  box-shadow:0 30px 80px -30px rgba(242,48,184,.55)}
+.hero .photo img{width:100%;height:100%;object-fit:cover;display:block}
+.hero .tag{position:absolute;left:14px;right:14px;bottom:14px;background:rgba(12,2,48,.82);backdrop-filter:blur(6px);
+  border:1px solid var(--line);border-radius:14px;padding:12px 14px;font-size:14px}
+.hero .tag b{display:block;font-size:16px}
+.stats{display:flex;gap:22px;flex-wrap:wrap}
+.stat b{display:block;font-size:30px;font-weight:900;font-variant-numeric:tabular-nums}
+.stat span{font-size:13px;color:var(--muted)}
+/* promessa */
+.promise{display:grid;grid-template-columns:repeat(4,1fr);gap:1px;background:var(--line);border-radius:18px;overflow:hidden}
+.promise div{background:var(--bg);padding:20px;display:flex;flex-direction:column;gap:6px;min-width:0}
+.promise span{font-size:12px;font-weight:800;letter-spacing:.12em;text-transform:uppercase;color:var(--lar)}
+.promise b{font-size:16px;line-height:1.35}
+.focus{margin-top:22px;display:flex;flex-direction:column;gap:12px;text-align:center;align-items:center}
+.focus p{margin:0;font-size:16px}
+.chips{display:flex;flex-wrap:wrap;gap:8px;justify-content:center}
+.chips span{padding:7px 14px;border-radius:99px;border:1px solid var(--mag);font-size:14px;font-weight:700}
+@media (max-width:820px){.promise{grid-template-columns:1fr 1fr}}
+@media (max-width:480px){.promise{grid-template-columns:1fr}}
+/* contraste */
+.vs{display:grid;grid-template-columns:1fr 1fr;gap:18px}
+.col{border-radius:18px;padding:26px;display:flex;flex-direction:column;gap:12px;min-width:0}
+.col.no{background:rgba(255,107,125,.08);border:1px solid rgba(255,107,125,.35)}
+.col.yes{background:rgba(63,214,154,.08);border:1px solid rgba(63,214,154,.4)}
+.col h3{font-size:15px;letter-spacing:.1em;text-transform:uppercase}
+.col.no h3{color:var(--bad)} .col.yes h3{color:var(--ok)}
+.col ul{margin:0;padding:0;list-style:none;display:flex;flex-direction:column;gap:10px}
+.col li{padding-left:28px;position:relative}
+.col.no li::before{content:"✕";position:absolute;left:0;color:var(--bad);font-weight:900}
+.col.yes li::before{content:"✓";position:absolute;left:0;color:var(--ok);font-weight:900}
+/* dores */
+.pains{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.pain{background:var(--card);border-radius:14px;padding:16px 18px;font-style:italic;color:#e6defc;border-left:4px solid var(--mag)}
+.obst{display:grid;grid-template-columns:repeat(3,1fr);gap:16px}
+.ob{background:transparent;border:1px solid var(--line);border-radius:16px;padding:22px;display:flex;flex-direction:column;gap:8px}
+.ob .n{font-size:13px;font-weight:800;color:var(--lar);letter-spacing:.1em}
+.ob p{color:var(--muted);font-size:15.5px}
+/* provas */
+.proofs{display:grid;grid-template-columns:repeat(4,1fr);gap:16px}
+.proof{margin:0;background:var(--card);border-radius:18px;overflow:hidden;display:flex;flex-direction:column;min-width:0}
+.proof img{width:100%;aspect-ratio:9/14;object-fit:cover;object-position:top;display:block;max-width:100%}
+.proof figcaption{padding:14px 16px 18px;display:flex;flex-direction:column;gap:4px;font-size:14px}
+.proof q{font-style:italic;color:#e6defc;font-size:15px}
+.proof b{margin-top:6px}
+.proof span{color:var(--muted);font-size:13px}
+/* método */
+.steps{display:grid;grid-template-columns:repeat(3,1fr);gap:16px}
+.step{background:var(--card);border-radius:18px;padding:26px;display:flex;flex-direction:column;gap:10px}
+.step .num{font-size:44px;font-weight:900;line-height:1}
+.step p{color:var(--muted);font-size:15.5px}
+.bar{display:grid;grid-template-columns:repeat(4,1fr);gap:1px;background:var(--line);border-radius:16px;overflow:hidden}
+.bar div{background:var(--bg2);padding:18px;text-align:center}
+.bar b{display:block;font-size:26px;font-weight:900;font-variant-numeric:tabular-nums}
+.bar span{font-size:13px;color:var(--muted)}
+/* público */
+.fit{display:grid;grid-template-columns:1fr 1fr;gap:18px}
+.choice{text-align:center;font-size:19px;font-weight:700;max-width:46ch;margin:0 auto}
+/* módulos */
+.mods{display:flex;flex-direction:column;gap:12px}
+.mod{display:grid;grid-template-columns:64px 1fr;gap:18px;background:var(--card);border-radius:16px;padding:22px;align-items:start}
+.mod .n{font-size:30px;font-weight:900}
+.mod div{min-width:0}
+.mod ul{margin:8px 0 0;padding-left:18px;color:var(--muted);font-size:15.5px;display:flex;flex-direction:column;gap:4px}
+/* oferta */
+.offer{background:linear-gradient(160deg,#2a0c80,#1a0758);border:1px solid #5b3bd0;border-radius:26px;padding:36px 28px;
+  display:flex;flex-direction:column;gap:20px;align-items:center;text-align:center;max-width:620px;margin:0 auto;
+  box-shadow:0 40px 100px -40px rgba(247,169,58,.45)}
+.stack{width:100%;display:flex;flex-direction:column;gap:8px;text-align:left}
+.stack div{display:flex;gap:10px;align-items:baseline;padding-bottom:8px;border-bottom:1px dashed var(--line)}
+.stack div::before{content:"✓";color:var(--ok);font-weight:900}
+.price small{display:block;color:var(--muted);font-size:15px}
+.price .big{font-size:clamp(46px,9vw,68px);font-weight:900;line-height:1;font-variant-numeric:tabular-nums}
+.price .alt{font-size:18px;color:var(--fg);font-weight:600}
+.badges{display:flex;gap:10px;flex-wrap:wrap;justify-content:center}
+.badges span{font-size:13px;border:1px solid var(--line);border-radius:999px;padding:6px 12px;color:var(--muted)}
+/* autoridade */
+.auth{display:grid;grid-template-columns:.8fr 1.2fr;gap:36px;align-items:center}
+.auth .ph{border-radius:20px;overflow:hidden;aspect-ratio:1/1;max-width:100%}
+.auth .ph img{width:100%;height:100%;object-fit:cover;display:block}
+.auth>div{min-width:0;display:flex;flex-direction:column;gap:16px}
+.auth ul{margin:0;padding:0;list-style:none;display:flex;flex-direction:column;gap:10px}
+.auth li{padding-left:30px;position:relative}
+.auth li::before{content:"";position:absolute;left:0;top:.45em;width:14px;height:14px;border-radius:4px;background:var(--grad)}
+/* garantia */
+.guar{display:flex;gap:28px;align-items:center;justify-content:center;flex-wrap:wrap}
+.seal{width:150px;height:150px;border-radius:50%;flex:none;display:flex;flex-direction:column;align-items:center;justify-content:center;
+  border:3px solid var(--lar);color:var(--lar);font-weight:900;text-align:center;line-height:1.05}
+.seal b{font-size:52px}
+.guar p{max-width:52ch;color:var(--muted)}
+/* faq */
+.faq{display:flex;flex-direction:column;gap:10px}
+details{background:var(--card);border-radius:14px;padding:4px 20px}
+summary{cursor:pointer;font-weight:700;padding:16px 0;list-style:none;display:flex;justify-content:space-between;gap:12px}
+summary::-webkit-details-marker{display:none}
+summary::after{content:"+";color:var(--lar);font-size:22px;line-height:1}
+details[open] summary::after{content:"–"}
+details p{color:var(--muted);padding-bottom:18px;font-size:15.5px}
+footer{padding-block:34px 110px;text-align:center;color:var(--muted);font-size:13px;padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px))}
+footer img{height:28px;margin-bottom:10px}
+/* barra fixa mobile */
+.sticky{position:fixed;left:0;right:0;bottom:0;z-index:20;display:none;align-items:center;gap:12px;
+  padding:10px max(14px,env(safe-area-inset-right,0px)) calc(10px + env(safe-area-inset-bottom,0px)) max(14px,env(safe-area-inset-left,0px));
+  background:rgba(12,2,48,.94);backdrop-filter:blur(8px);border-top:1px solid var(--line)}
+.sticky .p{font-size:13px;color:var(--muted);line-height:1.2}
+.sticky .p b{display:block;color:var(--fg);font-size:17px}
+.sticky .btn{padding:14px 18px;font-size:14px;flex:1}
+@media (max-width:820px){
+  .hero{grid-template-columns:1fr;grid-template-areas:"head" "video" "rest"}
+  .auth{grid-template-columns:1fr}
+  .hero .photo{max-width:420px;margin:0 auto;width:100%}
+  .auth .ph{max-width:340px;margin:0 auto;width:100%}
+  .vs,.pains,.fit{grid-template-columns:1fr}
+  .obst,.steps{grid-template-columns:1fr}
+  .proofs{grid-template-columns:1fr 1fr}
+  .bar{grid-template-columns:1fr 1fr}
+  .band{padding-block:48px}
+  .sticky{display:flex}
+  .hero h1,.hero .lead{text-align:center}
+  .hero .stats{justify-content:center}
+  .hero .cta{align-items:center}
+}
+
+@media (prefers-reduced-motion:reduce){*{transition:none!important;scroll-behavior:auto!important}}
+
+.hero1{max-width:820px;margin:0 auto;display:flex;flex-direction:column;gap:20px;text-align:center;align-items:center}
+.hero1 h1{font-size:clamp(31px,5.4vw,50px)}
+.fotos{display:grid;grid-template-columns:repeat(4,1fr);gap:10px;width:100%}
+.fotos figure{margin:0;border-radius:14px;overflow:hidden;background:var(--card)}
+.fotos img{width:100%;aspect-ratio:4/3;object-fit:cover;display:block}
+.fotos figcaption{padding:8px;font-size:14px;font-weight:700;text-align:center}
+.erro{background:rgba(247,169,58,.09);border:1px solid rgba(247,169,58,.45);border-radius:18px;padding:26px;display:flex;flex-direction:column;gap:12px}
+.erro h3{color:var(--lar)}
+.apr{margin:0;padding:0;list-style:none;display:flex;flex-direction:column;gap:12px}
+.apr li{background:var(--card);border-radius:14px;padding:16px 18px 16px 48px;position:relative}
+.apr li::before{content:"✓";position:absolute;left:18px;color:var(--ok);font-weight:900}
+.duas{display:grid;grid-template-columns:1.1fr .9fr;gap:18px;align-items:start}
+.op2{border:1px solid var(--line);border-radius:26px;padding:30px 24px;display:flex;flex-direction:column;gap:16px;text-align:center;align-items:center}
+.btn2{display:inline-flex;justify-content:center;border:2px solid var(--line);color:var(--fg);font-weight:800;padding:16px 22px;border-radius:14px;text-decoration:none;text-align:center;width:100%}
+.btn2:focus-visible{outline:3px solid var(--fg);outline-offset:3px}
+@media (max-width:820px){.fotos{grid-template-columns:1fr 1fr}.duas{grid-template-columns:1fr}}
+
+.ok{display:flex;gap:16px;align-items:center;text-align:left;background:rgba(63,214,154,.09);border:1px solid rgba(63,214,154,.45);border-radius:18px;padding:18px 20px;width:100%}
+.ok svg{flex:none;width:40px;height:40px}
+.ok b{display:block;font-size:18px}.ok p{color:var(--muted);font-size:15.5px}
+.de{color:var(--muted);font-size:16px}.de s{color:var(--fg)}
+.lk{color:var(--fg);font-weight:700;text-underline-offset:4px;background:none;border:0;font-family:inherit;font-size:16px;text-decoration:underline;cursor:pointer;padding:10px}
+.lk:focus-visible{outline:3px solid var(--fg);outline-offset:3px}
+.lk.nao{color:var(--muted);font-weight:500}
+[hidden]{display:none!important}
+.fim{max-width:640px;margin:0 auto;text-align:center;display:flex;flex-direction:column;gap:18px;align-items:center;min-height:50vh;justify-content:center}
+.cmp{width:100%;display:grid;grid-template-columns:1fr 1fr;gap:18px;text-align:left}
+.cmp .c{border:1px solid var(--line);border-radius:18px;padding:22px;display:flex;flex-direction:column;gap:10px}
+.cmp .c.m{background:var(--card);border-color:var(--mag)}
+.cmp p{color:var(--muted);font-size:15.5px}
+@media (max-width:820px){.cmp{grid-template-columns:1fr}}
+
+.band{padding-block:34px}.passos{display:grid;grid-template-columns:repeat(3,1fr);gap:14px}
+.passo{background:var(--card);border-radius:18px;padding:22px;display:flex;flex-direction:column;gap:8px}
+.passo i{font-style:normal;font-size:13px;font-weight:800;letter-spacing:.08em;text-transform:uppercase;color:var(--lar)}
+.passo p{color:var(--muted);font-size:16px}.passo h3{font-size:19px}
+.foto{width:100%;max-width:420px;border-radius:22px;aspect-ratio:1/1;object-fit:cover;display:block}
+.stack b{font-weight:800}.stack div{display:block;position:relative;padding-left:28px}.stack div::before{position:absolute;left:0}
+.de12{font-size:20px;font-weight:800}.big{white-space:nowrap}.quem{max-width:720px;margin:0 auto;display:flex;flex-direction:column;gap:14px;width:100%}
+.nota{color:var(--muted);font-size:15px;text-align:center}
+@media (max-width:820px){.passos{grid-template-columns:1fr}.band{padding-block:28px}}
+</style></head><body>
+<header class="top"><img src="../img/aula97/logo-branco.png" alt="Spuma Academy"></header>
+<main id="oferta">
+<section class="band"><div class="hero1">
+ <div class="ok" role="status"><svg viewBox="0 0 24 24" fill="none" stroke="#3fd69a" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="10"/><path d="M7.5 12.5l3 3 6-6.5"/></svg><div><b data-t="ok"></b><p>O acesso chega no seu e-mail assim que o pagamento for confirmado.</p></div></div>
+ <span class="eyebrow" data-t="olho"></span><h1 data-t="h1"></h1><p class="lead" data-t="lead"></p>
+ <img class="foto" src="ivan.jpg" alt="Ivan Bergstén">
+</div></section>
+<section class="band alt"><div class="wrap"><h2>Como funciona</h2><div class="passos"><div class="passo"><i data-t="r1"></i><h3 data-t="t1"></h3><p data-t="p1"></p></div><div class="passo"><i data-t="r2"></i><h3 data-t="t2"></h3><p data-t="p2"></p></div><div class="passo"><i data-t="r3"></i><h3 data-t="t3"></h3><p data-t="p3"></p></div></div></div></section>
+<section class="band"><div class="wrap"><div class="offer">
+ <h2 style="font-size:27px">O que você leva, por escrito</h2><div class="stack" data-l="leva"></div>
+ <div class="price"><small data-t="res"></small><div class="de12">12x de</div><div class="big g" data-t="parc"></div><div class="alt" data-t="vista"></div><small style="margin-top:6px" data-t="tot"></small></div>
+ <a class="btn cta" id="sim" href="#" style="width:100%" data-t="cta"></a>
+ <p class="lead" style="font-size:14.5px">Cartão, Pix ou boleto. Os produtos de lavagem são comprados à parte, por você.</p>
+ <button class="lk nao" id="nao" type="button">Não, obrigado</button></div></div></section>
+<section class="band alt"><div class="quem"><h2>É para você se</h2><ul class="apr" data-l="sim"></ul><p class="nota" data-t="nao"></p>
+ <p class="nota">Mudou de ideia? Você tem 7 dias para pedir o dinheiro de volta.</p></div></section>
+</main>
+<main id="menor" hidden><section class="band"><div class="fim" style="justify-content:flex-start;min-height:0"><span class="eyebrow">Só mais uma opção</span>
+ <h1 style="font-size:clamp(28px,5vw,42px)">Prefere começar com <span class="g">uma reunião só?</span></h1><p class="lead" data-t="m_lead"></p>
+ <div class="offer" style="padding:28px 20px;width:100%"><h2 style="font-size:23px">Uma reunião com o Ivan e o plano pronto</h2><div class="stack" data-l="m_leva"></div>
+ <div class="price"><div class="de12">12x de</div><div class="big g">R$&nbsp;29,90</div><div class="alt">ou R$ 290,83 à vista</div><small style="margin-top:6px">No cartão em 12x, com juros. Total: R$&nbsp;358,80.</small></div>
+ <a class="btn" id="simM" href="#" style="width:100%">Quero uma reunião</a><p class="lead" style="font-size:14.5px">Sem a segunda reunião, a de ajuste depois do teste.</p>
+ <button class="lk nao" id="naoM" type="button">Não, quero ficar só com o que comprei</button></div></div></section></main>
+<main id="completo" hidden><section class="band"><div class="fim" style="justify-content:flex-start;min-height:0"><span class="eyebrow">Condição para quem comprou o treinamento</span>
+ <h1 style="font-size:clamp(28px,5vw,42px)">Leve também <span class="g">os outros cursos</span></h1><p class="lead">Você já tem o treinamento do enxoval. Pagando só a diferença, entra na plataforma inteira por 1 ano.</p>
+ <div class="offer" style="padding:28px 20px;width:100%"><h2 style="font-size:23px">Acesso completo</h2><div class="stack"><div>Tratamento de Manchas Intensivo</div><div>Químicos na Prática</div><div>Tratamento de Água e Tecidos</div><div>Apostilas em PDF, para máquina de casa</div></div>
+ <div class="price"><div class="de12">12x de</div><div class="big g">R$&nbsp;9,97</div><div class="alt">ou R$ 97 à vista</div></div>
+ <a class="btn" id="simC" href="#" style="width:100%">Quero o acesso completo</a>
+ <button class="lk nao" id="naoC" type="button">Não, quero ficar só com o treinamento</button></div></div></section></main>
+<main id="tchau" hidden><section class="band"><div class="fim"><h1 style="font-size:clamp(28px,5vw,42px)">Tudo certo com a sua compra</h1>
+ <p class="lead">O acesso chega no e-mail que você usou, assim que o pagamento for confirmado. Se não aparecer, olhe também a caixa de spam. Bons estudos!</p>
+ <button class="lk" id="volta" type="button">Ver de novo a organização com o Ivan</button></div></section></main>
+<main id="fim" hidden><section class="band"><div class="fim" style="justify-content:flex-start;min-height:0"><div class="ok" role="status"><div><b>Recebemos o pedido da sua organização.</b><p>Assim que o pagamento for confirmado, é só marcar.</p></div></div>
+ <h1 style="font-size:clamp(28px,5vw,42px)">Marque o dia <span class="g">com a Bia</span></h1><p class="lead">Mande uma mensagem para a Bia no WhatsApp. Ela combina o melhor horário e recebe o que o Ivan precisa ver antes.</p>
+ <a class="btn" id="wa" href="#" style="width:100%">Marcar no WhatsApp</a>
+ <div class="offer" style="padding:26px 20px;width:100%"><h2 style="font-size:22px">Já deixe separado</h2><div class="stack" data-l="f_lista"></div></div></div></section></main>
+<footer><img src="../img/aula97/logo-branco.png" alt="Spuma Academy"><br>Spuma Academy · Grupo Spuma<br><br><a href="../termos.html" style="color:var(--muted)">Termos de uso</a> · <a href="../privacidade.html" style="color:var(--muted)">Política de privacidade</a></footer>
+<script>
+var T={"airbnb": {"ok": "Recebemos o seu pedido.", "olho": "Para quem quer ajuda de perto", "h1": "Organize a lavagem do seu Airbnb com o Ivan, <span class=\"g\">em duas reuniões</span>", "lead": "São duas reuniões por vídeo, só você e o Ivan. Vocês olham a sua máquina, os seus produtos e as suas peças, e montam juntos o jeito certo de lavar o seu enxoval.", "p1": "Você mostra a máquina, os produtos do armário e as manchas que mais aparecem. O Ivan monta com você a lista do que comprar, o passo a passo da lavagem e a rotina da faxina até o próximo hóspede.", "p2": "Você ou a sua faxineira lavam do jeito combinado e anotam o que não ficou bom.", "p3": "Vocês olham o resultado, peça por peça, e o Ivan ajusta o que faltou.", "leva": ["<b>A lista de produtos</b> para comprar, e o que pode sair do armário", "<b>O passo a passo da lavagem</b> para lençol, toalha e fronha, na máquina que você já tem", "<b>O que fazer com cada mancha</b> que mais aparece no seu imóvel", "<b>A rotina de quem lava</b>, para entregar à faxineira ou a quem entrar depois"], "sim": ["Você lava em casa ou alguém lava para você", "Cuida de mais de um imóvel, ou troca hóspede toda semana", "Quer parar de testar produto por conta própria"], "nao": "São reuniões de trabalho: vocês montam o plano da sua lavagem, testam e acertam o que faltar.", "cta": "Quero organizar com o Ivan", "f_lista": ["Uma foto da máquina e outra dos produtos que você usa", "Fotos de três peças que não ficaram boas", "Quantos imóveis você cuida e quem lava"], "r1": "Reunião 1", "t1": "Montar o plano", "r2": "Na sua rotina", "t2": "Testar", "r3": "Reunião 2", "t3": "Ajustar", "res": "Duas reuniões com o Ivan e o plano pronto", "parc": "R$&nbsp;69,90", "vista": "ou R$ 679,90 à vista", "tot": "No cartão em 12x, com juros. Total: R$&nbsp;838,80.", "m_lead": "O Ivan olha com você como o enxoval é lavado hoje, e vocês montam o plano na mesma hora.", "m_leva": ["A lista de produtos para comprar", "O passo a passo da lavagem na sua máquina", "A rotina de quem lava"]}, "hotel": {"ok": "Recebemos o seu pedido.", "olho": "Para quem quer ajuda de perto", "h1": "Organize a lavanderia do seu hotel ou pousada com o Ivan, <span class=\"g\">em duas reuniões</span>", "lead": "São duas reuniões por vídeo, só a sua equipe e o Ivan. Vocês olham as máquinas, os produtos e o enxoval, e montam juntos o jeito certo de lavar aí.", "p1": "Vocês mostram as máquinas, os produtos e as peças que voltam para lavar. O Ivan monta com vocês a lista de produtos, o processo de lavagem e a rotina da equipe.", "p2": "A equipe lava do jeito combinado e separa o que não ficou bom.", "p3": "Vocês olham o resultado, peça por peça, e o Ivan ajusta o que faltou.", "leva": ["<b>A lista de produtos</b> que a lavanderia vai usar, e o que dá para cortar", "<b>O processo de lavagem</b> de lençol, toalha e fronha, na sua máquina de casa ou industrial", "<b>O que fazer com cada mancha</b> que mais aparece no seu enxoval", "<b>A rotina da equipe</b>, da separação ao quarto pronto, para treinar quem entra"], "sim": ["Você tem lavanderia própria, com máquina de casa ou industrial", "A roupa volta para lavar e o enxoval acaba cedo", "A equipe troca, e cada pessoa lava de um jeito"], "nao": "São reuniões de trabalho: vocês montam o plano da lavanderia, testam e acertam o que faltar.", "cta": "Quero organizar com o Ivan", "f_lista": ["Fotos das máquinas e dos produtos que vocês usam", "Fotos de três peças que não ficaram boas", "Quantos quartos são e quem lava"], "r1": "Reunião 1", "t1": "Montar o plano", "r2": "Na sua rotina", "t2": "Testar", "r3": "Reunião 2", "t3": "Ajustar", "res": "Duas reuniões com o Ivan e o plano pronto", "parc": "R$&nbsp;69,90", "vista": "ou R$ 679,90 à vista", "tot": "No cartão em 12x, com juros. Total: R$&nbsp;838,80.", "m_lead": "O Ivan olha com a sua equipe como o enxoval é lavado hoje, e vocês montam o plano na mesma hora.", "m_leva": ["A lista de produtos da lavanderia", "O processo de lavagem na sua máquina", "A rotina da equipe"]}};
+(function(){
+ var q=new URLSearchParams(location.search), id=function(x){return document.getElementById(x)}, G='https://payfast.greenn.com.br/', DIA=864e5;
+ function le(k){try{return JSON.parse(localStorage.getItem(k)||'null')}catch(e){return null}}
+ function grava(k,v){try{localStorage.setItem(k,JSON.stringify(v))}catch(e){}}
+ var ant=le('spuma_org')||{}, de=q.get('de')||ant.de||'airbnb', c=q.get('c')||'completa';
+ if(de!=='hotel')de='airbnb';
+ if(q.get('de'))grava('spuma_org',{de:de,t:Date.now(),nao:ant.nao||0});
+ var t=T[de];
+ document.querySelectorAll('[data-t]').forEach(function(e){e.innerHTML=t[e.dataset.t]});
+ document.querySelectorAll('[data-l]').forEach(function(e){e.innerHTML=t[e.dataset.l].map(function(x){return e.tagName==='UL'?'<li>'+x+'</li>':'<div>'+x+'</div>'}).join('')});
+ var L={sim:[G+'219673?ch_id=139468&src=organizar-'+de,679.90,'Organizacao com o Ivan, duas reunioes - '+de],
+        simM:[G+'219676?ch_id=139468&src=organizar-'+de,290.83,'Organizacao com o Ivan, uma reuniao - '+de],
+        simC:[G+'216677/offer/9R4LNa?ch_id=139468&b_id_1=200573&b_offer_1=5BCoiH&src=organizar-upgrade',97,'Acesso completo Airbnb - upgrade']};
+ Object.keys(L).forEach(function(k){var a=id(k),rot=a.textContent;a.href=L[k][0];
+  function solta(){a.textContent=rot;a.removeAttribute('aria-busy')}
+  a.addEventListener('click',function(e){if(a.getAttribute('aria-busy')==='true'){e.preventDefault();return}
+   if(window.fbq)fbq('track','InitiateCheckout',{content_name:L[k][2],value:L[k][1],currency:'BRL'});
+   a.setAttribute('aria-busy','true');a.textContent='Abrindo...';setTimeout(solta,8000)});
+  window.addEventListener('pageshow',function(e){if(e.persisted)solta()})});
+ id('wa').href='https://wa.me/5571991807051?text='+encodeURIComponent('Oi, Bia! Comprei a organização com o Ivan e quero marcar a primeira reunião.');
+ function mostra(n){['oferta','menor','completo','tchau','fim'].forEach(function(x){id(x).hidden=x!==n});scrollTo(0,0)}
+ id('nao').onclick=function(){mostra('menor')};
+ id('naoM').onclick=function(){grava('spuma_org',{de:de,t:Date.now(),nao:Date.now()});mostra(c==='basica'?'completo':'tchau')};
+ id('naoC').onclick=function(){mostra('tchau')};
+ id('volta').onclick=function(){mostra('oferta')};
+ if(q.get('tela')==='fim')mostra('fim');
+ else if(c==='completa'&&ant.nao&&Date.now()-ant.nao<DIA)mostra('tchau'); /* recusou há pouco e voltou do acesso completo: não repete a oferta */
+})();
+</script></body></html>

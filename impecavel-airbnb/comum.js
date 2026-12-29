@@ -3,10 +3,10 @@
    Usados pelas duas páginas: /impecavel-airbnb/ e /impecavel-hotel/
    Enquanto o link começar com "PREENCHER", o botão abre o WhatsApp da Bia.
    ===================================================================== */
-var CHECKOUT_97  = 'https://payfast.greenn.com.br/211114/offer/EcJLnS?ch_id=139468&b_id_1=200573&b_offer_1=4cO96l&b_id_2=199751&b_offer_2=MuByed';
-var CHECKOUT_197 = 'https://payfast.greenn.com.br/216677?ch_id=139468&b_id_1=200573&b_offer_1=5BCoiH&b_id_2=199751&b_offer_2=MuByed';
+var CHECKOUT_97  = 'https://payfast.greenn.com.br/211114/offer/EcJLnS?ch_id=139468&b_id_1=200573&b_offer_1=4cO96l';
+var CHECKOUT_197 = 'https://payfast.greenn.com.br/216677?ch_id=139468&b_id_1=200573&b_offer_1=5BCoiH';
 /* Oferta de R$ 194 (12x de R$ 19,95, lido no checkout em 25/12/2026) só da página /treinamento-airbnb/, produto 216677. */
-var CHECKOUT_194 = 'https://payfast.greenn.com.br/216677/offer/bMP6pw?ch_id=139468&b_id_1=200573&b_offer_1=5BCoiH&b_id_2=199751&b_offer_2=MuByed';
+var CHECKOUT_194 = 'https://payfast.greenn.com.br/216677/offer/bMP6pw?ch_id=139468&b_id_1=200573&b_offer_1=5BCoiH';
 /* ===================================================================== */
 
 var SPUMA = (function(){
