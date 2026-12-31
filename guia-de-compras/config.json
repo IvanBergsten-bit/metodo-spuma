@@ -1,5 +1,5 @@
 {
- "atualizado": "2026-12-29",
+ "atualizado": "2026-12-31",
  "destaques": [
   {
    "marca": "Norsan",
@@ -107,5 +107,22 @@
    "sem_casa": "É um desinfetante concentrado, de uso profissional, e não achamos versão com rótulo para casa. Se precisar, use um desinfetante de roupa que traga essa indicação no rótulo.",
    "no_lugar": "Desinfetante de roupa / sanitizante"
   }
- ]
+ ],
+ "maquinas": {
+  "cima": {
+   "dica": "Ponha cada produto no compartimento dele, sem jogar direto na roupa. Sem compartimento de amaciante, ponha o amaciante só no último enxágue.",
+   "fonte": "Ypê e Downy",
+   "url": "https://www.ype.ind.br/ype-explica/maquina-de-lavar-roupa"
+  },
+  "frente": {
+   "dica": "Prefira produto que faz pouca espuma e não passe da dose. Espuma demais pode até travar a máquina.",
+   "fonte": "Cleanipedia, site da Unilever",
+   "url": "https://www.cleanipedia.com/br/lavanderia/maquina-de-lavar-com-abertura-frontal-3-dicas-essenciais.html"
+  },
+  "industrial": {
+   "dica": "Aqui a dose vem por quilo de roupa seca (mL/kg). Peça a ficha técnica ao fabricante e teste antes de comprar muito.",
+   "fonte": null,
+   "url": null
+  }
+ }
 }
