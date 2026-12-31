@@ -1,0 +1,279 @@
+<!doctype html><html lang="pt-BR"><head><meta charset=utf-8><meta name=viewport content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Guia de Compras de Químicos</title>
+<meta name="robots" content="noindex">
+<link rel="icon" href="logo_spuma_academy.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Outfit:wght@500;600;700;800&family=Manrope:wght@400;500;600;700;800&display=swap">
+<style>
+/* Caminho: para quem é (Airbnb, pousada, hotel) > tipo de produto > sugestões da linha da casa e outras marcas > ficha */
+:root{color-scheme:light;
+  --bg:#f3f4fa; --panel:#ffffff; --panel2:#f6f7fc; --ink:#121838; --muted:#5d6488; --line:#e0e3ef;
+  --navy:#0d1440; --navy2:#1a2366; --pink:#e8239f; --orange:#f5a03c; --accent:#c4177f; --chip:#eceefa;
+  --warn:#fff3e2; --warnink:#6b3a00; --star:#f2a300;
+  --f-disp:"Outfit","Segoe UI",system-ui,sans-serif; --f-body:"Manrope",system-ui,-apple-system,"Segoe UI",sans-serif;
+  --shadow:0 1px 2px rgba(13,20,64,.06),0 10px 28px rgba(13,20,64,.07); --r:16px;
+}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#080c22;--panel:#10163a;--panel2:#0d1331;--ink:#eceefb;--muted:#a0a7cb;--line:#242c5a;--accent:#ff5cc2;--chip:#1a2150;--warn:#33240f;--warnink:#ffd9a8;--star:#ffc23d;--shadow:0 1px 2px rgba(0,0,0,.3),0 10px 28px rgba(0,0,0,.3);color-scheme:dark}}
+:root[data-theme="dark"]{--bg:#080c22;--panel:#10163a;--panel2:#0d1331;--ink:#eceefb;--muted:#a0a7cb;--line:#242c5a;--accent:#ff5cc2;--chip:#1a2150;--warn:#33240f;--warnink:#ffd9a8;--star:#ffc23d;--shadow:0 1px 2px rgba(0,0,0,.3),0 10px 28px rgba(0,0,0,.3);color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+[hidden]{display:none!important}
+html{scroll-padding-top:72px}
+body{margin:0;background:var(--bg);color:var(--ink);font-family:var(--f-body);font-size:16px;line-height:1.5;overflow-x:clip}
+img{max-width:100%}
+button{font:inherit;color:inherit}
+a{color:var(--accent)}
+:focus-visible{outline:3px solid var(--orange);outline-offset:2px}
+svg.i{width:22px;height:22px;stroke:currentColor;fill:none;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round;flex:none}
+.wrap{max-width:1240px;margin:0 auto;padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px))}
+.top{position:sticky;top:0;z-index:30;padding-top:env(safe-area-inset-top,0px);background:linear-gradient(110deg,var(--navy) 0%,var(--navy2) 70%,#3a1e7a 100%);color:#fff}
+.top .wrap{display:flex;flex-wrap:wrap;gap:10px 18px;align-items:center;padding-block:10px}
+.top img{height:34px;width:auto}
+.top h1{font-family:var(--f-disp);font-size:19px;margin:0;line-height:1.1}
+.search{flex:1 1 260px;position:relative}
+.search svg{position:absolute;left:12px;top:50%;transform:translateY(-50%);color:#b9bfe6;width:18px;height:18px}
+#q{width:100%;border:1px solid rgba(255,255,255,.22);background:rgba(255,255,255,.1);color:#fff;border-radius:999px;padding:10px 14px 10px 38px;font:inherit;min-height:44px}
+#q::placeholder{color:#c3c8ec}
+.steps{display:flex;gap:4px 10px;align-items:center;font-size:14px;font-weight:700;color:var(--muted);margin:14px 0 6px;flex-wrap:wrap}
+.steps button{background:none;border:0;padding:8px 0;cursor:pointer;color:var(--accent);font-weight:800;text-decoration:underline;text-underline-offset:3px}
+h2{font-family:var(--f-disp);font-size:clamp(26px,4vw,36px);line-height:1.1;margin:4px 0 6px;text-wrap:balance}
+h3.gr{font-family:var(--f-disp);font-size:21px;line-height:1.2;margin:28px 0 4px}
+.lead{color:var(--muted);margin:0 0 16px;max-width:66ch}
+/* para quem */
+.pubs{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,270px),1fr));gap:14px;margin-top:18px}
+.pub{display:flex;flex-direction:column;align-items:flex-start;text-align:left;gap:6px;border:0;border-radius:22px;padding:24px;cursor:pointer;color:#fff;background:linear-gradient(150deg,var(--navy2),var(--navy));box-shadow:var(--shadow);min-height:210px}
+.pub .ic{width:56px;height:56px;border-radius:18px;display:grid;place-items:center;background:linear-gradient(135deg,var(--pink),var(--orange));margin-bottom:auto}
+.pub .ic svg{width:30px;height:30px}
+.pub b{font-family:var(--f-disp);font-size:25px;line-height:1.1;margin-top:18px}
+.pub span.t{color:#d3d7f5}
+.pub:hover{background:linear-gradient(150deg,#28338a,var(--navy2))}
+/* máquina */
+.seg{display:inline-flex;background:var(--panel);border:1px solid var(--line);border-radius:22px;padding:4px;gap:4px;margin-bottom:14px;flex-wrap:wrap}
+.seg button{border:0;background:none;border-radius:18px;padding:9px 16px;min-height:44px;font-weight:800;cursor:pointer;color:var(--muted)}
+.seg button[aria-pressed="true"]{background:var(--navy2);color:#fff}
+.types{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,250px),1fr));gap:12px}
+.type{display:grid;grid-template-columns:44px 1fr;gap:2px 12px;text-align:left;background:var(--panel);border:1px solid var(--line);border-radius:var(--r);padding:14px;cursor:pointer;box-shadow:var(--shadow)}
+.type:hover{border-color:var(--pink)}
+.type .ic{grid-row:1/4;width:44px;height:44px;border-radius:14px;display:grid;place-items:center;color:#fff;background:linear-gradient(135deg,var(--pink),var(--orange))}
+.type b{font-family:var(--f-disp);font-size:18px;line-height:1.2}
+.type span.s{color:var(--muted);font-size:14.5px;line-height:1.35}
+.type small{color:var(--accent);font-weight:800;font-size:13.5px}
+.type.so{box-shadow:none;background:transparent}
+.type.so .ic{background:var(--chip);color:var(--muted)}
+.type.so small{color:var(--muted)}
+/* lista */
+.bar{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin:4px 0 14px}
+select{font:inherit;font-weight:600;color:var(--ink);background:var(--panel);border:1px solid var(--line);border-radius:12px;padding:9px 12px;min-height:44px;max-width:100%}
+.bar .n{color:var(--muted);font-weight:700;font-size:14px;margin-left:auto}
+.tog{background:var(--panel);border:1px solid var(--line);border-radius:12px;padding:9px 14px;min-height:44px;font-weight:700;cursor:pointer}
+.tog[aria-pressed="true"]{border-color:var(--pink);color:var(--accent)}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,290px),1fr));gap:12px}
+.casa{border-radius:22px;padding:20px;margin:4px 0 26px;background:linear-gradient(150deg,var(--navy2),var(--navy));color:#fff}
+.casa h3{font-family:var(--f-disp);font-size:24px;line-height:1.15;margin:0 0 4px}
+.casa>p{margin:0 0 14px;color:#d3d7f5;max-width:70ch}
+.casa .card{color:var(--ink);border:2px solid var(--pink)}
+.card{display:flex;flex-direction:column;gap:7px;background:var(--panel);border:1px solid var(--line);border-radius:var(--r);padding:16px;box-shadow:var(--shadow)}
+.card .brand{font-size:14px;font-weight:800;color:var(--accent)}
+.card h4{font-family:var(--f-disp);font-size:19px;margin:0;line-height:1.2}
+.card .emb{font-size:14px;color:var(--muted)}
+.card .desc{font-size:15px;line-height:1.4}
+.price{display:flex;align-items:baseline;gap:8px;flex-wrap:wrap}
+.price b{font-family:var(--f-disp);font-size:25px;line-height:1.1}
+.price small{color:var(--muted);font-weight:700;font-size:14px}
+.noprice{font-weight:800}
+.stars{display:inline-flex;align-items:center;gap:6px;font-size:14px;font-weight:700;color:var(--muted);flex-wrap:wrap}
+.st{color:var(--star);letter-spacing:1px}
+.st .off{color:var(--line)}
+.pill{align-self:flex-start;font-size:13.5px;font-weight:800;border-radius:10px;padding:4px 10px;background:var(--warn);color:var(--warnink);line-height:1.3}
+.acts{display:flex;gap:8px;flex-wrap:wrap;margin-top:auto;padding-top:8px}
+.btn,.btn2{display:inline-flex;align-items:center;justify-content:center;gap:6px;border-radius:12px;padding:9px 16px;min-height:44px;font-weight:800;cursor:pointer;text-decoration:none}
+.btn{border:0;background:#c4177f;color:#fff}
+.btn:hover{background:#a80f6b}
+.btn2{border:1px solid var(--line);background:var(--panel);color:var(--ink)}
+.btn2:hover{border-color:var(--pink)}
+.btn2[aria-pressed="true"]{border-color:var(--pink);color:var(--accent)}
+.box{background:var(--panel2);border:1px solid var(--line);border-radius:14px;padding:14px 16px}
+.aviso{background:var(--warn);color:var(--warnink);border-radius:14px;padding:14px 16px;margin:0 0 16px;max-width:80ch}
+.empty{color:var(--muted);padding:26px 0;grid-column:1/-1;max-width:66ch}
+.note{font-size:14px;color:var(--muted)}
+/* ficha */
+#veil{position:fixed;inset:0;background:rgba(8,12,34,.55);z-index:45}
+#ficha{position:fixed;top:0;right:0;bottom:0;width:min(600px,100%);background:var(--panel);z-index:50;overflow:auto;box-shadow:-20px 0 60px rgba(8,12,34,.3);
+  padding:calc(18px + env(safe-area-inset-top,0px)) max(20px,env(safe-area-inset-right,0px)) calc(28px + env(safe-area-inset-bottom,0px)) max(20px,env(safe-area-inset-left,0px))}
+.fh{display:flex;justify-content:space-between;gap:10px;align-items:flex-start}
+.fh h3{font-family:var(--f-disp);font-size:25px;margin:2px 0;line-height:1.15}
+.sec{margin-top:20px}
+.sec h4{font-family:var(--f-disp);font-size:18px;color:var(--accent);margin:0 0 8px}
+.kv{display:grid;grid-template-columns:110px minmax(0,1fr);gap:8px 10px;margin:0}
+.kv dt{color:var(--muted);font-weight:700;font-size:14px}
+.kv dd{margin:0;overflow-wrap:anywhere}
+.contact{display:flex;flex-direction:column;gap:8px}
+.contact .ln{display:flex;gap:8px;align-items:center;flex-wrap:wrap}
+.contact strong{user-select:all;overflow-wrap:anywhere}
+.copy{border:1px solid var(--line);background:var(--panel);border-radius:8px;padding:6px 12px;font-size:14px;font-weight:700;cursor:pointer;min-height:36px}
+.review{border-top:1px solid var(--line);padding-top:10px;margin-top:10px}
+.rate{display:flex;gap:2px}
+.rate button{background:none;border:0;font-size:30px;line-height:1;cursor:pointer;color:var(--line);padding:6px}
+.rate button.on{color:var(--star)}
+textarea{width:100%;font:inherit;color:var(--ink);background:var(--panel);border:1px solid var(--line);border-radius:12px;padding:10px;min-height:80px;margin:8px 0}
+/* comparar */
+#tray{position:fixed;left:50%;transform:translateX(-50%);bottom:calc(14px + env(safe-area-inset-bottom,0px));z-index:35;background:var(--navy);color:#fff;border-radius:18px;padding:8px 8px 8px 18px;display:flex;gap:12px;align-items:center;box-shadow:0 10px 30px rgba(0,0,0,.3);width:max-content;max-width:calc(100% - 32px)}
+.cmp{overflow-x:auto;border:1px solid var(--line);border-radius:14px;background:var(--panel)}
+.cmp table{border-collapse:collapse;width:100%;font-size:15px}
+.cmp th,.cmp td{padding:10px;border-bottom:1px solid var(--line);text-align:left;vertical-align:top;min-width:150px}
+.cmp th{color:var(--muted);font-size:14px;min-width:100px;background:var(--panel2)}
+.toast{position:fixed;bottom:calc(80px + env(safe-area-inset-bottom,0px));left:50%;transform:translateX(-50%);background:var(--ink);color:var(--panel);padding:10px 16px;border-radius:12px;z-index:60;font-weight:700}
+footer{padding-block:34px 100px;color:var(--muted);font-size:14px;max-width:90ch}
+@media (max-width:560px){.top h1{font-size:17px}.top img{height:28px}.search{flex-basis:100%}.pub{min-height:0;padding:18px}.pub .ic{margin-bottom:0}.pub b{margin-top:10px}.casa{padding:16px 12px}}
+</style></head><body>
+
+<header class="top"><div class="wrap">
+  <img src="logo_spuma_academy.png" alt="Spuma Academy">
+  <h1>Guia de Compras de Químicos</h1>
+  <div class="search"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="M20 20l-3.5-3.5"/></svg><input id="q" type="search" placeholder="Buscar produto ou marca" aria-label="Buscar produto ou marca"></div>
+</div></header>
+
+<main class="wrap">
+  <nav class="steps" id="steps" aria-label="Caminho"></nav>
+  <div id="view"><p class="lead">Carregando os produtos.</p></div>
+  <footer><span id="atual"></span> Os preços mudam: confira o valor, o frete e o vendedor na loja antes de comprar. As doses e os cuidados vêm do fabricante ou da página do produto. Vale sempre o rótulo que chegou na sua mão. Não misture produtos por conta própria, e guarde tudo na embalagem original, longe de crianças e animais.</footer>
+</main>
+<div id="veil" hidden></div>
+<aside id="ficha" hidden role="dialog" aria-label="Detalhes do produto"></aside>
+<div id="tray" hidden></div>
+
+<script>
+{
+/* Dados fora da página, para atualizar sem trocar o link:
+   produtos.json      um produto por linha
+   config.json        data da atualização, linhas em destaque, textos dos tipos
+   fornecedores.json  lista de fornecedores; vazia = nada aparece */
+const S={p:[],cfg:{destaques:[],tipos:[]},forn:[],pub:null,uso:'domestico',tipo:null,q:'',sort:null,soPreco:false,marca:'',cmp:[],open:null,db:null,user:null,me:null,rev:{},prof:{},view:'publico'};
+const $=id=>document.getElementById(id);
+const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const url=u=>/^https:\/\//.test(u||'')?esc(u):'';
+const norm=s=>String(s??'').normalize('NFKD').replace(/[\u0300-\u036f]/g,'').toLowerCase();
+const brl=v=>'R$ '+Number(v).toLocaleString('pt-BR',{minimumFractionDigits:2,maximumFractionDigits:2});
+const dt=d=>{const m=String(d||'').split('-');return m[2]?`${m[2]}/${m[1]}/${m[0]}`:m[1]?`${m[1]}/${m[0]}`:''};
+function toast(t){const e=document.createElement('div');e.className='toast';e.setAttribute('role','status');e.textContent=t;document.body.appendChild(e);setTimeout(()=>e.remove(),2500)}
+const IC={drop:'<path d="M12 3s6 6.5 6 11a6 6 0 0 1-12 0c0-4.5 6-11 6-11z"/>',bottle:'<path d="M10 3h4v3l2 3v11a1 1 0 0 1-1 1H9a1 1 0 0 1-1-1V9l2-3z"/><path d="M8 13h8"/>',box:'<path d="M3 7l9-4 9 4v10l-9 4-9-4z"/><path d="M3 7l9 4 9-4M12 11v10"/>',spark:'<path d="M12 3v4M12 17v4M3 12h4M17 12h4M6 6l2.5 2.5M15.5 15.5L18 18M6 18l2.5-2.5M15.5 8.5L18 6"/>',feather:'<path d="M20 4c-8 0-14 6-14 14v2h2c8 0 14-6 14-14V4z"/><path d="M6 18L16 8"/>',flask:'<path d="M9 3h6"/><path d="M10 3v6L5 18a2 2 0 0 0 1.8 3h10.4A2 2 0 0 0 19 18l-5-9V3"/>',shield:'<path d="M12 3l8 3v6c0 5-3.5 8-8 9-4.5-1-8-4-8-9V6z"/>',target:'<circle cx="12" cy="12" r="8"/><circle cx="12" cy="12" r="3"/>',bar:'<rect x="5" y="8" width="14" height="10" rx="2"/><path d="M8 8V6h8v2"/>',flame:'<path d="M12 3c3 4 6 6 6 10a6 6 0 0 1-12 0c0-3 2-4 3-7 1 2 2 3 3 3 0-2 0-4 0-6z"/>',scale:'<path d="M12 4v16M6 8h12M6 8l-3 6h6zM18 8l-3 6h6z"/>',casa:'<path d="M3 11l9-7 9 7"/><path d="M6 9.5V20h12V9.5M10 20v-6h4v6"/>',pousada:'<path d="M3 19V7M3 15h18v4M21 15v-2a3 3 0 0 0-3-3h-7v5"/><circle cx="7" cy="11" r="1.8"/>',hotel:'<path d="M5 21V4h14v17M3 21h18"/><path d="M9 8h1M14 8h1M9 12h1M14 12h1M10 21v-4h4v4"/>'};
+const ic=k=>`<svg class="i" viewBox="0 0 24 24" aria-hidden="true">${IC[k]||IC.flask}</svg>`;
+const PUBS={airbnb:{n:'Airbnb e temporada',t:'Lavo em casa, na máquina comum.',i:'casa',uso:'domestico'},pousada:{n:'Pousada',t:'Lavo o enxoval dos quartos aqui mesmo.',i:'pousada',uso:'domestico'},hotel:{n:'Hotel',t:'Tenho lavanderia com máquina industrial.',i:'hotel',uso:'industrial'}};
+const USOS={domestico:'Máquina de casa',industrial:'Máquina industrial'};
+/* um produto profissional que também serve em máquina de casa traz o campo "casa" */
+const serve=(p,u)=>p.uso===u||(u==='domestico'&&!!p.casa);
+const tiposDe=(p,u)=>u==='domestico'&&p.casa&&p.casa.tipos||[p.tipo];
+const dose=(p,u)=>u==='domestico'&&p.casa&&p.casa.dosagem||p.dosagem;
+const ppu=p=>{const m=String(p.preco_por_unidade||'').match(/([\d.,]+)/);return m&&p.preco?parseFloat(m[1].replace(/\./g,'').replace(',','.')):null};
+const dest=p=>S.cfg.destaques.find(d=>d.marca===p.marca);
+function stars(v){v=Math.max(0,Math.min(5,+v||0));const f=Math.round(v);return `<span class="st" role="img" aria-label="${v.toFixed(1)} de 5">${'★'.repeat(f)}<span class="off">${'★'.repeat(5-f)}</span></span>`}
+const num=(v,d=1)=>Number(v||0).toLocaleString('pt-BR',{maximumFractionDigits:d});
+function alunos(id){const l=Object.values(S.rev).filter(r=>r.produto===id&&r.estrelas);return l.length?{m:l.reduce((s,r)=>s+r.estrelas,0)/l.length,n:l.length,l}:null}
+const guarda=()=>{try{localStorage.setItem('guia-publico',JSON.stringify({pub:S.pub,uso:S.uso}))}catch(e){}};
+
+async function pega(f,vazio){try{const r=await fetch(f,{cache:'no-cache'});return r.ok?await r.json():vazio}catch(e){return vazio}}
+async function load(){
+  const [p,c,f]=await Promise.all([pega('produtos.json',null),pega('config.json',{}),pega('fornecedores.json',[])]);
+  if(!p){$('view').innerHTML='<p class="lead">Não consegui carregar os produtos. Confira a internet e abra a página de novo.</p>';return}
+  S.p=p;S.cfg={destaques:[],tipos:[],...c};S.forn=Array.isArray(f)?f:[];
+  if(S.cfg.atualizado)$('atual').textContent=`Guia atualizado em ${dt(S.cfg.atualizado)}. Cada produto mostra o dia em que o preço foi visto.`;
+  try{const g=JSON.parse(localStorage.getItem('guia-publico')||'null');if(g&&PUBS[g.pub]&&USOS[g.uso]){S.pub=g.pub;S.uso=g.uso;S.view='tipos'}}catch(e){}
+  render()}
+function ir(v){S.view=v;render();window.scrollTo({top:0})}
+const pool=()=>S.p.filter(p=>serve(p,S.uso));
+
+function render(){
+  $('steps').innerHTML=S.pub&&(S.view!=='publico'||S.q)?`<button type="button" data-go="publico">${esc(PUBS[S.pub].n)}</button>${S.view!=='tipos'||S.q?`<span aria-hidden="true">›</span><button type="button" data-go="tipos">Tipos de produto</button>`:''}`:'';
+  if(S.q.trim())return lista(true);
+  if(S.view==='publico')return publico();if(S.view==='tipos')return tipos();if(S.view==='comparar')return comparar();lista(false)}
+function publico(){$('view').innerHTML=`<h2>Para onde vai a roupa que você lava?</h2><p class="lead">Escolha o seu caso. O guia mostra os produtos que servem na sua máquina, com preço, loja e dose.</p>
+  <div class="pubs">${Object.entries(PUBS).map(([k,v])=>`<button class="pub" type="button" data-pub="${k}"><span class="ic">${ic(v.i)}</span><b>${v.n}</b><span class="t">${v.t}</span></button>`).join('')}</div>`;tray()}
+const seg=()=>S.pub==='airbnb'?'':`<div class="seg" role="group" aria-label="Que máquina você usa?">${Object.entries(USOS).map(([k,l])=>`<button type="button" data-uso="${k}" aria-pressed="${S.uso===k}">${l}</button>`).join('')}</div>`;
+function tipos(){const c={};pool().forEach(p=>tiposDe(p,S.uso).forEach(t=>c[t]=(c[t]||0)+1));
+  const T=S.cfg.tipos,com=T.filter(t=>c[t.tipo]),sem=T.filter(t=>!c[t.tipo]);
+  const b=(t,so)=>`<button class="type${so?' so':''}" type="button" data-tipo="${esc(t.tipo)}"><span class="ic">${ic(t.icone)}</span><b>${esc(t.nome)}</b><span class="s">${esc(t.serve)}</span><small>${so?'Veja o que usar em casa':c[t.tipo]+(c[t.tipo]===1?' opção':' opções')}</small></button>`;
+  $('view').innerHTML=`<h2>O que você precisa comprar?</h2><p class="lead">${S.pub==='airbnb'?'Tudo aqui serve na máquina de casa.':'Diga qual máquina você usa e escolha o tipo de produto.'}</p>${seg()}
+   <div class="types">${com.map(t=>b(t)).join('')}</div>
+   ${sem.length?`<h3 class="gr">${S.uso==='domestico'?'Só para lavanderia profissional':'Só para máquina de casa'}</h3><p class="lead">Não achamos opção segura destes tipos com rótulo para a sua máquina. Toque para ver o que fazer.</p><div class="types">${sem.map(t=>b(t,1)).join('')}</div>`:''}`;tray()}
+function filtra(busca){const q=norm(S.q).trim();let l=busca?pool():pool().filter(p=>tiposDe(p,S.uso).includes(S.tipo));
+  if(q)l=l.filter(p=>q.split(/\s+/).every(w=>norm([p.nome,p.marca,p.fabricante,p.tipo,...tiposDe(p,S.uso),p.descricao].join(' ')).includes(w)));
+  if(S.soPreco)l=l.filter(p=>p.preco);if(S.marca)l=l.filter(p=>p.marca===S.marca);
+  const o=S.sort||(S.uso==='domestico'?'total':'litro'),nota=p=>{const a=alunos(p.id);return a?a.m:(p.avaliacao?.estrelas||0)},v=p=>p.preco?.valor??1e9,u=p=>ppu(p)??1e9;
+  return l.sort((a,b)=>(o==='total'?v(a)-v(b):o==='litro'?u(a)-u(b)||v(a)-v(b):o==='nota'?nota(b)-nota(a):0)||String(a.marca).localeCompare(String(b.marca)))}
+function card(p){const a=alunos(p.id),c=S.cmp.includes(p.id),d=dest(p),nc=S.uso==='domestico'&&p.casa;
+  const link=url(p.link);
+  return `<article class="card"><span class="brand">${esc(d?d.selo:p.marca||p.fabricante||'')}</span><h4>${esc(p.nome)}</h4><span class="emb">${esc(p.preco?.embalagem||p.embalagem||'')}</span>
+   ${nc?'<span class="pill">Produto profissional: use na dose da ficha</span>':''}
+   ${p.preco?`<div class="price"><b>${brl(p.preco.valor)}</b>${p.preco_por_unidade?`<small>${esc(p.preco_por_unidade)}</small>`:''}</div><span class="note">${esc(p.preco.loja||'')}, visto em ${dt(p.preco.data)}</span>`
+     :p.indisponivel?`<span class="noprice">Em falta na loja</span><span class="note">Conferido em ${dt(p.indisponivel)}</span>`:`<span class="noprice">${link?'Preço na página da loja':'Preço com o fabricante'}</span>`}
+   <span class="desc">${esc(p.descricao||'')}</span>
+   ${p.avaliacao?`<span class="stars">${stars(p.avaliacao.estrelas)} ${num(p.avaliacao.estrelas)} em ${num(p.avaliacao.n,0)} avaliações na loja</span>`:''}
+   ${a?`<span class="stars">${stars(a.m)} ${num(a.m)} de ${a.n} aluno${a.n>1?'s':''}</span>`:''}
+   <div class="acts">${link&&!p.indisponivel?`<a class="btn" href="${link}" target="_blank" rel="noopener">Ver na loja</a>`:p.contato_comercial?`<button class="btn" type="button" data-open="${esc(p.id)}" data-sec="contato">Pedir preço</button>`:''}
+   <button class="btn2" type="button" data-open="${esc(p.id)}">Dose e detalhes</button><button class="btn2" type="button" data-cmp="${esc(p.id)}" aria-pressed="${c}">${c?'Comparando':'Comparar'}</button></div></article>`}
+function lista(busca){const l=filtra(busca),T=S.cfg.tipos.find(t=>t.tipo===S.tipo)||{},base=busca?pool():pool().filter(p=>tiposDe(p,S.uso).includes(S.tipo));
+  const marcas=[...new Set(base.map(p=>p.marca).filter(Boolean))].sort((a,b)=>a.localeCompare(b));
+  const so=!busca&&!base.length;
+  const grupos=S.cfg.destaques.map(d=>[d,l.filter(p=>p.marca===d.marca)]).filter(g=>g[1].length);
+  const resto=l.filter(p=>!dest(p));const o=S.sort||(S.uso==='domestico'?'total':'litro');
+  const outro=busca&&!l.length?S.p.filter(p=>!serve(p,S.uso)&&norm(S.q).trim().split(/\s+/).every(w=>norm([p.nome,p.marca,p.tipo].join(' ')).includes(w))).length:0;
+  $('view').innerHTML=`<h2>${busca?'Resultado da busca':esc(T.nome||S.tipo)}</h2>${busca?'':`<p class="lead">${esc(T.serve||'')}</p>`}${seg()}
+   ${so?`<p class="aviso"><b>${S.uso==='domestico'?'Não use em casa por conta própria.':'Sem opção para máquina industrial.'}</b> ${esc((S.uso==='domestico'?T.sem_casa:T.sem_industrial)||'')}</p>${T.no_lugar?`<p><button class="btn" type="button" data-tipo="${esc(T.no_lugar)}">Ver ${esc((S.cfg.tipos.find(t=>t.tipo===T.no_lugar)||{}).nome||'')}</button></p>`:''}`:`
+   ${!busca&&T.dica_casa&&S.uso==='domestico'?`<p class="aviso">${esc(T.dica_casa)}</p>`:''}
+   ${grupos.map(([d,g])=>`<section class="casa"><h3>${esc(d.titulo)}</h3><p>${esc(d.texto)}</p><div class="grid">${g.map(card).join('')}</div></section>`).join('')}
+   ${grupos.length&&resto.length?'<h3 class="gr" style="margin-top:0">Outras marcas do mercado</h3>':''}
+   <div class="bar"><select id="sort" aria-label="Ordenar"><option value="total" ${o==='total'?'selected':''}>Menor preço</option><option value="litro" ${o==='litro'?'selected':''}>Menor preço por litro ou kg</option><option value="nota" ${o==='nota'?'selected':''}>Mais bem avaliados</option><option value="marca" ${o==='marca'?'selected':''}>Marca, de A a Z</option></select>
+   <select id="marca" aria-label="Marca"><option value="">Todas as marcas</option>${marcas.map(m=>`<option ${S.marca===m?'selected':''}>${esc(m)}</option>`).join('')}</select>
+   <button class="tog" type="button" id="soPreco" aria-pressed="${S.soPreco}">Só com preço</button><span class="n">${l.length} produto${l.length===1?'':'s'}</span></div>
+   <div class="grid">${resto.map(card).join('')||(l.length?'':`<p class="empty">Nada por aqui com esses filtros. ${outro?`Achei ${outro} para ${S.uso==='domestico'?'máquina industrial':'máquina de casa'}.`:'Tente outro nome ou tire um filtro.'}</p>`)}</div>`}`;tray()}
+function contato(c){if(!c)return '';const wa=String(c.whatsapp||'').replace(/\D/g,'');
+  const ln=(n,v)=>v?`<span class="ln">${n}: <strong>${esc(v)}</strong><button class="copy" type="button" data-copy="${esc(v)}">Copiar</button></span>`:'';
+  return `<div class="box contact"><b>${esc(c.empresa||'')}</b>${ln('Telefone',c.telefone)}${ln('WhatsApp',c.whatsapp)}${wa?`<span><a class="btn2" href="https://wa.me/${wa.length<=11?'55'+wa:wa}" target="_blank" rel="noopener">Abrir no WhatsApp</a></span>`:''}${ln('E-mail',c.email)}${url(c.site)?`<a href="${url(c.site)}" target="_blank" rel="noopener">Site do fabricante</a>`:''}</div>`}
+/* fornecedores.json: [{"nome","cidade","uf","telefone","whatsapp","site","marcas":["..."]}] */
+const fornece=p=>S.forn.filter(f=>(f.marcas||[]).includes(p.marca));
+function abre(id,sec){const p=S.p.find(x=>x.id===id);if(!p)return;S.open=id;const a=alunos(id),mine=S.me?S.rev[id+'__'+S.me]:null,nc=S.uso==='domestico'&&p.casa,ds=dose(p,S.uso),link=url(p.link),F=fornece(p);
+  $('ficha').innerHTML=`<div class="fh"><div><b style="color:var(--accent)">${esc(dest(p)?dest(p).selo:p.marca||'')}</b><h3>${esc(p.nome)}</h3><span class="note">${esc(p.embalagem||'')}</span></div><button class="btn2" type="button" id="close">Fechar</button></div>
+  ${nc?`<p class="aviso" style="margin-top:14px"><b>Na máquina de casa.</b> ${esc(p.casa.nota)}</p>`:''}
+  <div class="sec"><h4>Preço</h4>${p.preco?`<div class="box"><div class="price"><b>${brl(p.preco.valor)}</b><small>${esc(p.preco_por_unidade||'')}</small></div><span class="note">${esc(p.preco.loja||'')}, visto em ${dt(p.preco.data)}. ${esc(p.preco.obs||'')}</span>${link?`<div class="acts"><a class="btn" href="${link}" target="_blank" rel="noopener">Ver na loja</a></div>`:''}</div>`:p.indisponivel?`<p>Em falta na loja quando conferimos, em ${dt(p.indisponivel)}.${link?` <a href="${link}" target="_blank" rel="noopener">Ver se voltou</a>`:''}</p>`:'<p>O fabricante não publica o preço. Peça pelo contato abaixo e diga quantos quilos de roupa você lava por mês.</p>'}</div>
+  <div class="sec"><h4>Como usar</h4><dl class="kv">${[['Serve para',p.descricao],['Dose',ds],['Cuidados',p.cuidados],['Fonte',p.fonte],['Anvisa',p.anvisa],['Fabricante',p.fabricante]].filter(([,v])=>v).map(([k,v])=>`<dt>${k}</dt><dd>${esc(v)}</dd>`).join('')}</dl>
+   ${/mL\/kg/i.test(ds||'')?'<p class="note">Como ler a dose: mL/kg é a quantidade para cada quilo de roupa seca. Com 3 mL/kg, uma carga de 5 kg leva 15 mL.</p>':''}
+   ${!ds?'<p class="note">A página do produto não informa a dose. Siga o rótulo.</p>':''}${url(p.link_fabricante)?`<p><a href="${url(p.link_fabricante)}" target="_blank" rel="noopener">Página do fabricante</a></p>`:''}</div>
+  ${p.contato_comercial?`<div class="sec" id="sec-contato"><h4>Falar com quem vende</h4>${contato(p.contato_comercial)}</div>`:''}
+  ${F.length?`<div class="sec"><h4>Fornecedores</h4>${F.map(f=>contato({...f,empresa:[f.nome,f.cidade,f.uf].filter(Boolean).join(', ')})).join('')}</div>`:''}
+  ${p.avaliacao?`<div class="sec"><h4>O que dizem na loja</h4><div class="box"><span class="stars">${stars(p.avaliacao.estrelas)} ${num(p.avaliacao.estrelas)} em ${num(p.avaliacao.n,0)} avaliações, ${esc(p.avaliacao.fonte)}</span>${p.avaliacao.resumo?`<p style="margin:8px 0 0">${esc(p.avaliacao.resumo)}</p>`:''}</div></div>`:''}
+  ${S.db||a?`<div class="sec"><h4>Avaliação dos alunos</h4>${a?`<span class="stars">${stars(a.m)} ${num(a.m)} de 5, ${a.n} avaliaç${a.n>1?'ões':'ão'}</span>`:'<p class="note">Ninguém avaliou ainda. Se você usa este produto, conte como foi.</p>'}
+   <div id="revs">${a?a.l.sort((x,y)=>String(y.data).localeCompare(String(x.data))).map(r=>`<div class="review">${stars(r.estrelas)} <small class="note">${esc(S.prof[r.autor]?.name||'Aluno')}, ${esc(new Date(r.data).toLocaleDateString('pt-BR'))}${r.operacao?', '+esc(r.operacao):''}</small><p style="margin:4px 0 0">${esc(r.texto||'')}</p></div>`).join(''):''}</div>
+   ${S.db?`<div class="box" style="margin-top:12px"><b>${mine?'Mudar a sua avaliação':'Avaliar este produto'}</b><div class="rate" id="rate" data-v="${+mine?.estrelas||0}">${[1,2,3,4,5].map(i=>`<button type="button" data-star="${i}" class="${i<=(mine?.estrelas||0)?'on':''}" aria-label="${i} estrela${i>1?'s':''}">★</button>`).join('')}</div>
+   <select id="rOp" aria-label="Onde você usa"><option value="">Onde você usa</option>${['Airbnb','Pousada','Hotel','Hospital ou clínica','Lavanderia industrial','Self-service','Restaurante','Residencial'].map(o=>`<option ${mine?.operacao===o?'selected':''}>${o}</option>`).join('')}</select>
+   <textarea id="rTx" aria-label="Comentário" placeholder="Rendeu? Tirou a gordura? Como ficou o toque da toalha?">${esc(mine?.texto||'')}</textarea><button class="btn" type="button" id="rSave">Enviar avaliação</button></div>`:''}</div>`:''}`;
+  $('ficha').hidden=false;$('veil').hidden=false;$('ficha').scrollTop=0;if(sec==='contato')$('sec-contato')?.scrollIntoView();else $('close').focus();nomes(a?a.l.map(r=>r.autor):[])}
+function fecha(){S.open=null;$('ficha').hidden=true;$('veil').hidden=true}
+async function nomes(ids){ids=ids.filter(i=>i&&!S.prof[i]);if(!ids.length||!S.user)return;try{Object.assign(S.prof,await S.user.profiles(ids));if(S.open&&!$('rTx')?.value)abre(S.open)}catch(e){}}
+function comparar(){const l=S.cmp.map(id=>S.p.find(p=>p.id===id)).filter(Boolean),row=(k,f)=>`<tr><th scope="row">${k}</th>${l.map(p=>`<td>${f(p)}</td>`).join('')}</tr>`;
+  $('view').innerHTML=`<h2>Comparar produtos</h2><p class="lead">Olhe o preço por litro junto com a dose. O frasco mais barato nem sempre é o que rende mais.</p>
+  ${l.length?`<div class="cmp" tabindex="0"><table><tbody>${row('Produto',p=>`<b>${esc(p.nome)}</b><br><span class="note">${esc(p.marca)}</span>`)}${row('Preço',p=>p.preco?`${brl(p.preco.valor)}<br><span class="note">visto em ${dt(p.preco.data)}</span>`:p.indisponivel?'Em falta na loja':'Com o fabricante')}${row('Por litro ou kg',p=>p.preco?esc(p.preco_por_unidade||'Não informado'):'Não informado')}${row('Embalagem',p=>esc(p.preco?.embalagem||p.embalagem||'Não informada'))}${row('Dose',p=>esc(dose(p,S.uso)||'Veja o rótulo'))}${row('Nota na loja',p=>p.avaliacao?`${stars(p.avaliacao.estrelas)} (${num(p.avaliacao.n,0)})`:'Sem nota')}${row('Comprar',p=>url(p.link)&&!p.indisponivel?`<a class="btn" href="${url(p.link)}" target="_blank" rel="noopener">Ver na loja</a>`:`<button class="btn2" type="button" data-open="${esc(p.id)}" data-sec="contato">Contato</button>`)}</tbody></table></div>`:'<p class="empty">Escolha até 3 produtos com o botão Comparar.</p>'}
+  <p><button class="btn2" type="button" data-go="${S.tipo?'lista':'tipos'}">Voltar</button> <button class="btn2" type="button" id="cmpClear">Limpar</button></p>`;tray()}
+function tray(){const t=$('tray');if(!S.cmp.length||S.view==='comparar'){t.hidden=true;return}t.hidden=false;t.innerHTML=`<span><b>${S.cmp.length}</b> para comparar</span><button class="btn" type="button" data-go="comparar">Comparar</button>`}
+document.addEventListener('click',async e=>{const b=e.target.closest('button,#veil');if(!b)return;const D=b.dataset;
+  if(b.id==='veil'||b.id==='close')return fecha();
+  if(D.pub){S.pub=D.pub;S.uso=PUBS[D.pub].uso;S.tipo=null;S.sort=null;S.cmp=[];guarda();return ir('tipos')}
+  if(D.go){if(D.go==='tipos'||D.go==='publico'){S.tipo=null;S.marca=''}S.q='';$('q').value='';return ir(D.go)}
+  if(D.uso){S.uso=D.uso;S.marca='';S.sort=null;S.cmp=[];guarda();return render()}
+  if(D.tipo){S.tipo=D.tipo;S.marca='';S.soPreco=false;return ir('lista')}
+  if(D.open)return abre(D.open,D.sec);
+  if(D.cmp){const i=S.cmp.indexOf(D.cmp);if(i>=0)S.cmp.splice(i,1);else{if(S.cmp.length>=3)return toast('Compare até 3 por vez');S.cmp.push(D.cmp)}const y=scrollY;render();window.scrollTo(0,y);return}
+  if(b.id==='cmpClear'){S.cmp=[];return render()}
+  if(b.id==='soPreco'){S.soPreco=!S.soPreco;return render()}
+  if(D.copy){try{await navigator.clipboard.writeText(D.copy);toast('Copiado')}catch(_){toast('Segure o texto para copiar')}return}
+  if(D.star){const r=$('rate');r.dataset.v=D.star;r.querySelectorAll('button').forEach(x=>x.classList.toggle('on',+x.dataset.star<=+D.star));return}
+  if(b.id==='rSave'){const v=+$('rate').dataset.v;if(!v)return toast('Escolha de 1 a 5 estrelas');if(!S.me)return toast('Entre com a sua conta para avaliar');
+    b.disabled=true;try{await S.db.collection('avaliacoes').doc(S.open+'__'+S.me).set({produto:S.open,autor:S.me,estrelas:v,texto:$('rTx').value.trim(),operacao:$('rOp').value,data:new Date().toISOString()});toast('Avaliação enviada. Obrigado!')}catch(err){toast('Não consegui enviar a avaliação')}finally{b.disabled=false}}});
+document.addEventListener('change',e=>{if(e.target.id==='sort'){S.sort=e.target.value;render()}if(e.target.id==='marca'){S.marca=e.target.value;render()}});
+$('q').addEventListener('input',e=>{S.q=e.target.value;if(!S.pub){S.pub='airbnb';S.uso='domestico'}render()});
+document.addEventListener('keydown',e=>{if(e.key==='Escape'&&S.open)fecha()});
+async function startDb(){try{if(!window.claude?.use)return;const db=await claude.use('db');if(!db)return;S.db=db;
+  try{S.user=await claude.use('user');S.me=await S.user.id()}catch(_){}
+  db.collection('avaliacoes').limit(2000).onSnapshot(s=>{S.rev={};s.docs.forEach(d=>S.rev[d.id]=d.data());if(!S.open&&S.p.length)render()},()=>{})}catch(e){}}
+load();startDb();
+}
+</script>
+</body></html>

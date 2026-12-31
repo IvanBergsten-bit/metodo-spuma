@@ -1,0 +1,111 @@
+{
+ "atualizado": "2026-12-29",
+ "destaques": [
+  {
+   "marca": "Norsan",
+   "selo": "Norsan, a nossa linha",
+   "titulo": "Linha Norsan, a nossa linha",
+   "texto": "A Norsan é do Grupo Spuma, o mesmo grupo da Spuma Academy. Por isso ela aparece primeiro. Compare com as outras marcas e escolha o que serve para você."
+  }
+ ],
+ "tipos": [
+  {
+   "tipo": "Detergente lava-roupas líquido",
+   "icone": "bottle",
+   "nome": "Lava-roupas líquido",
+   "serve": "Lava a roupa do dia a dia."
+  },
+  {
+   "tipo": "Detergente lava-roupas em pó",
+   "icone": "box",
+   "nome": "Lava-roupas em pó",
+   "serve": "Lava a roupa do dia a dia, em pó."
+  },
+  {
+   "tipo": "Desengraxante",
+   "icone": "flame",
+   "nome": "Desengraxante",
+   "serve": "Tira óleo de corpo, protetor solar, maquiagem e gordura de comida."
+  },
+  {
+   "tipo": "Umectante / pré-lavagem",
+   "icone": "drop",
+   "nome": "Umectante",
+   "serve": "Molha o tecido e solta a sujeira antes da lavagem."
+  },
+  {
+   "tipo": "Tira-manchas",
+   "icone": "target",
+   "nome": "Tira-manchas",
+   "serve": "Ajuda na mancha que sobrou, como vinho e café."
+  },
+  {
+   "tipo": "Alvejante sem cloro (oxigenado)",
+   "icone": "spark",
+   "nome": "Alvejante sem cloro",
+   "serve": "Clareia e tira mancha. Veja no rótulo se serve na cor."
+  },
+  {
+   "tipo": "Alvejante clorado / água sanitária",
+   "icone": "spark",
+   "nome": "Cloro e água sanitária",
+   "serve": "Clareia roupa branca de algodão. Veja a etiqueta da peça."
+  },
+  {
+   "tipo": "Amaciante",
+   "icone": "feather",
+   "nome": "Amaciante",
+   "serve": "Deixa a roupa macia e com cheiro."
+  },
+  {
+   "tipo": "Tira-ferrugem",
+   "icone": "target",
+   "nome": "Tira-ferrugem",
+   "serve": "Tira o ponto marrom de ferrugem."
+  },
+  {
+   "tipo": "Desinfetante de roupa / sanitizante",
+   "icone": "shield",
+   "nome": "Desinfetante de roupa",
+   "serve": "Reduz germes e mau cheiro."
+  },
+  {
+   "tipo": "Sabão em barra",
+   "icone": "bar",
+   "nome": "Sabão em barra",
+   "serve": "Para esfregar a mancha à mão."
+  },
+  {
+   "tipo": "Detergente alcalino",
+   "icone": "flask",
+   "nome": "Detergente alcalino",
+   "serve": "Lavagem pesada em lavanderia profissional.",
+   "sem_casa": "É um detergente forte, de lavanderia profissional, e não achamos versão com rótulo para máquina de casa. Use um lava-roupas comum na dose do rótulo e trate a gordura antes, com desengraxante.",
+   "no_lugar": "Detergente lava-roupas líquido"
+  },
+  {
+   "tipo": "Aditivo alcalino",
+   "icone": "scale",
+   "nome": "Aditivo alcalino",
+   "serve": "Reforço da lavagem pesada.",
+   "sem_casa": "É um reforço para sujeira pesada em lavanderia profissional, e não achamos versão com rótulo para casa. Para gordura, use um desengraxante que serve na sua máquina.",
+   "no_lugar": "Desengraxante"
+  },
+  {
+   "tipo": "Neutralizante / acidulante",
+   "icone": "scale",
+   "nome": "Neutralizante",
+   "serve": "Acerta o pH no fim da lavagem profissional.",
+   "sem_casa": "Ele corrige o pH depois da lavagem com produto alcalino, e não achamos versão com rótulo para casa. Se a toalha fica com resto de sabão, confira a dose do lava-roupas e faça um enxágue a mais.",
+   "no_lugar": "Detergente lava-roupas líquido"
+  },
+  {
+   "tipo": "Ácido peracético / desinfetante",
+   "icone": "shield",
+   "nome": "Ácido peracético",
+   "serve": "Desinfecção em lavanderia profissional.",
+   "sem_casa": "É um desinfetante concentrado, de uso profissional, e não achamos versão com rótulo para casa. Se precisar, use um desinfetante de roupa que traga essa indicação no rótulo.",
+   "no_lugar": "Desinfetante de roupa / sanitizante"
+  }
+ ]
+}
