@@ -223,7 +223,7 @@ function lista(busca){const l=filtra(busca),T=S.cfg.tipos.find(t=>t.tipo===S.tip
    ${grupos.length&&resto.length?'<h3 class="gr" style="margin-top:0">Outras marcas do mercado</h3>':''}
    <div class="bar"><select id="sort" aria-label="Ordenar"><option value="total" ${o==='total'?'selected':''}>Menor preço</option><option value="litro" ${o==='litro'?'selected':''}>Menor preço por litro ou kg</option><option value="nota" ${o==='nota'?'selected':''}>Mais bem avaliados</option><option value="marca" ${o==='marca'?'selected':''}>Marca, de A a Z</option></select>
    <select id="marca" aria-label="Marca"><option value="">Todas as marcas</option>${marcas.map(m=>`<option ${S.marca===m?'selected':''}>${esc(m)}</option>`).join('')}</select>
-   <button class="tog" type="button" id="soPreco" aria-pressed="${S.soPreco}">Só com preço</button><span class="n">${l.length} produto${l.length===1?'':'s'}</span></div>
+   <button class="tog" type="button" id="soPreco" aria-pressed="${S.soPreco}">Só com preço</button><span class="n">${l.length} produto${l.length===1?'':'s'}${grupos.length&&resto.length?' ao todo':''}</span></div>
    <div class="grid">${resto.map(card).join('')||(l.length?'':`<p class="empty">Nada por aqui com esses filtros. ${outro?`Achei ${outro} para ${S.uso==='domestico'?'máquina industrial':'máquina de casa'}.`:'Tente outro nome ou tire um filtro.'}</p>`)}</div>`}`;tray()}
 function contato(c){if(!c)return '';const wa=String(c.whatsapp||'').replace(/\D/g,'');
   const ln=(n,v)=>v?`<span class="ln">${n}: <strong>${esc(v)}</strong><button class="copy" type="button" data-copy="${esc(v)}">Copiar</button></span>`:'';
